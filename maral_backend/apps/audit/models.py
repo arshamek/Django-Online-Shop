@@ -13,6 +13,9 @@ class AuditLogQuerySet(models.QuerySet):
     def delete(self):
         raise AppendOnlyError("Audit log entries cannot be deleted.")
 
+    def _raw_delete(self, using):  # the path cascades and `delete()` internals use: close it too
+        raise AppendOnlyError("Audit log entries cannot be deleted.")
+
 
 class AuditLog(models.Model):
     """

@@ -23,6 +23,7 @@ urlpatterns = [
     path("staff/orders/<uuid:order_id>/transition", s.StaffTransitionView.as_view(), name="staff-order-transition"),
     path("staff/orders/<uuid:order_id>/refunds", s.StaffOrderRefundView.as_view(), name="staff-order-refund"),
     path("staff/refunds", s.StaffRefundsView.as_view(), name="staff-refunds"),
+    path("staff/refunds/<uuid:refund_id>", s.StaffRefundView.as_view(), name="staff-refund"),
     path("staff/refunds/<uuid:refund_id>/approve", s.StaffRefundActionView.as_view(action="approve"), name="staff-refund-approve"),
     path("staff/refunds/<uuid:refund_id>/reject", s.StaffRefundActionView.as_view(action="reject"), name="staff-refund-reject"),
     path("staff/refunds/<uuid:refund_id>/complete", s.StaffRefundActionView.as_view(action="complete"), name="staff-refund-complete"),

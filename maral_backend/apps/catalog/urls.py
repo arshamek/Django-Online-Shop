@@ -7,6 +7,7 @@ from django.urls import path, re_path
 
 from .views import public as v
 from .views import staff as sv
+from .views import staff_taxonomy as tv
 
 
 def route(pattern, view, name):
@@ -27,7 +28,13 @@ urlpatterns = [
     route(r"products/(?P<slug>[-\w]+)", v.ProductDetailView.as_view(), "product"),
     # staff (accounts.catalog_manage)
     path("staff/products", sv.StaffProductListCreateView.as_view(), name="staff-products"),
+    path("staff/brands", tv.BrandListCreateView.as_view(), name="staff-brands"),
+    path("staff/brands/<uuid:id>", tv.BrandDetailView.as_view(), name="staff-brand"),
+    path("staff/categories", tv.CategoryListCreateView.as_view(), name="staff-categories"),
+    path("staff/categories/<uuid:id>", tv.CategoryDetailView.as_view(), name="staff-category"),
+    path("staff/products/bulk-status", sv.StaffProductBulkStatusView.as_view(), name="staff-products-bulk-status"),
     path("staff/products/<uuid:id>", sv.StaffProductDetailView.as_view(), name="staff-product"),
+    path("staff/products/<uuid:id>/history", sv.StaffProductHistoryView.as_view(), name="staff-product-history"),
     path("staff/products/<uuid:id>/status", sv.StaffProductStatusView.as_view(), name="staff-product-status"),
     path(
         "staff/products/<uuid:id>/translations/<str:language>",

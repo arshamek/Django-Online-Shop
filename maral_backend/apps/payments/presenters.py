@@ -13,7 +13,8 @@ def payment_out(payment, *, staff: bool = False) -> dict:
         "exchange_rate": None
         if payment.fx_rate is None
         else {"rate": str(payment.fx_rate), "quote": "IRR", "source": payment.fx_rate_source},
-        "redirect_url": payment.redirect_url if payment.status in ("initiated", "pending") else "",
+        # A live hosted-payment link lets whoever holds it pay: customers get it, staff screens never do.
+        "redirect_url": "" if staff else (payment.redirect_url if payment.status in ("initiated", "pending") else ""),
         "expires_at": payment.expires_at,
         "captured_at": payment.captured_at,
         "refunded_irr": str(payment.refunded_irr),

@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; <a href="{% url 'admin:orders_order_changelist' %}">Orders</a> &rsaquo; <a href="{% url 'admin:orders_order_change' order.pk %}">{{ order.code }}</a> &rsaquo; Move order</div>
+{% endblock %}
+{% block content %}
+<h1>Move order {{ order.code }}</h1>
+<p>Current status: <strong>{{ order.status }}</strong>. Only moves the order state machine allows are listed. Refund statuses are reached through refunds, and PAID only through a verified payment.</p>
+{% if not form.fields.to_status.choices %}
+<p>No manual move is available from this status.</p>
+{% else %}
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <ul>
+    {% for o in options %}<li><strong>{{ o.to_status }}</strong>{% if o.reason_required %} (reason required){% endif %}{% if o.confirmation_required %} (needs confirmation){% endif %}{% if o.consequence %}: {{ o.consequence }}{% endif %}</li>{% endfor %}
+  </ul>
+  <input type="submit" value="Apply move" class="default">
+</form>
+{% endif %}
+{% endblock %}

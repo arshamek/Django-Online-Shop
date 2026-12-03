@@ -22,4 +22,7 @@ urlpatterns = [
     path("", include("apps.shipping.urls")),
     # Phase 9
     path("", include("apps.ai_assistant.urls")),
+    # Phase 10
+    path("", include("apps.support.urls")),
+    path("", include("apps.administration.urls")),
 ]

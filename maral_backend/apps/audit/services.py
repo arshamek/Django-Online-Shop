@@ -1,16 +1,19 @@
 """audit.record(...) - the only supported way to write audit entries."""
 
+import functools
 from typing import Any
 
+from django.db import transaction
+
 from apps.common.context import get_request_id
-from apps.common.logging_config import redact_sensitive
 from apps.common.net import get_client_ip
+from apps.common.redaction import redact_value
 
 from .models import AuditLog
 
 
 def _clean_metadata(metadata: dict[str, Any]) -> dict[str, Any]:
-    cleaned = redact_sensitive(None, "", dict(metadata))
+    cleaned = redact_value(dict(metadata))  # recursive: nested dicts / lists are covered too
     return {
         k: (v if isinstance(v, (str, int, float, bool, type(None), list, dict)) else str(v)) for k, v in cleaned.items()
     }
@@ -43,3 +46,22 @@ def record(action: str, *, request=None, actor=None, target=None, **metadata) ->
         request_id=get_request_id() or "",
         metadata=_clean_metadata(metadata),
     )
+
+
+def atomic_action(func):
+    """
+    Run a sensitive staff action and its `record(...)` call in ONE database transaction.
+
+    Without it the state change commits first and the audit row is written afterwards, so a failure in between
+    leaves an unaudited change. With it, either both persist or neither does. Exceptions propagate through the
+    atomic block (rolling it back) before DRF turns them into error responses.
+
+    Do not put calls to external providers (payment capture, refunds executed at a provider, ...) inside it.
+    """
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        with transaction.atomic():
+            return func(*args, **kwargs)
+
+    return wrapper

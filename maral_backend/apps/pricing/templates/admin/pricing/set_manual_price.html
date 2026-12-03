@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; <a href="{% url 'admin:catalog_variantprice_changelist' %}">Variant prices</a> &rsaquo; {{ variant.sku }}</div>
+{% endblock %}
+{% block content %}
+<h1>Set manual price for {{ variant.sku }}</h1>
+<p>Amounts are whole rials (IRR). The final price cannot exceed the list price. The previous price stays in the price history and the change is audited. Existing orders keep their own price snapshots.</p>
+{% if current %}<p>Current: {{ current.final_irr }} IRR final / {{ current.list_irr }} IRR list ({{ current.original_amount }} {{ current.original_currency }}, origin {{ current.origin }}).</p>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<input type="submit" value="Save manual price" class="default"></form>
+{% endblock %}

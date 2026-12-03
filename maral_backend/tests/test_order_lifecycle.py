@@ -5,16 +5,24 @@ from decimal import Decimal as D
 
 import pytest
 from django.utils import timezone
-from rest_framework.test import APIClient
 
 from apps.common.exceptions import Conflict
 from apps.inventory.models import InventoryItem
 from apps.orders import state
 from apps.orders.models import ActorType, Order, Refund
-from apps.orders.services import lifecycle, refunds, transitions
+from apps.orders.services import lifecycle, transitions
 from apps.orders.state import OrderStatus as S
 from apps.orders.state import OrderType
-from tests.phase7_helpers import API, make_address, make_product, new_checkout, pay, place_order, put_in_cart, setup_shop
+from tests.phase7_helpers import (
+    API,
+    make_address,
+    make_product,
+    new_checkout,
+    pay,
+    place_order,
+    put_in_cart,
+    setup_shop,
+)
 
 pytestmark = pytest.mark.django_db
 ALL = [s.value for s in S]
@@ -110,7 +118,7 @@ def test_full_proxy_lifecycle_through_the_staff_api_records_every_step(shop, buy
     _, (v,) = make_product({})
     order, _ = buy(client, address, v)
     url = f"{API}/staff/orders/{order.public_id}/transition"
-    step = lambda status, **kw: order_manager.post(url, {"to_status": status, **kw}, format="json")  # noqa: E731
+    step = lambda status, **kw: order_manager.post(url, {"to_status": status, "confirm": True, **kw}, format="json")  # noqa: E731
     assert step("PROCESSING").status_code == 200
     assert step("PURCHASE_PENDING").status_code == 200
     r = step("PURCHASED")  # buying is not complete without the source store's order number

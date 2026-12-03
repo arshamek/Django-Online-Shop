@@ -6,7 +6,7 @@ Audit of `arshamek/Django-Online-Shop` @ `main` (HEAD `9101f48`, 3 commits). Rea
 - Despite the repo name, it contains **only a frontend**. There is no Django code, no `requirements.txt`, no `manage.py`.
 - Generated with **Lovable** (see `AGENTS.md`: avoid rewriting published history, keep `main` working).
 - Everything runs in the browser. README: "no database, no login, no API key, no `.env`". All data is hard-coded demo data.
-- **Hygiene issue:** `README.md` contains committed merge-conflict markers (`<<<<<<< HEAD`, `=======`, `>>>>>>>`) from the merge commit `9101f48`.
+- **Hygiene issue (resolved in Phase 10 Stage 7):** `README.md` contained committed merge-conflict markers from the merge commit `9101f48`; the README was consolidated and the markers removed.
 
 ## 2. Stack
 | Area | Finding |

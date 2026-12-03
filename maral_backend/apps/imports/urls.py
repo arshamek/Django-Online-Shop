@@ -11,6 +11,7 @@ urlpatterns = [
     path("staff/imports/jobs/<uuid:id>/logs", v.JobLogsView.as_view(), name="staff-import-job-logs"),
     path("staff/imports/jobs/<uuid:id>/items", v.JobItemsView.as_view(), name="staff-import-job-items"),
     path("staff/imports/products", v.ProductListView.as_view(), name="staff-import-products"),
+    path("staff/imports/products/bulk-reject", v.ProductBulkRejectView.as_view(), name="staff-import-bulk-reject"),
     path("staff/imports/products/<uuid:id>", v.ProductDetailView.as_view(), name="staff-import-product"),
     path("staff/imports/products/<uuid:id>/approve", v.ProductApproveView.as_view(), name="staff-import-approve"),
     path("staff/imports/products/<uuid:id>/reject", v.ProductRejectView.as_view(), name="staff-import-reject"),

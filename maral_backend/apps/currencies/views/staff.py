@@ -3,6 +3,7 @@
 from decimal import Decimal
 
 from django.db import transaction
+from django.db.models import Exists, OuterRef, Q, Subquery
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from drf_spectacular.utils import extend_schema
@@ -17,10 +18,11 @@ from apps.accounts.permissions import HasStaffPermission, IsStaff
 from apps.accounts.views.base import NoStoreMixin
 from apps.audit import services as audit
 from apps.common.api.pagination import StandardPagination
-from apps.common.exceptions import BusinessRuleViolation
+from apps.common.exceptions import BusinessRuleViolation, InvalidFilter
 
 from ..errors import RateError
 from ..models import (
+    ACCOUNTING_CURRENCY,
     Currency,
     ExchangeRate,
     ExchangeRateSource,
@@ -29,7 +31,7 @@ from ..models import (
     RateRouteSource,
     RateStatus,
 )
-from ..services import health, manual, refresh
+from ..services import administration, health, manual, refresh
 from ..services.resolver import resolve_rate
 from .public import plain
 
@@ -43,7 +45,11 @@ class StaffView(NoStoreMixin, APIView):
     required_permissions = {"GET": PERM, "POST": PERM, "PATCH": PERM, "DELETE": PERM}
 
 
-def currency_out(c):
+def currency_out(c, latest_rate=None):
+    """
+    `latest_rate` = the most recent ACCEPTED observation `c -> IRR` (any source), or None. It is an observation, not
+    necessarily the rate pricing uses: which source counts is decided by the routes (see /staff/currencies/rates/current).
+    """
     return {
         "code": c.code,
         "name": c.name,
@@ -54,7 +60,35 @@ def currency_out(c):
         "is_active": c.is_active,
         "sort_order": c.sort_order,
         "unit_of": {"currency": c.base_currency_id, "factor": plain(c.base_factor)} if c.base_currency_id else None,
+        "is_accounting_currency": c.code == ACCOUNTING_CURRENCY,
+        "is_display_unit": c.is_display_unit,
+        "editable_fields": list(administration.EDITABLE_FIELDS),
+        "formatting": {"symbol": c.symbol, "decimal_places": c.decimal_places},
+        "latest_accepted_rate_to_irr": None
+        if latest_rate is None
+        else {
+            "rate": str(latest_rate.rate),
+            "source": latest_rate.source.code,
+            "rate_at": latest_rate.rate_at,
+            "is_manual": latest_rate.is_manual,
+        },
     }
+
+
+def _latest_rates_to_irr(codes):
+    """Latest accepted `code -> IRR` observation per currency in two queries (no per-row lookups)."""
+    newest = (
+        ExchangeRate.objects.filter(base=OuterRef("pk"), quote_id=ACCOUNTING_CURRENCY, status=RateStatus.ACCEPTED)
+        .order_by("-rate_at", "-id")
+        .values("pk")[:1]
+    )
+    ids = {
+        c.pk: c.latest_rate_id
+        for c in Currency.objects.filter(pk__in=codes).annotate(latest_rate_id=Subquery(newest))
+        if c.latest_rate_id
+    }
+    rows = ExchangeRate.objects.select_related("source").in_bulk(list(ids.values()))
+    return {code: rows.get(rate_id) for code, rate_id in ids.items()}
 
 
 def source_out(s, now=None):
@@ -80,16 +114,23 @@ def source_out(s, now=None):
     }
 
 
-def rate_out(r):
+def rate_out(r, now=None):
+    now = now or timezone.now()
     return {
         "id": str(r.public_id),
         "source": r.source.code,
+        "provider": r.source.provider_key,
+        "source_kind": r.source.kind,
+        "is_fixture": r.source.provider_key == ProviderKey.FIXTURE,
         "base": r.base_id,
         "quote": r.quote_id,
+        "pair": f"{r.base_id}/{r.quote_id}",
         "rate": str(r.rate),
         "rate_at": r.rate_at,
         "fetched_at": r.fetched_at,
         "valid_until": r.valid_until,
+        "is_expired": bool(r.valid_until and r.valid_until <= now),
+        "age_seconds": max(0, int((now - r.rate_at).total_seconds())),
         "status": r.status,
         "status_reason": r.status_reason,
         "is_manual": r.is_manual,
@@ -116,10 +157,49 @@ def route_out(route):
 
 
 # ------------------------------------------------------------------------------------------------ currencies
+def _flag(params, name):
+    value = params.get(name)
+    if value in (None, ""):
+        return None
+    if str(value).lower() in ("1", "true", "yes"):
+        return True
+    if str(value).lower() in ("0", "false", "no"):
+        return False
+    raise InvalidFilter(f"{name} must be true or false.")
+
+
+CURRENCY_ORDERING = {"code": "code", "name": "name", "sort_order": "sort_order"}
+
+
 class CurrencyListView(StaffView):
-    @extend_schema(tags=TAG, summary="All currencies", responses={200: dict})
+    @extend_schema(
+        tags=TAG,
+        summary="Currencies (filter: search, is_active, is_source, is_display, kind=unit|real; ordering=code|name|sort_order)",
+        responses={200: dict},
+    )
     def get(self, request):
-        return Response({"results": [currency_out(c) for c in Currency.objects.all()]})
+        p = request.query_params
+        qs = Currency.objects.select_related("base_currency")
+        if p.get("search"):
+            term = p["search"].strip()
+            qs = qs.filter(Q(code__icontains=term) | Q(name__icontains=term))
+        for field in ("is_active", "is_source", "is_display"):
+            value = _flag(p, field)
+            if value is not None:
+                qs = qs.filter(**{field: value})
+        if p.get("kind"):
+            if p["kind"] not in ("unit", "real"):
+                raise InvalidFilter("kind must be unit or real.")
+            qs = qs.filter(base_currency__isnull=(p["kind"] == "real"))
+        ordering = p.get("ordering", "sort_order")
+        key = ordering.lstrip("-")
+        if key not in CURRENCY_ORDERING:
+            raise InvalidFilter(f"Unknown ordering {ordering!r}.")
+        qs = qs.order_by(("-" if ordering.startswith("-") else "") + CURRENCY_ORDERING[key], "code")
+        paginator = StandardPagination()
+        page = paginator.paginate_queryset(qs, request)
+        latest = _latest_rates_to_irr([c.code for c in page])
+        return paginator.get_paginated_response([currency_out(c, latest.get(c.code)) for c in page])
 
 
 class CurrencyDetailView(StaffView):
@@ -131,24 +211,61 @@ class CurrencyDetailView(StaffView):
         is_active = serializers.BooleanField(required=False)
         sort_order = serializers.IntegerField(min_value=0, required=False)
 
-    @extend_schema(tags=TAG, summary="Enable/disable or relabel a currency", request=In, responses={200: dict})
-    def patch(self, request, code):
-        currency = Currency.objects.filter(code=code.upper()).first()
+    def _get(self, code):
+        currency = Currency.objects.select_related("base_currency").filter(code=code.upper()).first()
         if currency is None:
             raise NotFound()
+        return currency
+
+    @extend_schema(
+        tags=TAG,
+        summary="One currency: settings, routes that use it and its latest rates",
+        operation_id="staff_currency_detail",
+        responses={200: dict},
+    )
+    def get(self, request, code):
+        currency = self._get(code)
+        now = timezone.now()
+        latest = _latest_rates_to_irr([currency.code]).get(currency.code)
+        routes = (
+            RateRoute.objects.filter(Q(base_id=currency.code) | Q(quote_id=currency.code))
+            .select_related("base", "quote")
+            .prefetch_related("route_sources__source")
+        )
+        recent = (
+            ExchangeRate.objects.select_related("source", "created_by")
+            .filter(Q(base_id=currency.code) | Q(quote_id=currency.code))
+            .order_by("-rate_at", "-id")[:10]
+        )
+        return Response(
+            {
+                **currency_out(currency, latest),
+                "usage": administration.usage(currency),
+                "routes": [route_out(r) for r in routes],
+                "recent_rates": [rate_out(r, now) for r in recent],
+            }
+        )
+
+    @extend_schema(
+        tags=TAG,
+        summary="Enable/disable or relabel a currency (precision and the base currency are not editable)",
+        request=In,
+        responses={200: dict},
+    )
+    @audit.atomic_action
+    def patch(self, request, code):
+        currency = self._get(code)
+        unknown = sorted(set(request.data) - set(self.In().fields)) if hasattr(request.data, "keys") else []
+        if unknown:  # name the field instead of silently ignoring it (e.g. a client trying to change decimal_places)
+            raise BusinessRuleViolation(
+                f"These currency fields cannot be changed: {', '.join(unknown)}.", code="field_not_editable"
+            )
         data = self.In(data=request.data)
         data.is_valid(raise_exception=True)
-        if currency.code in ("IRR",) and data.validated_data.get("is_active") is False:
-            raise BusinessRuleViolation(
-                "IRR is the accounting currency and cannot be disabled.", code="accounting_currency"
-            )
-        for key, value in data.validated_data.items():
-            setattr(currency, key, value)
-        currency.save()
-        audit.record(
-            "currencies.currency_updated", request=request, target=("currency", currency.code), **data.validated_data
+        currency, warnings = administration.update_currency(
+            currency, dict(data.validated_data), actor=request.user, request=request
         )
-        return Response(currency_out(currency))
+        return Response({**currency_out(currency), "warnings": warnings})
 
 
 # ------------------------------------------------------------------------------------------------ sources
@@ -180,6 +297,7 @@ class SourceListView(StaffView):
         return Response({"results": [source_out(s, now) for s in ExchangeRateSource.objects.all()]})
 
     @extend_schema(tags=TAG, summary="Add a rate source", request=SourceIn, responses={201: dict})
+    @audit.atomic_action
     def post(self, request):
         data = SourceIn(data=request.data)
         data.is_valid(raise_exception=True)
@@ -222,6 +340,7 @@ class SourceDetailView(StaffView):
         return Response(source_out(self._get(code)))
 
     @extend_schema(tags=TAG, summary="Configure / enable / disable a source", request=Patch, responses={200: dict})
+    @audit.atomic_action
     def patch(self, request, code):
         source = self._get(code)
         data = self.Patch(data=request.data, partial=True)
@@ -307,6 +426,7 @@ class RouteListView(StaffView):
         return Response({"results": [route_out(r) for r in RateRoute.objects.select_related("base", "quote")]})
 
     @extend_schema(tags=TAG, summary="Configure the rate source for a currency", request=RouteIn, responses={201: dict})
+    @audit.atomic_action
     def post(self, request):
         data = RouteIn(data=request.data)
         data.is_valid(raise_exception=True)
@@ -338,6 +458,7 @@ class RouteDetailView(StaffView):
         request=RouteIn,
         responses={200: dict},
     )
+    @audit.atomic_action
     def patch(self, request, pk):
         route = self._get(pk)
         data = RouteIn(data=request.data, partial=True)
@@ -353,6 +474,7 @@ class RouteDetailView(StaffView):
         return Response(route_out(route))
 
     @extend_schema(tags=TAG, summary="Delete a route (the pair then has no rate)", responses={204: None})
+    @audit.atomic_action
     def delete(self, request, pk):
         route = self._get(pk)
         audit.record("currencies.route_deleted", request=request, target=("rate_route", route.pk), pair=str(route))
@@ -361,7 +483,65 @@ class RouteDetailView(StaffView):
 
 
 # ------------------------------------------------------------------------------------------------ rates
+RATE_ORDERING = {"rate_at": "rate_at", "fetched_at": "fetched_at", "rate": "rate"}
+
+
+def _currency_code(value, field):
+    code = str(value).strip().upper()
+    if not Currency.objects.filter(code=code).exists():
+        raise InvalidFilter(f"{field}: unknown currency {code!r}.")
+    return code
+
+
+def _parse_pair(p):
+    """`pair=USD/IRR` (also USD-IRR, USD:IRR) -> ("USD", "IRR"), or None. Unknown currencies are refused, not ignored."""
+    if not p.get("pair"):
+        return None
+    parts = [x for x in str(p["pair"]).replace("-", "/").replace(":", "/").split("/") if x]
+    if len(parts) != 2 or parts[0].upper() == parts[1].upper():
+        raise InvalidFilter("pair must look like USD/IRR with two different currencies.")
+    return _currency_code(parts[0], "pair"), _currency_code(parts[1], "pair")
+
+
+def _filtered_rates(p):
+    """Rate history queryset for the filters in `p`. Read-only; invalid filters are explained, never ignored."""
+    qs = ExchangeRate.objects.select_related("source", "created_by")
+    pair = _parse_pair(p)
+    if pair:
+        qs = qs.filter(base_id=pair[0], quote_id=pair[1])
+    for field in ("base", "quote"):
+        if p.get(field):
+            qs = qs.filter(**{f"{field}_id": _currency_code(p[field], field)})
+    for field, lookup in (("source", "source__code"), ("provider", "source__provider_key"), ("kind", "source__kind")):
+        if p.get(field):
+            qs = qs.filter(**{lookup: p[field]})
+    if p.get("status"):
+        if p["status"] not in RateStatus.values:
+            raise InvalidFilter(f"status must be one of {', '.join(RateStatus.values)}.")
+        qs = qs.filter(status=p["status"])
+    manual_flag = _flag(p, "is_manual")
+    if manual_flag is not None:
+        qs = qs.filter(is_manual=manual_flag)
+    for field, lookup in (("from", "rate_at__gte"), ("to", "rate_at__lte")):
+        if p.get(field):
+            parsed = parse_datetime(p[field])
+            if parsed is None:
+                raise InvalidFilter(f"Invalid {field} timestamp.")
+            qs = qs.filter(**{lookup: parsed})
+    if p.get("search"):
+        term = p["search"].strip()
+        qs = qs.filter(Q(note__icontains=term) | Q(created_by__email__icontains=term) | Q(status_reason__icontains=term))
+    ordering = p.get("ordering", "-rate_at")
+    key = ordering.lstrip("-")
+    if key not in RATE_ORDERING:
+        raise InvalidFilter(f"Unknown ordering {ordering!r}.")
+    return qs.order_by(("-" if ordering.startswith("-") else "") + RATE_ORDERING[key], "-id")
+
+
 class RateHistoryView(StaffView):
+    # Reading rates is pricing_manage; *setting* one is a separate, narrower permission.
+    required_permissions = {"GET": PERM, "POST": "accounts.rates_manual_set"}
+
     class ManualIn(serializers.Serializer):
         base = serializers.SlugRelatedField(slug_field="code", queryset=Currency.objects.all())
         quote = serializers.SlugRelatedField(
@@ -376,28 +556,19 @@ class RateHistoryView(StaffView):
         source = serializers.SlugField(required=False)
 
     @extend_schema(
-        tags=TAG, summary="Historical rates (filter: base, quote, source, status, from, to)", responses={200: dict}
+        tags=TAG,
+        summary=(
+            "Historical rates, newest first (filter: pair=USD/IRR, base, quote, source, provider, kind, status, "
+            "is_manual, from, to, search; ordering=rate_at|fetched_at|rate)"
+        ),
+        responses={200: dict},
     )
     def get(self, request):
-        qs = ExchangeRate.objects.select_related("source", "created_by").order_by("-rate_at", "-id")
-        p = request.query_params
-        for field, lookup in (
-            ("base", "base_id"),
-            ("quote", "quote_id"),
-            ("source", "source__code"),
-            ("status", "status"),
-        ):
-            if p.get(field):
-                qs = qs.filter(**{lookup: p[field]})
-        for field, lookup in (("from", "rate_at__gte"), ("to", "rate_at__lte")):
-            if p.get(field):
-                parsed = parse_datetime(p[field])
-                if parsed is None:
-                    raise BusinessRuleViolation(f"Invalid {field} timestamp.", code="invalid_filter")
-                qs = qs.filter(**{lookup: parsed})
+        qs = _filtered_rates(request.query_params)
         paginator = StandardPagination()
         page = paginator.paginate_queryset(qs, request)
-        return paginator.get_paginated_response([rate_out(r) for r in page])
+        now = timezone.now()
+        return paginator.get_paginated_response([rate_out(r, now) for r in page])
 
     @extend_schema(tags=TAG, summary="Set a manual exchange rate", request=ManualIn, responses={201: dict})
     def post(self, request):
@@ -422,12 +593,64 @@ class RateHistoryView(StaffView):
         return Response(rate_out(row), status=201)
 
 
+class RateCurrentView(StaffView):
+    """What is in force now: the effective rate per configured route, and the newest accepted observation per source."""
+
+    @extend_schema(
+        tags=TAG,
+        summary="Current rates: effective rate per route + latest accepted rate per pair and source",
+        responses={200: dict},
+    )
+    def get(self, request):
+        now = timezone.now()
+        p = request.query_params
+        effective = []
+        routes = RateRoute.objects.select_related("base", "quote").order_by("base_id", "quote_id", "purpose")
+        pair = _parse_pair(p)
+        if pair:
+            routes = routes.filter(base_id=pair[0], quote_id=pair[1])
+        for route in routes:
+            entry = {"pair": f"{route.base_id}/{route.quote_id}", "purpose": route.purpose, "is_enabled": route.is_enabled}
+            try:
+                r = resolve_rate(route.base_id, route.quote_id, route.purpose, now)
+                entry |= {
+                    "state": "stale_fallback" if r.is_stale else "ok",
+                    "source": r.source_code,
+                    "rate": str(r.rate),
+                    "rate_at": r.rate_at,
+                    "age_seconds": int((now - r.rate_at).total_seconds()) if r.rate_at else None,
+                    "is_fallback": r.is_fallback,
+                    "is_manual": getattr(r, "is_manual", None),
+                }
+            except RateError as exc:
+                entry |= {"state": exc.code, "rate": None}  # no usable rate: stated, never defaulted
+            effective.append(entry)
+        newer = ExchangeRate.objects.filter(
+            base=OuterRef("base"), quote=OuterRef("quote"), source=OuterRef("source"), status=RateStatus.ACCEPTED
+        ).filter(Q(rate_at__gt=OuterRef("rate_at")) | Q(rate_at=OuterRef("rate_at"), id__gt=OuterRef("id")))
+        qs = _filtered_rates(p).filter(status=RateStatus.ACCEPTED).annotate(_newer=Exists(newer)).filter(_newer=False)
+        paginator = StandardPagination()
+        page = paginator.paginate_queryset(qs.order_by("base_id", "quote_id", "source__code"), request)
+        return Response(
+            {
+                "effective": effective,
+                "latest_by_source": paginator.get_paginated_response([rate_out(r, now) for r in page]).data,
+                "notes": [
+                    "`effective` is what pricing actually uses, decided by the configured routes.",
+                    "`latest_by_source` lists observations; a source that is not on a route is not used for prices.",
+                    "Automatic synchronisation is only as live as the source's provider: fixture and manual sources are not live feeds.",
+                ],
+            }
+        )
+
+
 class RateReviewView(StaffView):
     class In(serializers.Serializer):
         decision = serializers.ChoiceField(choices=["accept", "reject"])
         reason = serializers.CharField(max_length=200)
 
     @extend_schema(tags=TAG, summary="Accept or reject a quarantined rate", request=In, responses={200: dict})
+    @audit.atomic_action
     def post(self, request, id):
         row = ExchangeRate.objects.select_related("source").filter(public_id=id).first()
         if row is None:

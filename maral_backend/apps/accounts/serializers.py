@@ -320,6 +320,7 @@ class AddressSerializer(serializers.ModelSerializer):
 
 class StaffCustomerSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(source="public_id", read_only=True)
+    account_type = serializers.SerializerMethodField()
     email_verified = serializers.BooleanField(read_only=True)
     phone_verified = serializers.BooleanField(read_only=True)
 
@@ -327,6 +328,7 @@ class StaffCustomerSerializer(serializers.ModelSerializer):
         model = User
         fields = [
             "id",
+            "account_type",
             "email",
             "phone",
             "first_name",
@@ -338,6 +340,9 @@ class StaffCustomerSerializer(serializers.ModelSerializer):
             "last_login",
         ]
         read_only_fields = fields
+
+    def get_account_type(self, user) -> str:
+        return "customer"  # this serializer is only used for customer accounts
 
 
 class StaffCustomerDetailSerializer(StaffCustomerSerializer):
@@ -384,3 +389,89 @@ class AuditLogSerializer(serializers.ModelSerializer):
             "metadata",
         ]
         read_only_fields = fields
+
+
+class StaffUserSerializer(serializers.ModelSerializer):
+    """
+    A staff account as a Super Admin sees it. No password hash, no tokens, no OTP data, no session keys: only account
+    state, defined roles and the ids of ad-hoc groups. `account_type` tells staff from customers at a glance.
+    """
+
+    id = serializers.UUIDField(source="public_id", read_only=True)
+    account_type = serializers.SerializerMethodField()
+    roles = serializers.SerializerMethodField()
+    other_groups = serializers.SerializerMethodField()
+    is_locked = serializers.BooleanField(read_only=True)
+    email_verified = serializers.BooleanField(read_only=True)
+    phone_verified = serializers.BooleanField(read_only=True)
+
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "account_type",
+            "email",
+            "phone",
+            "first_name",
+            "last_name",
+            "status",
+            "is_staff",
+            "is_superuser",
+            "roles",
+            "other_groups",
+            "email_verified",
+            "phone_verified",
+            "is_locked",
+            "last_login",
+            "created_at",
+        ]
+        read_only_fields = fields
+
+    def get_account_type(self, user) -> str:
+        from .services.staff_accounts import account_type
+
+        return account_type(user)
+
+    def get_roles(self, user) -> list[str]:
+        from .services.staff_accounts import role_names
+
+        return role_names(user)
+
+    def get_other_groups(self, user) -> list[str]:
+        from .services.staff_accounts import other_group_names
+
+        return other_group_names(user)
+
+
+class StaffUserDetailSerializer(StaffUserSerializer):
+    locked_until = serializers.DateTimeField(read_only=True)
+    failed_login_count = serializers.IntegerField(read_only=True)
+    open_session_count = serializers.SerializerMethodField()
+    direct_permissions = serializers.SerializerMethodField()
+
+    class Meta(StaffUserSerializer.Meta):
+        fields = [
+            *StaffUserSerializer.Meta.fields,
+            "locked_until",
+            "failed_login_count",
+            "open_session_count",
+            "direct_permissions",
+        ]
+        read_only_fields = fields
+
+    def get_open_session_count(self, user) -> int:
+        annotated = getattr(user, "open_session_count", None)
+        return annotated if annotated is not None else user.auth_sessions.filter(revoked_at__isnull=True).count()
+
+    def get_direct_permissions(self, user) -> list[str]:
+        """Permissions granted to the user directly (not through a group). Normally empty: a reviewable anomaly."""
+        return sorted(user.user_permissions.values_list("codename", flat=True))
+
+
+class StaffDeactivateSerializer(serializers.Serializer):
+    reason = serializers.CharField(max_length=300)
+    status = serializers.ChoiceField(choices=["deactivated", "suspended"], default="deactivated")
+
+
+class StaffRolesSerializer(serializers.Serializer):
+    roles = serializers.ListField(child=serializers.CharField(max_length=60), allow_empty=True, max_length=10)

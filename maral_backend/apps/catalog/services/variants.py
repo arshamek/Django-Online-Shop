@@ -61,9 +61,19 @@ def _check_fulfillment(fulfillment_type: str, source: ProductSource) -> None:
         ) from exc
 
 
-def set_price(variant: ProductVariant, data: dict) -> VariantPrice:
+def set_price(variant: ProductVariant, data: dict, actor=None) -> VariantPrice:
+    """
+    Write a manual price. The change is appended to the price history (previous and new value, who) so a manual edit
+    never silently overwrites financial history; see `apps.pricing.services.manual`.
+    """
+    from apps.pricing.services import manual as manual_pricing
+
+    before = manual_pricing.snapshot(VariantPrice.objects.filter(variant=variant).first())
     price, _ = VariantPrice.objects.update_or_create(
         variant=variant, defaults={**data, "computed_at": timezone.now(), "origin": "manual"}
+    )
+    manual_pricing.record_manual_change(
+        variant, before, price, actor=actor, reason="Entered through the catalogue editor", via="catalog_editor"
     )
     return price
 
@@ -76,7 +86,7 @@ def set_availability(variant: ProductVariant, status: str) -> VariantAvailabilit
 
 
 @transaction.atomic
-def create_variant(product: Product, data: dict) -> ProductVariant:
+def create_variant(product: Product, data: dict, actor=None) -> ProductVariant:
     source = _source(data["source"])
     _check_fulfillment(data["fulfillment_type"], source)
     options = []
@@ -101,14 +111,14 @@ def create_variant(product: Product, data: dict) -> ProductVariant:
     for option in options:
         ProductVariantOption.objects.create(variant=variant, attribute=option.attribute, option=option)
     if data.get("price"):
-        set_price(variant, dict(data["price"]))
+        set_price(variant, dict(data["price"]), actor=actor)
     if data.get("availability"):
         set_availability(variant, data["availability"])
     return variant
 
 
 @transaction.atomic
-def update_variant(variant: ProductVariant, data: dict) -> ProductVariant:
+def update_variant(variant: ProductVariant, data: dict, actor=None) -> ProductVariant:
     if "source" in data or "fulfillment_type" in data:
         source = _source(data["source"]) if "source" in data else variant.source
         fulfillment_type = data.get("fulfillment_type", variant.fulfillment_type)
@@ -119,7 +129,7 @@ def update_variant(variant: ProductVariant, data: dict) -> ProductVariant:
             setattr(variant, field, data[field])
     variant.save()
     if data.get("price"):
-        set_price(variant, dict(data["price"]))
+        set_price(variant, dict(data["price"]), actor=actor)
     if data.get("availability"):
         set_availability(variant, data["availability"])
     return variant

@@ -65,6 +65,8 @@ LOCAL_APPS = [
     "apps.orders",
     "apps.payments",
     "apps.ai_assistant",  # Phase 9
+    "apps.support",  # Phase 10: internal customer support notes
+    "apps.administration",  # Phase 10: dashboard and financial reports
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -388,6 +390,9 @@ IMPORTS_PROVIDER_MODE = env("IMPORTS_PROVIDER_MODE", default="fixture")
 # Fixture data must never reach the storefront in production.
 IMPORTS_ALLOW_FIXTURE_PUBLISH = env.bool("IMPORTS_ALLOW_FIXTURE_PUBLISH", default=False)
 IMPORTS_AUTO_PUBLISH = env.bool("IMPORTS_AUTO_PUBLISH", default=False)  # off: staff publish READY_TO_PUBLISH items
+# Auto-publishing is an explicit system policy, never an anonymous action: it runs in the name of this staff account,
+# which must be active and hold `products_publish`. Without a valid account nothing is auto-published.
+IMPORTS_AUTO_PUBLISH_ACTOR_EMAIL = env("IMPORTS_AUTO_PUBLISH_ACTOR_EMAIL", default="")
 IMPORTS_CREDENTIALS = {  # secrets come from the environment only
     "trendyol": {
         "seller_id": env("TRENDYOL_SELLER_ID", default=""),

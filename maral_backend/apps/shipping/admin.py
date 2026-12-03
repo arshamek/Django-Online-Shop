@@ -1,5 +1,7 @@
 from django.contrib import admin
 
+from apps.administration.admin_perms import StaffViewOnlyAdmin, StaffViewOnlyInline
+
 from .models import (
     CountryShippingPolicy,
     Shipment,
@@ -41,22 +43,21 @@ class CountryShippingPolicyAdmin(admin.ModelAdmin):
     list_display = ("country", "is_shippable", "customs_mode", "is_active")
 
 
-class EventInline(admin.TabularInline):
+class EventInline(StaffViewOnlyInline):
     model = ShipmentEvent
-    extra = 0
-    can_delete = False
+    view_permission = "accounts.orders_view"
     readonly_fields = [f.name for f in ShipmentEvent._meta.fields]
-
-    def has_add_permission(self, request, obj=None):
-        return False
+    exclude = ("raw",)  # carrier payloads are not shown in the admin
 
 
 @admin.register(Shipment)
-class ShipmentAdmin(admin.ModelAdmin):
-    list_display = ("public_id", "order", "carrier", "tracking_number", "status", "created_at")
-    list_filter = ("status", "provider_key")
+class ShipmentAdmin(StaffViewOnlyAdmin):
+    """Shipments change only through the shipment service (status machine + audit); the admin only looks."""
+
+    view_permission = "accounts.orders_view"
+    list_display = ("public_id", "order", "carrier", "tracking_number", "status", "provider_key", "created_at")
+    list_filter = ("status", "provider_key", "created_at")
+    search_fields = ("tracking_number", "carrier_reference", "order__code")
+    list_select_related = ("order",)
     readonly_fields = [f.name for f in Shipment._meta.fields]
     inlines = [EventInline]
-
-    def has_add_permission(self, request):
-        return False  # shipments are changed through the service (status machine + audit)

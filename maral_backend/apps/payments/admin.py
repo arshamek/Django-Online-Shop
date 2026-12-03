@@ -1,5 +1,7 @@
 from django.contrib import admin
 
+from apps.administration.admin_perms import StaffViewOnlyAdmin
+
 from .models import (
     Payment,
     PaymentProviderConfig,
@@ -10,34 +12,36 @@ from .models import (
 )
 
 
-class ReadOnlyAdmin(admin.ModelAdmin):
-    def has_add_permission(self, request):
-        return False
+class ReadOnlyAdmin(StaffViewOnlyAdmin):
+    """Payment records are read-only and visible to `payments_view` holders (Finance Manager, Super Admin)."""
 
-    def has_change_permission(self, request, obj=None):
-        return False
-
-    def has_delete_permission(self, request, obj=None):
-        return False
+    view_permission = "accounts.payments_view"
 
 
 @admin.register(Payment)
 class PaymentAdmin(ReadOnlyAdmin):
     list_display = ("public_id", "provider", "amount_irr", "charge_currency", "status", "needs_review", "created_at")
-    list_filter = ("status", "provider", "needs_review")
-    search_fields = ("public_id", "provider_ref")
+    list_filter = ("status", "provider", "charge_currency", "needs_review", "created_at")
+    search_fields = ("public_id", "provider_ref", "checkout__orders__code")
+    list_select_related = ("checkout",)
+    # A live hosted-payment link and the idempotency key are credentials-like: never shown in the admin.
+    exclude = ("redirect_url", "idempotency_key")
 
 
 @admin.register(PaymentTransaction)
 class PaymentTransactionAdmin(ReadOnlyAdmin):
     list_display = ("payment", "kind", "amount_irr", "event_id", "created_at")
     list_filter = ("kind",)
+    list_select_related = ("payment",)
+    exclude = ("raw",)  # provider payloads are not shown in the admin
 
 
 @admin.register(PaymentRefund)
 class PaymentRefundAdmin(ReadOnlyAdmin):
     list_display = ("public_id", "payment", "status", "amount_irr", "charge_currency", "created_at")
-    list_filter = ("status",)
+    list_filter = ("status", "charge_currency")
+    list_select_related = ("payment",)
+    exclude = ("idempotency_key",)
 
 
 @admin.register(ProviderCallback)

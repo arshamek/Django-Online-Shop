@@ -6,12 +6,13 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.audit import access as audit_access
 from apps.audit import services as audit
 from apps.audit.models import AuditLog
 
 from .. import serializers as s
 from ..models import User
-from ..permissions import HasStaffPermission, IsStaff
+from ..permissions import HasAnyStaffPermission, HasStaffPermission, IsStaff
 from ..services import staff as staff_service
 from .base import NoStoreMixin
 
@@ -21,7 +22,7 @@ STAFF_PERMS = [IsAuthenticated, IsStaff, HasStaffPermission]
 
 class CustomerQuerysetMixin:
     def get_customer(self, public_id) -> User:
-        customer = User.objects.filter(public_id=public_id, is_staff=False).first()
+        customer = User.objects.filter(public_id=public_id, is_staff=False, is_superuser=False).first()
         if customer is None:
             raise NotFound()
         return customer
@@ -36,7 +37,7 @@ class StaffCustomerListView(NoStoreMixin, generics.ListAPIView):
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return User.objects.none()
-        qs = User.objects.filter(is_staff=False).order_by("-created_at", "-id")
+        qs = User.objects.filter(is_staff=False, is_superuser=False).order_by("-created_at", "-id")
         params = self.request.query_params
         if params.get("status"):
             qs = qs.filter(status=params["status"])
@@ -129,14 +130,14 @@ class StaffCustomerRevokeSessionsView(_CustomerAction):
 
 
 class StaffAuditLogListView(NoStoreMixin, generics.ListAPIView):
-    permission_classes = STAFF_PERMS
-    required_permissions = {"GET": "accounts.auditlog_view"}
+    permission_classes = [IsAuthenticated, IsStaff, HasAnyStaffPermission]
+    required_any_permissions = (audit_access.FULL_PERMISSION, *audit_access.SCOPED_PERMISSIONS)
     serializer_class = s.AuditLogSerializer
 
     def get_queryset(self):
         if getattr(self, "swagger_fake_view", False):
             return AuditLog.objects.none()
-        qs = AuditLog.objects.all()
+        qs = audit_access.scope_queryset(self.request.user, AuditLog.objects.all())  # server-side scope
         params = self.request.query_params
         if params.get("action"):
             qs = qs.filter(action__startswith=params["action"])
@@ -146,5 +147,8 @@ class StaffAuditLogListView(NoStoreMixin, generics.ListAPIView):
 
     @extend_schema(tags=TAG, operation_id="staff_audit_logs_list")
     def get(self, request, *args, **kwargs):
-        """Audit log (needs `accounts.auditlog_view`, Super Admin by default). Filters: `action` (prefix), `target_id`."""
+        """
+        Audit log. `accounts.auditlog_view` (Super Admin) sees everything; `auditlog_finance_view` and
+        `auditlog_orders_view` see only their own area, filtered on the server. Filters: `action` (prefix), `target_id`.
+        """
         return super().get(request, *args, **kwargs)

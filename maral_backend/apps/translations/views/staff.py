@@ -25,6 +25,7 @@ from ..providers.llm import LLMTranslationProvider
 from ..services import entities, jobs, translate
 
 PERM = "accounts.catalog_manage"
+APPROVE = "accounts.translations_approve"  # approving / rejecting is a separate decision from editing
 TAG = ["staff-translations"]
 
 
@@ -118,6 +119,7 @@ class JobDetailView(StaffView):
 
 class JobRetryView(StaffView):
     @extend_schema(tags=TAG, summary="Re-queue a failed or dead job", request=None, responses={202: dict})
+    @audit.atomic_action
     def post(self, request, pk):
         job = TranslationJob.objects.filter(pk=pk).first()
         if job is None:
@@ -212,6 +214,7 @@ class CorrectionView(StaffView):
         request=CorrectionIn,
         responses={200: dict},
     )
+    @audit.atomic_action
     def put(self, request, id, language):
         if language not in SUPPORTED_LANGUAGES:
             raise NotFound()
@@ -240,19 +243,25 @@ class CorrectionView(StaffView):
 
 
 class ApproveView(StaffView):
+    required_permissions = {"POST": APPROVE}
+
     class ApproveIn(serializers.Serializer):
         group = serializers.CharField(max_length=20, default="row")
 
     @extend_schema(
         tags=TAG, summary="Approve a machine translation after review", request=ApproveIn, responses={200: dict}
     )
+    @audit.atomic_action
     def post(self, request, id, language):
         product = _product(id)
         data = self.ApproveIn(data=request.data)
         data.is_valid(raise_exception=True)
+        before = ProductTranslation.objects.filter(product=product, language=language).values_list("status", flat=True).first()
         try:
             translate.approve("product", product.pk, language, data.validated_data["group"], user=request.user)
         except TranslationValidationError as exc:
             raise BusinessRuleViolation(exc.message, code=exc.code) from None
-        audit.record("translations.approved", request=request, target=product, language=language)
+        audit.record(
+            "translations.approved", request=request, target=product, language=language, before=before, after="approved"
+        )
         return Response({"approved": True})

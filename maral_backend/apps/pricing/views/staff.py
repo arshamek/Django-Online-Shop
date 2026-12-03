@@ -17,7 +17,7 @@ from apps.accounts.views.base import NoStoreMixin
 from apps.audit import services as audit
 from apps.catalog.models import ProductVariant
 from apps.common.api.pagination import StandardPagination
-from apps.common.exceptions import BusinessRuleViolation
+from apps.common.exceptions import BusinessRuleViolation, InvalidFilter
 from apps.currencies.views.public import plain
 
 from .. import tasks
@@ -29,7 +29,8 @@ from ..models import (
     PricingRuleSet,
     RuleSetStatus,
 )
-from ..services import inputs, quotes, repricing, rulesets
+from ..services import inputs, price_listing, quotes, repricing, rulesets
+from ..services import manual as manual_pricing
 from ..services.engine import PriceInput, calculate
 from .public import quote_out
 
@@ -190,6 +191,7 @@ class RuleSetDetailView(StaffView):
         request=DecisionsIn,
         responses={200: dict},
     )
+    @audit.atomic_action
     def patch(self, request, ver):
         version = ver
         rs = _draft(version)
@@ -212,6 +214,7 @@ class RuleSetDetailView(StaffView):
         return Response(set_out(rs, detail=True))
 
     @extend_schema(tags=TAG, summary="Delete a draft", responses={204: None})
+    @audit.atomic_action
     def delete(self, request, ver):
         version = ver
         rs = _draft(version)
@@ -304,6 +307,7 @@ class RuleListView(StaffView):
         return Response({"results": [rule_out(r) for r in _set(version).rules.select_related("currency")]})
 
     @extend_schema(tags=TAG, summary="Add a rule to a DRAFT", request=RuleIn, responses={201: dict})
+    @audit.atomic_action
     def post(self, request, ver):
         version = ver
         rs = _draft(version)
@@ -331,6 +335,7 @@ class RuleDetailView(StaffView):
         return Response(rule_out(self._rule(version, code)))
 
     @extend_schema(tags=TAG, summary="Change a rule of a DRAFT", request=RuleIn, responses={200: dict})
+    @audit.atomic_action
     def patch(self, request, ver, code):
         version = ver
         _draft(version)
@@ -346,6 +351,7 @@ class RuleDetailView(StaffView):
         return Response(rule_out(rule))
 
     @extend_schema(tags=TAG, summary="Remove a rule from a DRAFT", responses={204: None})
+    @audit.atomic_action
     def delete(self, request, ver, code):
         version = ver
         _draft(version)
@@ -520,7 +526,11 @@ def history_out(h: PriceHistory) -> dict:
 
 
 class HistoryView(StaffView):
-    @extend_schema(tags=TAG, summary="Price history (filter: variant, sku, outcome, cause)", responses={200: dict})
+    @extend_schema(
+        tags=TAG,
+        summary="Price history, newest first (filter: variant, sku, outcome, cause, from, to)",
+        responses={200: dict},
+    )
     def get(self, request):
         qs = PriceHistory.objects.select_related("variant", "actor")
         p = request.query_params
@@ -531,9 +541,78 @@ class HistoryView(StaffView):
         for field in ("outcome", "cause"):
             if p.get(field):
                 qs = qs.filter(**{field: p[field]})
+        for field, lookup in (("from", "created_at__gte"), ("to", "created_at__lte")):
+            if p.get(field):
+                parsed = price_listing.parse_datetime(p[field])
+                if parsed is None:
+                    raise InvalidFilter(f"Invalid {field} timestamp.")
+                qs = qs.filter(**{lookup: parsed})
         paginator = StandardPagination()
         page = paginator.paginate_queryset(qs, request)
         return paginator.get_paginated_response([history_out(h) for h in page])
+
+
+class PriceListView(StaffView):
+    @extend_schema(
+        tags=TAG,
+        summary=(
+            "Variant prices with source price, converted IRR/IRT price, rate and last calculation "
+            "(filter: search, sku, product, currency, source, origin, status=priced|unpriced|blocked|manual, "
+            "is_active, updated_from, updated_to; ordering=sku|final_irr|computed_at)"
+        ),
+        responses={200: dict},
+    )
+    def get(self, request):
+        paginator = StandardPagination()
+        page = paginator.paginate_queryset(price_listing.variant_queryset(request.query_params), request)
+        return paginator.get_paginated_response(price_listing.rows(page))
+
+
+def _variant_for_price(ref):
+    qs = price_listing.variant_queryset({})
+    try:
+        variant = qs.filter(public_id=ref).first()
+    except (ValueError, TypeError):
+        variant = None
+    if variant is None:
+        raise NotFound()
+    return variant
+
+
+class PriceDetailView(StaffView):
+    @extend_schema(tags=TAG, summary="One variant price with its breakdown and recent history", responses={200: dict})
+    def get(self, request, id):
+        variant = _variant_for_price(id)
+        row = price_listing.rows([variant], detail=True)[0]
+        recent = PriceHistory.objects.filter(variant=variant).select_related("variant", "actor").order_by("-sequence")[:20]
+        row["history"] = [history_out(h) for h in recent]
+        return Response(row)
+
+
+class ManualPriceView(StaffView):
+    class In(serializers.Serializer):
+        original_amount = serializers.CharField(max_length=30)
+        original_currency = serializers.CharField(max_length=3)
+        list_irr = serializers.CharField(max_length=24)
+        final_irr = serializers.CharField(max_length=24)
+        reason = serializers.CharField(max_length=300)
+
+    required_permissions = {"POST": PERM}
+
+    @extend_schema(
+        tags=TAG,
+        summary="Set a manual price (whole IRR, final <= list, reason required). History + audit keep the old value.",
+        request=In,
+        responses={200: dict},
+    )
+    def post(self, request, id):
+        variant = _variant_for_price(id)
+        data = self.In(data=request.data)
+        data.is_valid(raise_exception=True)
+        with transaction.atomic():
+            result = manual_pricing.set_manual_price(variant, actor=request.user, request=request, **data.validated_data)
+        fresh = _variant_for_price(id)
+        return Response({**result, "price": price_listing.rows([fresh])[0]})
 
 
 class QuoteListView(StaffView):
@@ -560,6 +639,7 @@ class QuoteDetailView(StaffView):
 
 class QuoteExpireView(StaffView):
     @extend_schema(tags=TAG, summary="Expire an open quote now", request=None, responses={200: dict})
+    @audit.atomic_action
     def post(self, request, id):
         quote = PriceQuote.objects.filter(public_id=id).first()
         if quote is None:

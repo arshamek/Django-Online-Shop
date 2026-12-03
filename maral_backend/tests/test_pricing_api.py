@@ -5,6 +5,7 @@ import uuid
 from decimal import Decimal as D
 
 import pytest
+from django.contrib.auth.models import Group, Permission
 
 from apps.audit.models import AuditLog
 from apps.catalog.models import VariantPrice
@@ -464,7 +465,7 @@ def test_staff_quote_detail_has_the_full_calculation(finance):
 
 
 # ------------------------------------------------------------------------------ staff: currencies
-def test_configure_source_route_and_manual_rate_end_to_end(finance):
+def test_configure_source_route_and_manual_rate_end_to_end(finance, make_staff, login):
     s1()
     v = priced_variant("1000", "TRY")
     src = post(
@@ -500,20 +501,26 @@ def test_configure_source_route_and_manual_rate_end_to_end(finance):
     )
     assert route_r.status_code == 201
     assert repricing.reprice_variant(v.pk).outcome == "blocked"  # route exists, no rate yet
-    manual_r = post(
-        finance, "/staff/currencies/rates", {"base": "TRY", "rate": "15000", "note": "agent quote", "source": "agent"}
-    )
+    manual_body = {"base": "TRY", "rate": "15000", "note": "agent quote", "source": "agent"}
+    # Phase 10: setting a manual rate needs its own permission; Finance Manager alone is refused.
+    assert post(finance, "/staff/currencies/rates", manual_body).status_code == 403
+    rates_group = Group.objects.create(name="manual-rate-setters")
+    rates_group.permissions.add(Permission.objects.get(codename="rates_manual_set"))
+    rate_setter = make_staff(role="Finance Manager")
+    rate_setter.groups.add(rates_group)
+    setter = login(rate_setter)
+    manual_r = post(setter, "/staff/currencies/rates", manual_body)
     assert manual_r.status_code == 201 and manual_r.json()["is_manual"] is True
     assert VariantPrice.objects.get(variant=v).final_irr == D("25700000")  # the new rate flowed into the price
     assert (
         post(
-            finance, "/staff/currencies/rates", {"base": "TRY", "rate": "0", "note": "x", "source": "agent"}
+            setter, "/staff/currencies/rates", {"base": "TRY", "rate": "0", "note": "x", "source": "agent"}
         ).status_code
         == 422
     )
     assert (
         post(
-            finance, "/staff/currencies/rates", {"base": "TRY", "rate": "1", "note": "", "source": "agent"}
+            setter, "/staff/currencies/rates", {"base": "TRY", "rate": "1", "note": "", "source": "agent"}
         ).status_code
         == 400
     )

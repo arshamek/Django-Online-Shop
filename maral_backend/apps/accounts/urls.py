@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from .views import auth, me, staff
+from .views import auth, me, staff, staff_users
 
 urlpatterns = [
     # Authentication
@@ -52,4 +52,21 @@ urlpatterns = [
         name="staff-customer-revoke-sessions",
     ),
     path("staff/audit-logs", staff.StaffAuditLogListView.as_view(), name="staff-audit-logs"),
+    # Staff accounts and roles (Phase 10, Stage 6)
+    path("staff/users", staff_users.StaffUserListView.as_view(), name="staff-users"),
+    path("staff/users/<uuid:id>", staff_users.StaffUserDetailView.as_view(), name="staff-user"),
+    path(
+        "staff/users/<uuid:id>/deactivate", staff_users.StaffUserDeactivateView.as_view(), name="staff-user-deactivate"
+    ),
+    path(
+        "staff/users/<uuid:id>/reactivate", staff_users.StaffUserReactivateView.as_view(), name="staff-user-reactivate"
+    ),
+    path("staff/users/<uuid:id>/unlock", staff_users.StaffUserUnlockView.as_view(), name="staff-user-unlock"),
+    path(
+        "staff/users/<uuid:id>/revoke-sessions",
+        staff_users.StaffUserRevokeSessionsView.as_view(),
+        name="staff-user-revoke-sessions",
+    ),
+    path("staff/users/<uuid:id>/roles", staff_users.StaffUserRolesView.as_view(), name="staff-user-roles"),
+    path("staff/roles", staff_users.StaffRoleMatrixView.as_view(), name="staff-roles"),
 ]

@@ -87,6 +87,7 @@ def _mirror_to_order(shipment: Shipment) -> None:
 
 
 # ------------------------------------------------------------------------------------------------ create / tracking
+@audit.atomic_action
 def create_shipment(
     order, *, actor=None, carrier: str = "", tracking_number: str = "", use_provider: bool = False
 ) -> Shipment:
@@ -134,6 +135,7 @@ def create_shipment(
     return shipment
 
 
+@audit.atomic_action
 def set_tracking(shipment: Shipment, *, carrier: str, tracking_number: str, actor=None) -> Shipment:
     number = clean_tracking_number(tracking_number)
     if not number:
@@ -160,6 +162,7 @@ def set_tracking(shipment: Shipment, *, carrier: str, tracking_number: str, acto
 
 
 # ------------------------------------------------------------------------------------------------ status machine
+@audit.atomic_action
 def apply_status(
     shipment: Shipment, status: str, *, actor=None, source: str = EventSource.STAFF, description: str = "", location: str = "",
     occurred_at=None, external_id: str = "", raw=None, sync_order: bool = True, strict: bool = True,

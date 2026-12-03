@@ -16,9 +16,11 @@ def _guard(actor: User, target: User) -> None:
         raise PermissionDenied("Only a Super Admin can act on staff accounts.", "permission_denied")
 
 
+@audit.atomic_action
 def suspend(request, actor: User, target: User, reason: str) -> User:
     _guard(actor, target)
     target.status = AccountStatus.SUSPENDED
+    target._access_audit_handled = True  # audited below
     target.save(update_fields=["status"])
     revoked = sessions.revoke_user_sessions(target, SessionEnd.STAFF)
     audit.record(
@@ -27,14 +29,17 @@ def suspend(request, actor: User, target: User, reason: str) -> User:
     return target
 
 
+@audit.atomic_action
 def reactivate(request, actor: User, target: User) -> User:
     _guard(actor, target)
     target.status = AccountStatus.ACTIVE
+    target._access_audit_handled = True  # audited below
     target.save(update_fields=["status"])
     audit.record("staff.customer.reactivated", request=request, actor=actor, target=target)
     return target
 
 
+@audit.atomic_action
 def unlock(request, actor: User, target: User) -> User:
     _guard(actor, target)
     target.failed_login_count = 0
@@ -44,6 +49,7 @@ def unlock(request, actor: User, target: User) -> User:
     return target
 
 
+@audit.atomic_action
 def revoke_sessions(request, actor: User, target: User) -> int:
     _guard(actor, target)
     revoked = sessions.revoke_user_sessions(target, SessionEnd.STAFF)

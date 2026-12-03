@@ -4,7 +4,8 @@ permission: `accounts.imports_manage` (run / watch / preview / publish) or `acco
 (approve / reject match decisions). State-changing calls are audited.
 """
 
-from django.db.models import Q
+from django.db import transaction
+from django.db.models import Count, Q
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
@@ -38,6 +39,7 @@ from ..services.publication import publish
 
 MANAGE = "accounts.imports_manage"
 REVIEW = "accounts.imports_review_matches"
+PUBLISH = "accounts.products_publish"  # publishing is a catalogue decision, not an import one
 TAG = ["staff-imports"]
 
 
@@ -123,6 +125,30 @@ def _paginate(view, request, qs, row):
     return paginator.get_paginated_response([row(x) for x in page])
 
 
+def _day_bounds(params, prefix_from: str, prefix_to: str, qs, field: str):
+    """Inclusive date filters (YYYY-MM-DD) in the server time zone."""
+    from datetime import date, datetime, time, timedelta
+
+    from django.utils import timezone
+
+    def parse(name, plus=0):
+        raw = params.get(name)
+        if not raw:
+            return None
+        try:
+            day = date.fromisoformat(raw) + timedelta(days=plus)
+        except ValueError:
+            raise DomainError(f"`{name}` must be YYYY-MM-DD.", code="invalid_filter", fields={name: ["Use YYYY-MM-DD."]}) from None
+        return timezone.make_aware(datetime.combine(day, time.min))
+
+    start, end = parse(prefix_from), parse(prefix_to, 1)
+    if start:
+        qs = qs.filter(**{f"{field}__gte": start})
+    if end:
+        qs = qs.filter(**{f"{field}__lt": end})
+    return qs
+
+
 class StartSerializer(serializers.Serializer):
     source = serializers.SlugRelatedField(slug_field="code", queryset=ProductSource.objects.filter(is_active=True))
     job_type = serializers.ChoiceField(choices=JobType.choices)
@@ -137,6 +163,16 @@ class SourcesView(ImportsView):
     @extend_schema(responses=OpenApiTypes.OBJECT, tags=TAG, operation_id="staff_import_sources")
     def get(self, request):
         rows = []
+        pending = {
+            r["source__code"]: r["n"]
+            for r in ExternalProduct.objects.filter(pipeline_status=PipelineStatus.PENDING_REVIEW)
+            .order_by()
+            .values("source__code")
+            .annotate(n=Count("pk"))
+        }
+        last_job = {}
+        for job in ImportJob.objects.select_related("source").order_by("-created_at", "-id")[:200]:
+            last_job.setdefault(job.source.code, job)
         for source in ProductSource.objects.order_by("sort_order", "id"):
             try:
                 provider = get_provider(source)
@@ -161,6 +197,15 @@ class SourcesView(ImportsView):
                         "trusted_gtin": caps.gtin_trusted,
                     },
                     "rate_limit_per_min": source.rate_limit_per_min,
+                    "pending_review": pending.get(source.code, 0),
+                    "last_job": None
+                    if source.code not in last_job
+                    else {
+                        "id": str(last_job[source.code].public_id),
+                        "status": last_job[source.code].status,
+                        "created_at": last_job[source.code].created_at,
+                        "finished_at": last_job[source.code].finished_at,
+                    },
                 }
             )
         return Response({"results": rows})
@@ -169,12 +214,31 @@ class SourcesView(ImportsView):
 class JobListCreateView(ImportsView):
     @extend_schema(responses=OpenApiTypes.OBJECT, tags=TAG, operation_id="staff_import_jobs_list")
     def get(self, request):
+        """
+        Filters: status, source, job_type, trigger, provider_mode, has_failures=true|false, created_from / created_to
+        (YYYY-MM-DD). Newest first. This is the import history.
+        """
+        params = request.query_params
         qs = ImportJob.objects.select_related("source", "requested_by")
-        for param, field in (("status", "status"), ("source", "source__code"), ("job_type", "job_type")):
-            value = request.query_params.get(param)
+        for param, field, allowed in (
+            ("status", "status", JobStatus.values),
+            ("job_type", "job_type", JobType.values),
+        ):
+            value = params.get(param)
             if value:
+                if value not in allowed:
+                    raise DomainError(f"Unknown {param}.", code="invalid_filter", fields={param: ["Unknown value."]})
                 qs = qs.filter(**{field: value})
-        return _paginate(self, request, qs, job_out)
+        for param, field in (("source", "source__code"), ("trigger", "trigger"), ("provider_mode", "provider_mode")):
+            if params.get(param):
+                qs = qs.filter(**{field: params[param]})
+        failures = params.get("has_failures")
+        if failures in ("true", "false"):
+            qs = qs.filter(n_failed__gt=0) if failures == "true" else qs.filter(n_failed=0)
+        elif failures:
+            raise DomainError("`has_failures` must be true or false.", code="invalid_filter", fields={"has_failures": ["Use true or false."]})
+        qs = _day_bounds(params, "created_from", "created_to", qs, "created_at")
+        return _paginate(self, request, qs.order_by("-created_at", "-id"), job_out)
 
     @extend_schema(request=StartSerializer, responses=OpenApiTypes.OBJECT, tags=TAG, operation_id="staff_import_start")
     def post(self, request):
@@ -216,6 +280,7 @@ class JobCancelView(ImportsView):
     required_permissions = {"POST": MANAGE}
 
     @extend_schema(request=None, responses=OpenApiTypes.OBJECT, tags=TAG, operation_id="staff_import_cancel")
+    @audit.atomic_action
     def post(self, request, id):
         job = jobs.request_cancel(_job(id), request.user)
         audit.record(
@@ -226,6 +291,7 @@ class JobCancelView(ImportsView):
 
 class JobRetryView(ImportsView):
     @extend_schema(request=None, responses=OpenApiTypes.OBJECT, tags=TAG, operation_id="staff_import_retry")
+    @audit.atomic_action
     def post(self, request, id):
         job = jobs.retry_job(_job(id), request.user)
         audit.record(
@@ -306,9 +372,14 @@ class ProductListView(ImportsView):
                 qs = qs.filter(**{field: value})
         if request.query_params.get("source"):
             qs = qs.filter(source__code=request.query_params["source"])
+        if request.query_params.get("data_origin"):
+            qs = qs.filter(data_origin=request.query_params["data_origin"])
+        if request.query_params.get("needs_review") == "true":
+            qs = qs.filter(pipeline_status=PipelineStatus.PENDING_REVIEW)
         q = request.query_params.get("q", "").strip()
         if q:
             qs = qs.filter(Q(external_id__iexact=q) | Q(raw_title__icontains=q) | Q(raw_brand__icontains=q))
+        qs = _day_bounds(request.query_params, "updated_from", "updated_to", qs, "updated_at")
         return _paginate(self, request, qs, _listing_row)
 
 
@@ -336,6 +407,7 @@ class ProductApproveView(ReviewView):
     @extend_schema(
         request=ApproveSerializer, responses=OpenApiTypes.OBJECT, tags=TAG, operation_id="staff_import_approve"
     )
+    @audit.atomic_action
     def post(self, request, id):
         ext = _listing(id)
         ser = ApproveSerializer(data=request.data)
@@ -383,6 +455,7 @@ class ProductRejectView(ReviewView):
     @extend_schema(
         request=RejectSerializer, responses=OpenApiTypes.OBJECT, tags=TAG, operation_id="staff_import_reject"
     )
+    @audit.atomic_action
     def post(self, request, id):
         ser = RejectSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
@@ -393,10 +466,50 @@ class ProductRejectView(ReviewView):
         return Response(preview.build_preview(ext))
 
 
+class BulkRejectSerializer(serializers.Serializer):
+    ids = serializers.ListField(child=serializers.UUIDField(), allow_empty=False, max_length=50)
+    reason = serializers.CharField(max_length=150, required=False, allow_blank=True, default="")
+
+
+class ProductBulkRejectView(ReviewView):
+    """
+    Reject up to 50 listings with the same service as the single endpoint. There is deliberately no bulk approve:
+    approving needs a decision per listing (match to an existing product or create a new one).
+    """
+
+    @extend_schema(
+        request=BulkRejectSerializer, responses=OpenApiTypes.OBJECT, tags=TAG, operation_id="staff_import_bulk_reject"
+    )
+    def post(self, request):
+        ser = BulkRejectSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        results = []
+        for public_id in dict.fromkeys(ser.validated_data["ids"]):
+            ext = ExternalProduct.objects.filter(public_id=public_id).first()
+            if ext is None:
+                results.append({"id": str(public_id), "ok": False, "error": "not_found"})
+                continue
+            try:
+                with transaction.atomic():
+                    ext = pipeline.reject(ext, request.user, ser.validated_data["reason"])
+                    audit.record(
+                        "imports.product.rejected",
+                        request=request,
+                        actor=request.user,
+                        target=("externalproduct", ext.public_id),
+                        bulk=True,
+                    )
+                results.append({"id": str(public_id), "ok": True, "pipeline_status": ext.pipeline_status})
+            except DomainError as exc:
+                results.append({"id": str(public_id), "ok": False, "error": exc.get_codes(), "message": str(exc.detail)})
+        return Response({"requested": len(results), "rejected": sum(r["ok"] for r in results), "results": results})
+
+
 class ProductPublishView(ImportsView):
-    required_permissions = {"POST": MANAGE}
+    required_permissions = {"POST": PUBLISH}
 
     @extend_schema(request=None, responses=OpenApiTypes.OBJECT, tags=TAG, operation_id="staff_import_publish")
+    @audit.atomic_action
     def post(self, request, id):
         ext = publish(_listing(id), request.user)
         audit.record(

@@ -2,6 +2,7 @@
 
 from django.db import transaction
 from django.utils import timezone
+from rest_framework.exceptions import PermissionDenied
 
 from apps.common.exceptions import BusinessRuleViolation
 
@@ -31,10 +32,20 @@ def publish_blockers(product: Product) -> list[str]:
     return problems
 
 
+PUBLISH_PERMISSION = "accounts.products_publish"
+
+
 @transaction.atomic
-def change_status(product: Product, new_status: str) -> Product:
+def change_status(product: Product, new_status: str, actor=None) -> Product:
+    """
+    `actor` is the staff member asking. Publishing (-> ACTIVE) needs `accounts.products_publish`, checked here so no
+    caller (API view, Django Admin action, import publish) can bypass it. `actor=None` means a system path
+    (demo seeding, tasks) that has no user.
+    """
     if new_status == product.status:
         return product
+    if new_status == ProductStatus.ACTIVE and actor is not None and not actor.has_perm(PUBLISH_PERMISSION):
+        raise PermissionDenied("You do not have permission to publish products.", "permission_denied")
     if new_status not in ALLOWED.get(product.status, set()):
         raise BusinessRuleViolation(
             f"Cannot move a {product.status} product to {new_status}.", code="invalid_transition"

@@ -4,6 +4,8 @@ import json
 import re
 from decimal import Decimal
 
+from django.db.models import Q
+from django.utils.dateparse import parse_datetime
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, viewsets
 from rest_framework.exceptions import NotFound
@@ -16,6 +18,7 @@ from apps.accounts.permissions import HasStaffPermission, IsStaff
 from apps.accounts.views.base import NoStoreMixin
 from apps.audit import services as audit
 from apps.common.api.pagination import StandardPagination
+from apps.common.exceptions import InvalidFilter
 from apps.orders.models import Order
 
 from . import addresses
@@ -45,10 +48,12 @@ class ConfigViewSet(NoStoreMixin, viewsets.ModelViewSet):
     ]  # deactivate instead of delete (orders reference them)
     audit_name = "shipping_config"
 
+    @audit.atomic_action
     def perform_create(self, serializer):
         obj = serializer.save()
         audit.record(f"{self.audit_name}.created", request=self.request, target=obj, id=obj.pk)
 
+    @audit.atomic_action
     def perform_update(self, serializer):
         obj = serializer.save()
         audit.record(
@@ -220,26 +225,71 @@ def _order(public_id) -> Order:
     return obj
 
 
+PROBLEM_STATUSES = (ShipmentStatus.FAILED_ATTEMPT, ShipmentStatus.EXCEPTION, ShipmentStatus.RETURNED)
+SHIPMENT_ORDERING = {"created_at": "created_at", "shipped_at": "shipped_at", "status": "status"}
+
+
+def _shipment_row(s) -> dict:
+    return shipment_out(s, "en", staff=True) | {
+        "problem": s.status in PROBLEM_STATUSES,
+        "data_source": "Carrier events recorded in this system; `last_synced_at` is the last time they were pulled.",
+        "carrier_cost": {"status": "unavailable", "note": "No actual or estimated carrier cost is recorded per shipment."},
+    }
+
+
 class StaffShipmentsView(ShipmentBase):
-    @extend_schema(tags=TAG, summary="Shipments (?status=, ?open=1, ?order=CODE)", responses={200: dict})
+    @extend_schema(
+        tags=TAG,
+        summary=(
+            "Shipments (filter: status, open=1, problem=1, order=CODE, provider, carrier, has_tracking, "
+            "date_from/date_to on creation; search: tracking number, carrier reference, order code; "
+            "ordering=created_at|shipped_at|status). Viewing never contacts a carrier."
+        ),
+        responses={200: dict},
+    )
     def get(self, request):
         qs = Shipment.objects.select_related("order").prefetch_related("events")
         p = request.query_params
-        if p.get("status") in ShipmentStatus.values:
+        if p.get("status"):
+            if p["status"] not in ShipmentStatus.values:
+                raise InvalidFilter(f"status must be one of {', '.join(ShipmentStatus.values)}.")
             qs = qs.filter(status=p["status"])
         if p.get("open") in ("1", "true"):
             qs = qs.exclude(status__in=shipments.TERMINAL)
+        if p.get("problem") in ("1", "true"):
+            qs = qs.filter(status__in=PROBLEM_STATUSES)
         if p.get("order"):
             qs = qs.filter(order__code=p["order"].upper())
+        if p.get("provider"):
+            qs = qs.filter(provider_key=p["provider"])
+        if p.get("carrier"):
+            qs = qs.filter(carrier__icontains=p["carrier"])
+        if p.get("has_tracking") in ("1", "true"):
+            qs = qs.exclude(tracking_number="")
+        elif p.get("has_tracking") in ("0", "false"):
+            qs = qs.filter(tracking_number="")
+        for field, lookup in (("date_from", "created_at__gte"), ("date_to", "created_at__lte")):
+            if p.get(field):
+                parsed = parse_datetime(p[field])
+                if parsed is None:
+                    raise InvalidFilter(f"Invalid {field} timestamp.")
+                qs = qs.filter(**{lookup: parsed})
+        if p.get("search"):
+            term = p["search"].strip()
+            qs = qs.filter(Q(tracking_number=term) | Q(carrier_reference=term) | Q(order__code__icontains=term))
+        ordering = p.get("ordering", "-created_at")
+        if ordering.lstrip("-") not in SHIPMENT_ORDERING:
+            raise InvalidFilter(f"Unknown ordering {ordering!r}.")
+        qs = qs.order_by(("-" if ordering.startswith("-") else "") + SHIPMENT_ORDERING[ordering.lstrip("-")], "-id")
         paginator = StandardPagination()
         page = paginator.paginate_queryset(qs, request)
-        return paginator.get_paginated_response([shipment_out(s, "en", staff=True) for s in page])
+        return paginator.get_paginated_response([_shipment_row(s) for s in page])
 
 
 class StaffShipmentView(ShipmentBase):
     @extend_schema(tags=TAG, summary="Shipment with its full history", responses={200: dict})
     def get(self, request, shipment_id):
-        return Response(shipment_out(_shipment(shipment_id), "en", staff=True))
+        return Response(_shipment_row(_shipment(shipment_id)))
 
 
 class OrderShipmentIn(serializers.Serializer):
@@ -320,4 +370,12 @@ class StaffShipmentSyncView(ShipmentBase):
     def post(self, request, shipment_id):
         shipment = _shipment(shipment_id)
         new_events = shipments.sync_from_provider(shipment)
+        audit.record(
+            "shipment.synced",
+            request=request,
+            target=shipment.order,
+            shipment=str(shipment.public_id),
+            provider=shipment.provider_key,
+            new_events=new_events,
+        )
         return Response({"new_events": new_events, "shipment": shipment_out(_shipment(shipment_id), "en", staff=True)})

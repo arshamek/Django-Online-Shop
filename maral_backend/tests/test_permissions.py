@@ -99,8 +99,9 @@ ACTIONS = {
 EXPECTED = {
     "Product Manager": set(),
     "Import Manager": set(),
-    "Finance Manager": set(),
-    "Order Manager": {"customers_view", "customers_view_detail"},
+    # Finance / Order Managers reach the audit endpoint but only see their own area (see test_stage2_audit_scope).
+    "Finance Manager": {"auditlog_view"},
+    "Order Manager": {"customers_view", "customers_view_detail", "auditlog_view"},
     "Customer Support": {"customers_view", "customers_view_detail", "customers_suspend", "customers_unlock"},
     "Super Admin": set(ACTIONS),
 }

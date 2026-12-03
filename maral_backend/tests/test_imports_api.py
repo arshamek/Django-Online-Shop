@@ -66,8 +66,8 @@ def test_anonymous_customers_and_unrelated_staff_are_refused(method, url, client
     assert getattr(client, method)(url).status_code in (401, 403)
     customer = login(make_user())
     assert getattr(customer, method)(url, {}, format="json").status_code == 403
-    catalog_only = login(make_staff(role="Product Manager"))
-    assert getattr(catalog_only, method)(url, {}, format="json").status_code == 403
+    unrelated = login(make_staff(role="Customer Support"))  # staff with no catalogue / import permission
+    assert getattr(unrelated, method)(url, {}, format="json").status_code == 403
 
 
 def test_each_action_needs_its_own_permission(make_staff, login, src):
@@ -79,6 +79,9 @@ def test_each_action_needs_its_own_permission(make_staff, login, src):
     for method, url in (("post", f"{BASE}/jobs"), ("get", f"{BASE}/jobs"), ("post", f"{BASE}/products/{NOPE}/publish")):
         assert getattr(review_only, method)(url, {}, format="json").status_code == 403
     assert manage_only.get(f"{BASE}/jobs").status_code == 200
+    # Phase 10: publishing is `products_publish`, not an import permission.
+    assert manage_only.post(f"{BASE}/products/{NOPE}/publish", {}, format="json").status_code == 403
+    assert only("products_publish", make_staff, login).post(f"{BASE}/products/{NOPE}/publish").status_code == 404
 
 
 # ------------------------------------------------------------------ jobs
@@ -225,7 +228,8 @@ def test_reject_archives_the_listing(manager, src):
     assert AuditLog.objects.filter(action="imports.product.rejected").exists()
 
 
-def test_publish_endpoint_applies_the_business_rules(manager, src):
+def test_publish_endpoint_applies_the_business_rules(make_staff, login, src):
+    manager = login(make_staff(role="Product Manager"))  # holds products_publish; Import Manager does not (Phase 10)
     ext = import_one(src, make_product()).ext
     blocked = manager.post(f"{BASE}/products/{ext.public_id}/publish")
     assert blocked.status_code == 422 and blocked.data["error"]["code"] == "not_ready_to_publish"

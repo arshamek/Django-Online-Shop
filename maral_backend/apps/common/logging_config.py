@@ -1,16 +1,12 @@
 """Structured logging: JSON in production, readable console in development."""
 
 import logging
-import re
 
 import structlog
 
 from .context import request_id_var, task_id_var
-
-_SENSITIVE_KEY = re.compile(
-    r"(pass(word|wd)?|secret|token|authorization|cookie|api[_-]?key|otp|session|csrf|card|cvv|iban)",
-    re.IGNORECASE,
-)
+from .redaction import SENSITIVE_KEY as _SENSITIVE_KEY
+from .redaction import redact_value
 
 
 def add_correlation_context(logger, method_name, event_dict):
@@ -28,6 +24,8 @@ def redact_sensitive(logger, method_name, event_dict):
     for key in list(event_dict):
         if _SENSITIVE_KEY.search(key):
             event_dict[key] = "[REDACTED]"
+        elif isinstance(event_dict[key], (dict, list, tuple)):
+            event_dict[key] = redact_value(event_dict[key])  # nested values too
     return event_dict
 
 

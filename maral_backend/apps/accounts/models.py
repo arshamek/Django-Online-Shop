@@ -260,4 +260,18 @@ class StaffPermissions(models.Model):
             ("orders_view", "Can view orders"),
             ("orders_manage", "Can change order status and procurement"),
             ("ai_manage", "Can configure the AI shopping assistant and handle purchase inquiries"),
+            # Phase 10 (administration). Separate from catalog_manage / imports_manage / pricing_manage on purpose.
+            ("products_publish", "Can publish (activate) products, including imported products"),
+            ("rates_manual_set", "Can set manual exchange rates"),
+            ("translations_approve", "Can approve or reject translations and replace approved ones"),
+            ("support_notes_view", "Can read internal customer support notes"),
+            ("support_notes_manage", "Can add internal customer support notes"),
+            ("auditlog_finance_view", "Can view audit events about finance, payments, refunds and pricing"),
+            ("auditlog_orders_view", "Can view audit events about orders and shipments"),
+            ("dashboard_view", "Can open the operational administration dashboard (counts, no money)"),
+            ("dashboard_finance_view", "Can see financial figures on the administration dashboard"),
+            ("reports_view", "Can view administration and financial reports"),
+            ("monitoring_view", "Can view system monitoring"),
+            # Phase 10 Stage 6. Read-only: changing staff accounts / roles is never delegable (Super Admin only).
+            ("staff_users_view", "Can view staff accounts, their roles and the role / permission matrix"),
         ]

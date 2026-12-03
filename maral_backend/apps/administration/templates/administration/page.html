@@ -1,0 +1,40 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; Administration &rsaquo; {{ title }}</div>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+  {% if monitoring_page %}
+  <p class="help">Nothing on this page contacts a payment, shipping, AI, translation, marketplace or exchange-rate provider. <b>configured</b> means set up, not reachable. Each entry shows its <b>evidence</b> (active_probe, stored_state, configuration, none). <a href="?probe_workers=true">Also ping Celery workers</a> (waits up to 1 second).</p>
+  {% else %}
+  <form method="get" style="margin-bottom:1em">
+    <label>From <input type="date" name="date_from" value="{{ date_from }}"></label>
+    <label>To <input type="date" name="date_to" value="{{ date_to }}"></label>
+    {% if report == "orders" or report == "product-profitability" %}<label>Order type <input name="order_type" value="{{ request.GET.order_type }}" placeholder="optional"></label>{% endif %}
+    {% if report == "orders" or report == "refunds" %}<label>Status <input name="status" value="{{ request.GET.status }}" placeholder="optional"></label>{% endif %}
+    <input type="submit" value="Apply">
+  </form>
+  {% endif %}
+  {% if not monitoring_page %}<p class="help">All amounts are IRR (rials), exactly as recorded. Estimated and provisional figures are labelled; unavailable figures are shown as — and are never zero.</p>{% endif %}
+  {% if error %}<p class="errornote">{{ error }}</p>{% endif %}
+  {% for section in sections %}
+  <div class="module">
+    <table style="width:100%">
+      <caption>{{ section.title }}</caption>
+      {% if section.kind == "table" %}
+      <thead><tr>{% for c in section.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in section.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      {% else %}
+      <tbody>{% for key, value in section.rows %}<tr><th scope="row" style="width:35%">{{ key }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody>
+      {% endif %}
+    </table>
+  </div>
+  {% endfor %}
+  {% if pager and pager.pages > 1 %}
+  <p class="paginator">Page {{ pager.number }} of {{ pager.pages }} ({{ pager.total }} rows):
+    {% if pager.number > 1 %}<a href="?{{ extra_query }}&page={{ pager.number|add:'-1' }}">previous</a>{% endif %}
+    {% if pager.number < pager.pages %}<a href="?{{ extra_query }}&page={{ pager.number|add:'1' }}">next</a>{% endif %}
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

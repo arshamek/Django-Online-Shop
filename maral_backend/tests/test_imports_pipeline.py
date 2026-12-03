@@ -325,10 +325,16 @@ def test_reject_archives_and_later_imports_do_not_resurrect_it():
     assert again.action == "skipped" and again.ext.pipeline_status == S.ARCHIVED and Product.objects.count() == 0
 
 
-def test_a_published_listing_cannot_be_rejected():
+@pytest.fixture
+def publisher(make_staff):
+    """Staff member who may publish (Product Manager holds products_publish)."""
+    return make_staff(role="Product Manager")
+
+
+def test_a_published_listing_cannot_be_rejected(publisher):
     src, *_ = world()
     ext = ready_listing(src)
-    publish(ext)
+    publish(ext, publisher)
     with pytest.raises(Conflict):
         pipeline.reject(ext, None)
 
@@ -408,25 +414,25 @@ def fake_price(product_id, variant_ids):
     CALLS.append(("price", product_id, len(variant_ids)))
 
 
-def test_publish_enforces_every_business_rule():
+def test_publish_enforces_every_business_rule(publisher):
     src, *_ = world()
     ext = import_one(src, make_product()).ext
     with pytest.raises(BusinessRuleViolation) as info:
-        publish(ext)
+        publish(ext, publisher)
     assert info.value.detail.code == "not_ready_to_publish"
     ext = ready_listing(src)
     ProductImage.objects.all().delete()
     ext.refresh_from_db()
     with pytest.raises(BusinessRuleViolation) as info:
-        publish(ext)
+        publish(ext, publisher)
     assert "image_missing" in info.value.fields["blockers"]
 
 
-def test_publish_makes_the_product_visible_and_marks_every_listing():
+def test_publish_makes_the_product_visible_and_marks_every_listing(publisher):
     src, *_ = world()
     ext = ready_listing(src)
     assert readiness.publication_blockers(ext) == []
-    publish(ext)
+    publish(ext, publisher)
     ext.refresh_from_db()
     product = ext.canonical_product
     product.refresh_from_db()
@@ -434,16 +440,16 @@ def test_publish_makes_the_product_visible_and_marks_every_listing():
     assert Product.objects.visible().filter(pk=product.pk).exists()
 
 
-def test_fixture_data_can_never_be_published_in_production(settings):
+def test_fixture_data_can_never_be_published_in_production(settings, publisher):
     settings.IMPORTS_ALLOW_FIXTURE_PUBLISH = False
     src, *_ = world()
     ext = ready_listing(src)
     assert "fixture_data_cannot_be_published" in readiness.publication_blockers(ext)
     with pytest.raises(BusinessRuleViolation):
-        publish(ext)
+        publish(ext, publisher)
     ExternalProduct.objects.filter(pk=ext.pk).update(data_origin="live")
     ext.refresh_from_db()
-    publish(ext)
+    publish(ext, publisher)
 
 
 def test_listing_gone_from_the_source_blocks_publication():
@@ -454,12 +460,70 @@ def test_listing_gone_from_the_source_blocks_publication():
     assert "listing_not_active_at_source" in readiness.publication_blockers(ext)
 
 
-def test_auto_publish_is_off_by_default_and_works_when_enabled(settings):
+def test_auto_publish_is_off_by_default_and_needs_an_authorised_policy_actor(settings, publisher, make_staff):
+    from apps.audit.models import AuditLog
+
     src, *_ = world()
     ext = ready_listing(src)
     assert ext.pipeline_status == S.READY_TO_PUBLISH  # default: staff decide
     settings.IMPORTS_AUTO_PUBLISH = True
+    # switched on but nobody is named: nothing is published (it never publishes anonymously)
+    settings.IMPORTS_AUTO_PUBLISH_ACTOR_EMAIL = ""
+    assert readiness.refresh_readiness(ext) == S.READY_TO_PUBLISH
+    # a named account WITHOUT products_publish (an Import Manager) is not a valid actor either
+    importer = make_staff(role="Import Manager")
+    settings.IMPORTS_AUTO_PUBLISH_ACTOR_EMAIL = importer.email
+    assert readiness.refresh_readiness(ext) == S.READY_TO_PUBLISH
+    # an unknown address, an inactive account and a non-staff account are refused too
+    settings.IMPORTS_AUTO_PUBLISH_ACTOR_EMAIL = "nobody@example.com"
+    assert readiness.refresh_readiness(ext) == S.READY_TO_PUBLISH
+    # explicit policy + an authorised account: published, in that account's name, and audited
+    settings.IMPORTS_AUTO_PUBLISH_ACTOR_EMAIL = publisher.email
     assert readiness.refresh_readiness(ext) == S.PUBLISHED
+    event = AuditLog.objects.get(action="imports.product.auto_published")
+    assert event.actor_id == publisher.pk and event.metadata["via"] == "policy"
+
+
+def test_auto_publish_actor_loses_the_right_when_the_permission_is_removed(settings, publisher):
+    from apps.accounts.models import AccountStatus, User
+
+    src, *_ = world()
+    ext = ready_listing(src)
+    settings.IMPORTS_AUTO_PUBLISH = True
+    settings.IMPORTS_AUTO_PUBLISH_ACTOR_EMAIL = publisher.email
+    # suspended account: refused
+    User.objects.filter(pk=publisher.pk).update(status=AccountStatus.SUSPENDED)
+    assert readiness.refresh_readiness(ext) == S.READY_TO_PUBLISH
+    User.objects.filter(pk=publisher.pk).update(status=AccountStatus.ACTIVE)
+    # permission removed: refused
+    publisher.groups.clear()
+    publisher = User.objects.get(pk=publisher.pk)
+    assert readiness.refresh_readiness(ext) == S.READY_TO_PUBLISH
+    # non-staff account (even with the permission) is refused
+    assert readiness.auto_publish_actor() is None
+
+
+def test_publish_itself_refuses_a_missing_or_unauthorised_actor(make_staff):
+    from rest_framework.exceptions import PermissionDenied
+
+    src, *_ = world()
+    ext = ready_listing(src)
+    for actor in (None, make_staff(role="Import Manager")):
+        with pytest.raises(PermissionDenied):
+            publish(ext, actor)
+    ext.refresh_from_db()
+    assert ext.pipeline_status == S.READY_TO_PUBLISH
+
+
+def test_misconfigured_auto_publish_fails_the_system_check(settings):
+    from django.core.management import call_command
+    from django.core.management.base import SystemCheckError
+
+    settings.IMPORTS_AUTO_PUBLISH, settings.IMPORTS_AUTO_PUBLISH_ACTOR_EMAIL = True, ""
+    with pytest.raises(SystemCheckError):
+        call_command("check", "--tag", "security")
+    settings.IMPORTS_AUTO_PUBLISH_ACTOR_EMAIL = "someone@example.com"
+    call_command("check", "--tag", "security")
 
 
 def test_unexpected_transitions_are_refused():

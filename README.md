@@ -1,17 +1,44 @@
-<<<<<<< HEAD
-# Maral Online Shop — demo storefront
+# MaralOnlineShop
 
-A Persian, right-to-left fashion marketplace demo ( homepage, shop with filters,
-product page, cart, five-step checkout, wishlist, account, and a scripted "Maral AI"
-chat panel ).
+A Persian, right-to-left online fashion marketplace with proxy purchasing, made of two parts in this repository:
 
-Everything runs in the browser: there is **no database, no login, no API key and no
-`.env` file** to configure. All products, brands, prices and the sample customer are
-hard-coded demo data.
+| Part | Folder | State |
+|---|---|---|
+| **Storefront** (React, TanStack Start) | repository root (`src/`) | Demo storefront. It runs on hard-coded demo data and is **not wired to the backend API** |
+| **Backend** (Django 5.2 LTS + DRF) | [`maral_backend/`](maral_backend/README.md) | Catalogue, pricing, currencies, cart, checkout, orders, payments, shipping, accounts, translations, imports, AI assistant, and the Phase 10 administration area (dashboard, financial reports, staff management, monitoring) |
 
----
+## Status (end of Phase 10)
 
-## 1. What you need
+* The Phase 10 administration area is documented in [`docs/administration/`](docs/administration/README.md). Start with
+  [`PHASE10_FINAL_REPORT.md`](docs/administration/PHASE10_FINAL_REPORT.md): what is real, what is mocked or sandboxed,
+  which metrics are estimated or unavailable, what was tested, and the known limitations.
+* **No external integration is claimed to be live.** Payment providers, exchange-rate feeds, product-import sources, shipping
+  carriers, the translation model and the AI assistant default to fixtures, fakes, or manual operation. See the integration
+  table in the final report.
+* Real collected money means a payment that is `captured`, has `verified_at`, and has `provider_mode == "live"`. Nothing else
+  counts as revenue.
+
+## Backend quick start
+
+```sh
+cd maral_backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements/dev.txt
+cp .env.example .env            # fill in SECRET_KEY and DB_*; never commit .env
+python manage.py check_database && python manage.py migrate
+python manage.py runserver      # API docs: http://localhost:8000/api/docs/
+```
+
+Tests (`maral_backend/`): `pytest` runs against SQL Server (the default). `TEST_DATABASE=sqlite pytest` is a **smoke mode only**
+and validates nothing SQL-Server-specific. Details: [`docs/setup/`](docs/setup/INSTALLATION.md) and
+[`docs/administration/PHASE10_FINAL_REPORT.md`](docs/administration/PHASE10_FINAL_REPORT.md).
+
+## Storefront (demo)
+
+Everything in the storefront runs in the browser: there is no login, no API key and no `.env` file to configure. Products,
+brands, prices and the sample customer are hard-coded demo data.
+
+### 1. What you need
 
 | Tool     | Version                                            |
 | -------- | -------------------------------------------------- |
@@ -32,7 +59,7 @@ nvm install 22
 nvm use 22
 ```
 
-## 2. Run it
+### 2. Run it
 
 ```sh
 unzip maral-online-shop.zip
@@ -53,7 +80,7 @@ Open **http://localhost:5173** in your browser.
 > Already have [Bun](https://bun.sh)? `bun install && bun run dev` works too, needs no
 > flag, is faster, and `bun.lock` is included.
 
-## 3. Other commands
+### 3. Other commands
 
 ```sh
 npm run build      # production build into dist/
@@ -63,7 +90,7 @@ npm run lint       # eslint
 npm run format     # prettier
 ```
 
-## 4. Where things live
+### 4. Where things live
 
 ```text
 src/
@@ -84,7 +111,7 @@ src/
 public/                favicon, robots.txt
 ```
 
-### Changing the demo content
+#### Changing the demo content
 
 - **Products, prices, brands, categories** → `src/lib/shop-data.ts`
 - **Free-shipping threshold and shipping fee** → same file (`FREE_SHIPPING_LIMIT`,
@@ -93,7 +120,7 @@ public/                favicon, robots.txt
   `src/lib/shop-data.ts`
 - **Colors / fonts** → `src/styles.css`
 
-### Known gaps in the demo
+#### Known gaps in the demo
 
 - The language switcher (English / Arabic / Turkish) only records your choice — the
   text stays Persian.
@@ -103,12 +130,12 @@ public/                favicon, robots.txt
 - The kids category and the brands page are not built — those links open the general
   shop.
 
-## 5. Built with
+### 5. Built with
 
 TanStack Start v1 (React 19 + Vite 8), TypeScript, Tailwind CSS v4, shadcn/ui,
 React Hook Form + Zod, lucide-react.
 
-## 6. Troubleshooting
+### 6. Troubleshooting
 
 - **`npm install` fails or the dev server won't start** — check `node -v`; anything
   older than 20.19 will break. Then delete `node_modules` and `package-lock.json`
@@ -116,7 +143,3 @@ React Hook Form + Zod, lucide-react.
 - **Port 5173 is busy** — `npm run dev -- --port 3000`
 - **Blank page after a change** — run `npm run build` to see the real error message,
   or `npm test` to check the data rules.
-=======
-# Django-Online-Shop
-Custom online shop designed by me
->>>>>>> 220c6480d388e7adfeb1237df96b649674640e72

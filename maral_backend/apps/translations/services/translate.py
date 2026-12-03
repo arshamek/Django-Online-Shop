@@ -126,8 +126,22 @@ def translate_entity(entity_type: str, entity_id: int, target: str, *, provider=
     }
 
 
+APPROVE_PERMISSION = "accounts.translations_approve"
+
+
+def require_approver(user, message: str) -> None:
+    """`user=None` is a system path (jobs, seeding). A real user needs `accounts.translations_approve`."""
+    if user is not None and not user.has_perm(APPROVE_PERMISSION):
+        from rest_framework.exceptions import PermissionDenied
+
+        raise PermissionDenied(message, "permission_denied")
+
+
 def save_manual_correction(entity_type: str, entity_id: int, language: str, group: str, texts: dict, *, user) -> None:
-    """Staff text always wins: it is stored as human text and is never overwritten by a machine run."""
+    """
+    Staff text always wins: it is stored as human text and is never overwritten by a machine run.
+    Replacing an APPROVED translation needs `accounts.translations_approve` (an edit drops the approval).
+    """
     adapter = adapter_for(entity_type)
     loaded = adapter.load(entity_id)
     if loaded is None:
@@ -142,6 +156,8 @@ def save_manual_correction(entity_type: str, entity_id: int, language: str, grou
     if "name" in allowed and not str(texts.get("name", "")).strip():
         raise TranslationValidationError("name_required", "The name cannot be empty.")
     existing = adapter.states(entity_id, language).get(group)
+    if existing is not None and existing.status == TranslationStatus.APPROVED:
+        require_approver(user, "Only a translation approver can replace an approved translation.")
     if existing is None:  # a first manual translation must still carry every field of the group
         texts = {k: texts.get(k, "") for k in allowed}
     adapter.write(
@@ -157,11 +173,26 @@ def save_manual_correction(entity_type: str, entity_id: int, language: str, grou
 
 
 def approve(entity_type: str, entity_id: int, language: str, group: str, *, user) -> None:
+    require_approver(user, "You do not have permission to approve translations.")
     adapter = adapter_for(entity_type)
     state = adapter.states(entity_id, language).get(group)
     if state is None:
         raise TranslationValidationError("nothing_to_approve", "There is no translation to approve.")
+    if state.status == TranslationStatus.STALE:
+        raise TranslationValidationError(
+            "stale_translation", "The source text changed after this translation was made; update it before approving."
+        )
     adapter.set_status(entity_id, language, group, TranslationStatus.APPROVED, reviewer=user)
 
 
-__all__ = ["translate_entity", "save_manual_correction", "approve", "writable", "TranslationProviderError"]
+def reject(entity_type: str, entity_id: int, language: str, group: str, *, user) -> None:
+    """Send a translation back for review (`needs_review`). The text is kept; only its approval state changes."""
+    require_approver(user, "You do not have permission to reject translations.")
+    adapter = adapter_for(entity_type)
+    state = adapter.states(entity_id, language).get(group)
+    if state is None:
+        raise TranslationValidationError("nothing_to_reject", "There is no translation to reject.")
+    adapter.set_status(entity_id, language, group, TranslationStatus.NEEDS_REVIEW, reviewer=user)
+
+
+__all__ = ["translate_entity", "save_manual_correction", "approve", "reject", "require_approver", "writable", "TranslationProviderError"]

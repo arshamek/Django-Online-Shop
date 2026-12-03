@@ -44,6 +44,7 @@ class ConfigView(StaffView):
     @extend_schema(
         tags=TAG, request=ConfigSerializer, responses=ConfigSerializer, summary="Update the assistant configuration"
     )
+    @audit.atomic_action
     def patch(self, request):
         config = AssistantConfig.load()
         ser = ConfigSerializer(config, data=request.data, partial=True)
