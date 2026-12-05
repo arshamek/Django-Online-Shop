@@ -1,0 +1,21 @@
+{
+ "checkout_id": "ab9e9e6b-f5bb-441a-96f3-cd132e1e92a8",
+ "orders": [
+  {
+   "id": "1a4fd7d0-48ec-42f8-a418-53feebaff9dc",
+   "code": "MRL-100003",
+   "order_type": "PROXY_PURCHASE",
+   "status": "PENDING_PAYMENT",
+   "status_label": "در انتظار پرداخت",
+   "placed_at": "2026-12-05 16:50:51.751434+00:00",
+   "item_count": 2,
+   "total": {
+    "amount": "39200000",
+    "currency": "IRT"
+   },
+   "currency": "IRT"
+  }
+ ],
+ "payment": null,
+ "payment_error": "payment_provider_unavailable"
+}

@@ -1,0 +1,25 @@
+{
+ "user": {
+  "id": "936e3ed8-5355-4334-a1a8-17e2b57e6d3f",
+  "email": "fx3@example.com",
+  "phone": null,
+  "first_name": "سارا",
+  "last_name": "م",
+  "full_name": "سارا م",
+  "status": "active",
+  "email_verified": false,
+  "phone_verified": false,
+  "is_staff": false,
+  "roles": [],
+  "permissions": [],
+  "created_at": "2026-12-05T16:50:51.321965Z",
+  "last_login": "2026-12-05T16:50:51.412317Z",
+  "profile": {
+   "avatar_url": null,
+   "birth_date": null,
+   "language": "fa",
+   "currency": "IRT"
+  }
+ },
+ "csrf_token": "jIIuIxwWdyD08r8ude9XG10rMouRMesRJukyXIbqLqABTXLlWOcW7LDbqeF8qUDr"
+}

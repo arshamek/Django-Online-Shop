@@ -1,0 +1,79 @@
+{
+ "id": "2f9271ab-0ae8-4ee3-a0e9-958d640cf287",
+ "version": 1,
+ "currency": "IRT",
+ "items": [
+  {
+   "line_id": "20ee4b94-8368-4552-b3d9-129c4a4dbaeb",
+   "variant_id": "85f41964-9ea9-4b3f-af4c-057bfedc3562",
+   "sku": "BELTED-WOOL-COAT-S-CAMEL",
+   "product": {
+    "id": "11463876-d08a-4e00-a31e-764f0e3ba502",
+    "slug": "belted-wool-coat",
+    "name": "پالتو بلند کمربنددار پشمی",
+    "brand": "Atelier Nour",
+    "image": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/2a9b24e87a01477b90d455854098d6a1.jpg"
+   },
+   "size": {
+    "code": "s",
+    "name": "S"
+   },
+   "color": {
+    "code": "camel",
+    "name": "شتری",
+    "swatch": "oklch(0.65 0.08 65)"
+   },
+   "quantity": 2,
+   "fulfillment": "order",
+   "fulfillment_type": "PROXY_PURCHASE",
+   "source": "trendyol",
+   "available": true,
+   "issues": [],
+   "unit_price": {
+    "amount": "14720000",
+    "currency": "IRT"
+   },
+   "list_unit_price": {
+    "amount": "18400000",
+    "currency": "IRT"
+   },
+   "line_total": {
+    "amount": "29440000",
+    "currency": "IRT"
+   },
+   "discount_percent": 20.0
+  }
+ ],
+ "item_count": 2,
+ "totals": {
+  "subtotal": {
+   "amount": "29440000",
+   "currency": "IRT"
+  },
+  "list_total": {
+   "amount": "36800000",
+   "currency": "IRT"
+  },
+  "discount": {
+   "amount": "7360000",
+   "currency": "IRT"
+  },
+  "shipping_estimate": {
+   "method": "standard",
+   "amount": {
+    "amount": "0",
+    "currency": "IRT"
+   },
+   "is_free": true,
+   "status": "estimated"
+  },
+  "total": {
+   "amount": "29440000",
+   "currency": "IRT"
+  },
+  "total_is_partial": false
+ },
+ "price_basis": "storefront_estimate",
+ "checkout_ready": true,
+ "warnings": []
+}

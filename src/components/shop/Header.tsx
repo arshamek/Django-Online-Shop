@@ -1,7 +1,10 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Globe, Heart, Home, LayoutGrid, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { brands, categories, faDigits, navCategories, products, images } from "@/lib/shop-data";
+import { faDigits, navCategories, images } from "@/lib/shop-data";
+import { useHome, useSearch } from "@/lib/hooks";
+import { Skeleton } from "@/components/ui/skeleton";
+import { errorText } from "@/lib/api/errors";
 import { useShop, type Lang } from "@/lib/shop-store";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +23,11 @@ export function Logo({ className }: { className?: string }) {
 function SearchOverlay({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
   const nav = useNavigate();
-  const res = q.trim() ? products.filter((p) => (p.name + p.brand).toLowerCase().includes(q.toLowerCase())).slice(0, 5) : [];
+  const [term, setTerm] = useState("");
+  useEffect(() => { const t = setTimeout(() => setTerm(q), 300); return () => clearTimeout(t); }, [q]);
+  const search = useSearch(term); // debounced, cancelled automatically when the term changes or the overlay closes
+  const res = search.data ?? [];
+  const typing = q.trim().length >= 2;
   return (
     <div className="fixed inset-0 z-[70] animate-in fade-in" onClick={onClose}>
       <div className="absolute inset-0 bg-ink/30 backdrop-blur-md" />
@@ -31,10 +38,13 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
           <button type="button" onClick={onClose} aria-label="بستن"><X className="size-5" /></button>
         </form>
         <div className="mt-4 space-y-2">
-          {res.map((p) => (
-            <Link key={p.id} to="/product/$id" params={{ id: p.id }} onClick={onClose} className="flex items-center gap-3 rounded-xl p-2 hover:bg-muted">
-              <img src={p.images[0]} alt="" className="size-12 rounded-lg object-cover" />
-              <div className="text-sm"><p>{p.name}</p><p className="font-display text-muted-foreground">{p.brand}</p></div>
+          {typing && (search.isPending || term !== q) && Array.from({ length: 3 }, (_, i) => <div key={i} className="flex items-center gap-3 p-2"><Skeleton className="size-12 rounded-lg" /><div className="space-y-2"><Skeleton className="h-3 w-40" /><Skeleton className="h-3 w-20" /></div></div>)}
+          {typing && search.isError && <p role="alert" className="p-2 text-sm text-muted-foreground">{errorText(search.error)} <button onClick={() => void search.refetch()} className="underline underline-offset-4">تلاش دوباره</button></p>}
+          {typing && search.isSuccess && term === q && res.length === 0 && <p className="p-2 text-sm text-muted-foreground">نتیجه‌ای برای «{q}» پیدا نشد.</p>}
+          {typing && term === q && res.map((p) => (
+            <Link key={p.id} to="/product/$id" params={{ id: p.slug }} onClick={onClose} className="flex items-center gap-3 rounded-xl p-2 hover:bg-muted">
+              {p.thumbs[0] ? <img src={p.thumbs[0]} alt="" className="size-12 rounded-lg object-cover" /> : <div className="size-12 rounded-lg bg-muted" />}
+              <div className="text-sm"><p dir="auto">{p.name}</p><p className="font-display text-muted-foreground" dir="auto">{p.brand}</p></div>
             </Link>
           ))}
           {!q && <div className="flex flex-wrap gap-2 text-sm">{["پالتو", "کیف", "کتانی", "عطر"].map((t) => <button key={t} onClick={() => setQ(t)} className="rounded-full border px-3 py-1.5 hover:border-foreground">{t}</button>)}</div>}
@@ -46,6 +56,9 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
 
 export function Header() {
   const { totals, wishlist, setCartOpen, lang, setLang } = useShop();
+  const home = useHome();
+  const megaCategories = home.data?.categories ?? [];
+  const megaBrands = home.data?.brands ?? [];
   const [mega, setMega] = useState<number | null>(null);
   const [search, setSearch] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -101,7 +114,7 @@ export function Header() {
             <div className="grid grid-cols-4 gap-8">
               <div>
                 <p className="eyebrow mb-4">دسته‌بندی‌ها</p>
-                <ul className="space-y-2.5 text-sm">{categories.map((c) => <li key={c.id}><Link to="/shop" search={{ cat: c.id }} onClick={() => setMega(null)} className="hover:text-accent">{c.label}</Link></li>)}</ul>
+                <ul className="space-y-2.5 text-sm">{megaCategories.map((c) => <li key={c.slug}><Link to="/shop" search={{ cat: c.slug }} onClick={() => setMega(null)} className="hover:text-accent" dir="auto">{c.name}</Link></li>)}</ul>
               </div>
               <div>
                 <p className="eyebrow mb-4">پرطرفدار</p>
@@ -109,7 +122,7 @@ export function Header() {
               </div>
               <div>
                 <p className="eyebrow mb-4">برندهای ویژه</p>
-                <ul className="space-y-2.5 font-display text-base">{brands.slice(0, 6).map((b) => <li key={b}><Link to="/shop" search={{ brand: b }} onClick={() => setMega(null)} className="hover:text-accent">{b}</Link></li>)}</ul>
+                <ul className="space-y-2.5 font-display text-base">{megaBrands.slice(0, 6).map((b) => <li key={b.slug}><Link to="/shop" search={{ brand: b.slug }} onClick={() => setMega(null)} className="hover:text-accent" dir="auto">{b.name}</Link></li>)}</ul>
               </div>
               <Link to="/shop" search={{ sale: true }} onClick={() => setMega(null)} className="group relative overflow-hidden rounded-2xl">
                 <img src={images.offer} alt="" className="aspect-[4/5] size-full object-cover transition duration-700 group-hover:scale-105" />

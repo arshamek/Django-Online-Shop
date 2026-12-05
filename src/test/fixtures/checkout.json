@@ -1,0 +1,100 @@
+{
+ "preview": false,
+ "currency": "IRT",
+ "lines": [
+  {
+   "variant_id": "85f41964-9ea9-4b3f-af4c-057bfedc3562",
+   "name": "Belted Long Wool Coat",
+   "quantity": 2,
+   "unit_price_irr": "196000000",
+   "line_total_irr": "392000000",
+   "fulfillment_type": "PROXY_PURCHASE",
+   "unit_price": {
+    "amount": "19600000",
+    "currency": "IRT"
+   },
+   "line_total": {
+    "amount": "39200000",
+    "currency": "IRT"
+   }
+  }
+ ],
+ "address": {
+  "recipient_name": "سارا محمدی",
+  "phone": "+989120000000",
+  "country": "IR",
+  "province": "",
+  "city": "تهران",
+  "district": "",
+  "address_line1": "خیابان ولیعصر پلاک ۱۲ واحد ۳",
+  "address_line2": "",
+  "postal_code": "1234567890",
+  "delivery_instructions": ""
+ },
+ "shipping": {
+  "method": "standard",
+  "label": "ارسال استاندارد",
+  "amount": {
+   "amount": "0",
+   "currency": "IRT"
+  },
+  "status": "estimated"
+ },
+ "totals": {
+  "merchandise": {
+   "amount": "39200000",
+   "currency": "IRT"
+  },
+  "separate_charges": {
+   "amount": "0",
+   "currency": "IRT"
+  },
+  "customs_estimate": {
+   "amount": "2730000",
+   "currency": "IRT"
+  },
+  "discount_included": {
+   "amount": "0",
+   "currency": "IRT"
+  },
+  "shipping": {
+   "amount": "0",
+   "currency": "IRT"
+  },
+  "total": {
+   "amount": "39200000",
+   "currency": "IRT"
+  },
+  "total_irr": "392000000"
+ },
+ "delivery": {
+  "status": "unknown",
+  "min_days": null,
+  "max_days": null,
+  "unit": "business_days"
+ },
+ "customs": {
+  "status": "confirmed",
+  "basis": "pricing_rules",
+  "is_estimate": false,
+  "notice": "",
+  "taxes_notice": "",
+  "taxes_status": "not_modeled",
+  "amount": {
+   "amount": "2730000",
+   "currency": "IRT"
+  }
+ },
+ "taxes": {
+  "status": "not_modeled"
+ },
+ "has_estimated_costs": true,
+ "warnings": [
+  "shipping_fee_estimated",
+  "taxes_not_modeled"
+ ],
+ "id": "ab9e9e6b-f5bb-441a-96f3-cd132e1e92a8",
+ "status": "open",
+ "expires_at": "2026-12-05T17:20:51.718676Z",
+ "quote_id": "9e9a5d23-9e02-4392-abd8-e987c3cef5aa"
+}

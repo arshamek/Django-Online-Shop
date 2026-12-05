@@ -1,0 +1,536 @@
+{
+ "conversation_id": "9aeadf4e-7a3d-44ab-bca1-101215e4e5b7",
+ "language": "fa",
+ "intent": "compare",
+ "products": [
+  {
+   "ref": {
+    "source": "maral",
+    "id": "11463876-d08a-4e00-a31e-764f0e3ba502"
+   },
+   "id": "11463876-d08a-4e00-a31e-764f0e3ba502",
+   "kind": "internal",
+   "source": {
+    "code": "maral",
+    "name": "Maral",
+    "label": "maral"
+   },
+   "title": "پالتو بلند کمربنددار پشمی",
+   "brand": "Atelier Nour",
+   "category": "پوشاک زنانه",
+   "description": "پالتویی بلند از ترکیب پشم و کشمیر با کمربند هم‌رنگ و یقه کت‌شلواری؛ انتخابی بی‌زمان برای روزهای سرد.",
+   "images": [
+    {
+     "url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/2a9b24e87a01477b90d455854098d6a1.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/9db7fe41bfd0460c8e1fcc1e638b213c.webp",
+     "alt": "پالتو بلند کمربنددار پشمی"
+    },
+    {
+     "url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/7d66d989ade94409a4c708126689512a.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/f5f75dd0105f466ca5d9fb51b6219e12.webp",
+     "alt": "پالتو بلند کمربنددار پشمی"
+    }
+   ],
+   "product_url": null,
+   "maral": {
+    "slug": "belted-wool-coat",
+    "detail_api_path": "/api/v1/products/belted-wool-coat",
+    "purchasable_in_cart": true
+   },
+   "identifier": {
+    "product_id": "11463876-d08a-4e00-a31e-764f0e3ba502",
+    "slug": "belted-wool-coat"
+   },
+   "prices": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY",
+     "observed_at": null
+    },
+    "estimated_maral": {
+     "amount": "14720000",
+     "currency": "IRT",
+     "status": "listed",
+     "provisional": false,
+     "missing_costs": [],
+     "blockers": [],
+     "warnings": [],
+     "rule_version": null,
+     "calculated_at": null,
+     "note": "published_maral_price_final_price_is_confirmed_at_checkout"
+    },
+    "confirmed": null,
+    "discount_percent": 20
+   },
+   "availability": {
+    "status": "IN_STOCK",
+    "last_known": null,
+    "confidence": "medium",
+    "verified_at": "2026-12-03T14:04:41.667420+00:00",
+    "basis": "catalogue_synced_from_source",
+    "note": "recheck_at_checkout"
+   },
+   "sizes": [
+    {
+     "code": "s",
+     "name": "S",
+     "available": true
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    },
+    {
+     "code": "xl",
+     "name": "XL",
+     "available": false
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": true
+    },
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true
+    }
+   ],
+   "variants": [
+    {
+     "variant_id": "85f41964-9ea9-4b3f-af4c-057bfedc3562",
+     "size": "S",
+     "size_code": "s",
+     "color": "شتری",
+     "color_code": "camel",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:41.638053+00:00"
+    },
+    {
+     "variant_id": "1feff1b1-c46e-4950-be1a-0df1e136c6de",
+     "size": "S",
+     "size_code": "s",
+     "color": "مشکی",
+     "color_code": "black",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:41.642079+00:00"
+    },
+    {
+     "variant_id": "70c6172b-356e-4843-b83a-8750459c95eb",
+     "size": "M",
+     "size_code": "m",
+     "color": "شتری",
+     "color_code": "camel",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:41.647051+00:00"
+    },
+    {
+     "variant_id": "31287f44-0227-4571-9aa6-0423588fe925",
+     "size": "M",
+     "size_code": "m",
+     "color": "مشکی",
+     "color_code": "black",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:41.650558+00:00"
+    },
+    {
+     "variant_id": "a87ebf8d-1998-40de-9d06-28c0304c5ca7",
+     "size": "L",
+     "size_code": "l",
+     "color": "شتری",
+     "color_code": "camel",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:41.655481+00:00"
+    },
+    {
+     "variant_id": "d4940c7f-346c-4750-a647-98442b24778d",
+     "size": "L",
+     "size_code": "l",
+     "color": "مشکی",
+     "color_code": "black",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:41.659027+00:00"
+    },
+    {
+     "variant_id": "98c80a99-837b-4558-91fb-9c22097d08d4",
+     "size": "XL",
+     "size_code": "xl",
+     "color": "شتری",
+     "color_code": "camel",
+     "availability": "OUT_OF_STOCK",
+     "verified_at": "2026-12-03T14:04:41.663873+00:00"
+    },
+    {
+     "variant_id": "65477785-0770-4188-a2b8-10bdc741a43e",
+     "size": "XL",
+     "size_code": "xl",
+     "color": "مشکی",
+     "color_code": "black",
+     "availability": "OUT_OF_STOCK",
+     "verified_at": "2026-12-03T14:04:41.667420+00:00"
+    }
+   ],
+   "last_verified_at": "2026-12-03T14:04:41.667420+00:00",
+   "snapshot": null,
+   "warnings": []
+  },
+  {
+   "ref": {
+    "source": "maral",
+    "id": "88336181-db94-45f1-ae99-d212f3a53c7e"
+   },
+   "id": "88336181-db94-45f1-ae99-d212f3a53c7e",
+   "kind": "internal",
+   "source": {
+    "code": "maral",
+    "name": "Maral",
+    "label": "maral"
+   },
+   "title": "یقه‌اسکی بافت گیس‌باف",
+   "brand": "لومیر",
+   "category": "پوشاک زنانه",
+   "description": "بافت درشت و نرم با یقه بلند و فرم آزاد؛ مناسب ست با شلوار پاچه‌گشاد.",
+   "images": [
+    {
+     "url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/d9eeb8eb540a4fd2b383f7b38eac0f99.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/2daf3cbb560d496a880109e84a2df6bb.webp",
+     "alt": "یقه‌اسکی بافت گیس‌باف"
+    },
+    {
+     "url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/2e77d2d7b09643d5b4c580ea8c484f0a.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/ab2450309f93496f8d57994d15a67843.webp",
+     "alt": "یقه‌اسکی بافت گیس‌باف"
+    }
+   ],
+   "product_url": null,
+   "maral": {
+    "slug": "cable-knit-turtleneck",
+    "detail_api_path": "/api/v1/products/cable-knit-turtleneck",
+    "purchasable_in_cart": true
+   },
+   "identifier": {
+    "product_id": "88336181-db94-45f1-ae99-d212f3a53c7e",
+    "slug": "cable-knit-turtleneck"
+   },
+   "prices": {
+    "original": {
+     "amount": "2400",
+     "currency": "TRY",
+     "observed_at": null
+    },
+    "estimated_maral": {
+     "amount": "5200000",
+     "currency": "IRT",
+     "status": "listed",
+     "provisional": false,
+     "missing_costs": [],
+     "blockers": [],
+     "warnings": [],
+     "rule_version": null,
+     "calculated_at": null,
+     "note": "published_maral_price_final_price_is_confirmed_at_checkout"
+    },
+    "confirmed": null,
+    "discount_percent": 0
+   },
+   "availability": {
+    "status": "IN_STOCK",
+    "last_known": null,
+    "confidence": "medium",
+    "verified_at": "2026-12-03T14:04:45.463677+00:00",
+    "basis": "catalogue_synced_from_source",
+    "note": "recheck_at_checkout"
+   },
+   "sizes": [
+    {
+     "code": "xs",
+     "name": "XS",
+     "available": true
+    },
+    {
+     "code": "s",
+     "name": "S",
+     "available": true
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true
+    },
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true
+    }
+   ],
+   "variants": [
+    {
+     "variant_id": "20c73e47-62cf-41ce-85ab-54c6521abec2",
+     "size": "XS",
+     "size_code": "xs",
+     "color": "کرم",
+     "color_code": "cream",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.144257+00:00"
+    },
+    {
+     "variant_id": "b55722cd-21bc-4dcb-81c7-51699ef5b173",
+     "size": "XS",
+     "size_code": "xs",
+     "color": "شتری",
+     "color_code": "camel",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.221203+00:00"
+    },
+    {
+     "variant_id": "967ce451-fee5-4a77-afa8-a7f3d7a789ba",
+     "size": "S",
+     "size_code": "s",
+     "color": "کرم",
+     "color_code": "cream",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.276585+00:00"
+    },
+    {
+     "variant_id": "dc7b5ade-2c11-4c5a-ab72-0ae3947b36dd",
+     "size": "S",
+     "size_code": "s",
+     "color": "شتری",
+     "color_code": "camel",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.322758+00:00"
+    },
+    {
+     "variant_id": "a27d8a82-62d8-4c4d-bfe7-570b4347fd84",
+     "size": "M",
+     "size_code": "m",
+     "color": "کرم",
+     "color_code": "cream",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.360765+00:00"
+    },
+    {
+     "variant_id": "9d17df6e-880a-45e9-a770-04c32450382f",
+     "size": "M",
+     "size_code": "m",
+     "color": "شتری",
+     "color_code": "camel",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.398258+00:00"
+    },
+    {
+     "variant_id": "0ba7da16-6708-4626-bcfe-7a2fbcae18d0",
+     "size": "L",
+     "size_code": "l",
+     "color": "کرم",
+     "color_code": "cream",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.435429+00:00"
+    },
+    {
+     "variant_id": "50cc5741-d07d-4bc9-9b01-ef3f542a7d73",
+     "size": "L",
+     "size_code": "l",
+     "color": "شتری",
+     "color_code": "camel",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.463677+00:00"
+    }
+   ],
+   "last_verified_at": "2026-12-03T14:04:45.463677+00:00",
+   "snapshot": null,
+   "warnings": []
+  }
+ ],
+ "comparison": {
+  "products": [
+   {
+    "ref": {
+     "source": "maral",
+     "id": "11463876-d08a-4e00-a31e-764f0e3ba502"
+    },
+    "title": "پالتو بلند کمربنددار پشمی",
+    "source": "maral"
+   },
+   {
+    "ref": {
+     "source": "maral",
+     "id": "88336181-db94-45f1-ae99-d212f3a53c7e"
+    },
+    "title": "یقه‌اسکی بافت گیس‌باف",
+    "source": "maral"
+   }
+  ],
+  "rows": [
+   {
+    "attribute": "source",
+    "values": [
+     "maral",
+     "maral"
+    ]
+   },
+   {
+    "attribute": "brand",
+    "values": [
+     "Atelier Nour",
+     "لومیر"
+    ]
+   },
+   {
+    "attribute": "category",
+    "values": [
+     "پوشاک زنانه",
+     "پوشاک زنانه"
+    ]
+   },
+   {
+    "attribute": "estimated_price",
+    "values": [
+     {
+      "amount": "14720000",
+      "currency": "IRT"
+     },
+     {
+      "amount": "5200000",
+      "currency": "IRT"
+     }
+    ]
+   },
+   {
+    "attribute": "price_status",
+    "values": [
+     "listed",
+     "listed"
+    ]
+   },
+   {
+    "attribute": "original_price",
+    "values": [
+     {
+      "amount": "8900",
+      "currency": "TRY"
+     },
+     {
+      "amount": "2400",
+      "currency": "TRY"
+     }
+    ]
+   },
+   {
+    "attribute": "availability",
+    "values": [
+     {
+      "status": "IN_STOCK",
+      "last_known": null,
+      "confidence": "medium"
+     },
+     {
+      "status": "IN_STOCK",
+      "last_known": null,
+      "confidence": "medium"
+     }
+    ]
+   },
+   {
+    "attribute": "sizes",
+    "values": [
+     [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     [
+      "XS",
+      "S",
+      "M",
+      "L"
+     ]
+    ]
+   },
+   {
+    "attribute": "colors",
+    "values": [
+     [
+      "مشکی",
+      "شتری"
+     ],
+     [
+      "کرم",
+      "شتری"
+     ]
+    ]
+   },
+   {
+    "attribute": "snapshot_age",
+    "values": [
+     null,
+     null
+    ]
+   }
+  ],
+  "cheapest_estimated": {
+   "source": "maral",
+   "id": "88336181-db94-45f1-ae99-d212f3a53c7e"
+  },
+  "null_means": "not provided by the source; it is not guessed"
+ },
+ "selection": null,
+ "availability_check": null,
+ "applied_filters": {
+  "category_concept": "sneakers",
+  "brands": [],
+  "keywords": [],
+  "intended_use": [],
+  "colors": [],
+  "sizes": [],
+  "budget": {
+   "min": null,
+   "max": "5000000",
+   "currency": "IRT"
+  },
+  "sort": "relevance",
+  "sources": [
+   "maral",
+   "trendyol",
+   "namshi"
+  ]
+ },
+ "relaxed_filters": [],
+ "provider_status": [],
+ "clarification": null,
+ "assumptions": [],
+ "prompt_injection_suspected": false,
+ "assistant_message": "مقایسه‌ی ۲ محصول (فقط بر اساس اطلاعات موجود): ارزان‌ترین قیمت تخمینی: یقه‌اسکی بافت گیس‌باف. کدام‌یک را ترجیح می‌دهید؟",
+ "demo_mode": true,
+ "provider": {
+  "name": "mock",
+  "model": "deterministic-template",
+  "mode": "demo",
+  "configured": true,
+  "verified": false,
+  "note": "demo_mode_deterministic_assistant"
+ },
+ "ai_fallback": false,
+ "message_id": 12
+}

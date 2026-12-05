@@ -1,0 +1,321 @@
+{
+ "conversation_id": "9aeadf4e-7a3d-44ab-bca1-101215e4e5b7",
+ "language": "fa",
+ "intent": "search",
+ "products": [
+  {
+   "ref": {
+    "source": "maral",
+    "id": "133562d0-3bcc-421d-a4a0-fb06b8c4b3a0"
+   },
+   "id": "133562d0-3bcc-421d-a4a0-fb06b8c4b3a0",
+   "kind": "internal",
+   "source": {
+    "code": "maral",
+    "name": "Maral",
+    "label": "maral"
+   },
+   "title": "کتانی چانکی بژ",
+   "brand": "Strada",
+   "category": "کفش",
+   "description": "کتانی سبک با زیره فوم‌دار و ترکیب جیر و مش تنفسی برای استفاده روزمره.",
+   "images": [
+    {
+     "url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/6602b854ffc8481bbb8fdf74d75af5be.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/fe68253f0c0842578a86f287037f218c.webp",
+     "alt": "کتانی چانکی بژ"
+    },
+    {
+     "url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/5dd029dde48048f8b8013e2ecc6d067f.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/bd5da7d7c7194d81ae8a683275f361ff.webp",
+     "alt": "کتانی چانکی بژ"
+    }
+   ],
+   "product_url": null,
+   "maral": {
+    "slug": "chunky-beige-sneakers",
+    "detail_api_path": "/api/v1/products/chunky-beige-sneakers",
+    "purchasable_in_cart": true
+   },
+   "identifier": {
+    "product_id": "133562d0-3bcc-421d-a4a0-fb06b8c4b3a0",
+    "slug": "chunky-beige-sneakers"
+   },
+   "prices": {
+    "original": {
+     "amount": "3100",
+     "currency": "TRY",
+     "observed_at": null
+    },
+    "estimated_maral": {
+     "amount": "4185000",
+     "currency": "IRT",
+     "status": "listed",
+     "provisional": false,
+     "missing_costs": [],
+     "blockers": [],
+     "warnings": [],
+     "rule_version": null,
+     "calculated_at": null,
+     "note": "published_maral_price_final_price_is_confirmed_at_checkout"
+    },
+    "confirmed": null,
+    "discount_percent": 10
+   },
+   "availability": {
+    "status": "IN_STOCK",
+    "last_known": null,
+    "confidence": "medium",
+    "verified_at": "2026-12-03T14:04:45.521326+00:00",
+    "basis": "catalogue_synced_from_source",
+    "note": "recheck_at_checkout"
+   },
+   "sizes": [
+    {
+     "code": "38",
+     "name": "38",
+     "available": true
+    },
+    {
+     "code": "39",
+     "name": "39",
+     "available": true
+    },
+    {
+     "code": "40",
+     "name": "40",
+     "available": true
+    },
+    {
+     "code": "41",
+     "name": "41",
+     "available": true
+    },
+    {
+     "code": "42",
+     "name": "42",
+     "available": true
+    },
+    {
+     "code": "43",
+     "name": "43",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true
+    },
+    {
+     "code": "white",
+     "name": "سفید",
+     "available": true
+    }
+   ],
+   "variants": [
+    {
+     "variant_id": "3da4bd6f-1b52-4fb8-959a-8a20546ef30e",
+     "size": "38",
+     "size_code": "38",
+     "color": "کرم",
+     "color_code": "cream",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.165392+00:00"
+    },
+    {
+     "variant_id": "268cd9f6-d172-4544-8346-e2e04d542149",
+     "size": "38",
+     "size_code": "38",
+     "color": "سفید",
+     "color_code": "white",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.239473+00:00"
+    },
+    {
+     "variant_id": "910fb243-0b6e-4533-b303-cd4798b640b8",
+     "size": "39",
+     "size_code": "39",
+     "color": "کرم",
+     "color_code": "cream",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.286297+00:00"
+    },
+    {
+     "variant_id": "bac81871-93a4-45a4-beec-f1fdff1324a8",
+     "size": "39",
+     "size_code": "39",
+     "color": "سفید",
+     "color_code": "white",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.332079+00:00"
+    },
+    {
+     "variant_id": "33f5d864-c8dc-4532-a6e2-a9784956a82f",
+     "size": "40",
+     "size_code": "40",
+     "color": "کرم",
+     "color_code": "cream",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.370246+00:00"
+    },
+    {
+     "variant_id": "93e47439-3ded-4ef4-9c18-527bb5280b7d",
+     "size": "40",
+     "size_code": "40",
+     "color": "سفید",
+     "color_code": "white",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.407563+00:00"
+    },
+    {
+     "variant_id": "b466826a-60cf-4fb6-869c-22fccb98f48b",
+     "size": "41",
+     "size_code": "41",
+     "color": "کرم",
+     "color_code": "cream",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.444787+00:00"
+    },
+    {
+     "variant_id": "eb2badd5-dfbb-48cc-b2eb-492c2eb0d760",
+     "size": "41",
+     "size_code": "41",
+     "color": "سفید",
+     "color_code": "white",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.473236+00:00"
+    },
+    {
+     "variant_id": "8879079c-9fd0-4aa5-8df5-726a43f2fb4a",
+     "size": "42",
+     "size_code": "42",
+     "color": "کرم",
+     "color_code": "cream",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.492254+00:00"
+    },
+    {
+     "variant_id": "76e07408-ea4d-4ac1-bc18-42e03d114f30",
+     "size": "42",
+     "size_code": "42",
+     "color": "سفید",
+     "color_code": "white",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.501900+00:00"
+    },
+    {
+     "variant_id": "48396c05-e710-4b71-b1b5-989d77a8d353",
+     "size": "43",
+     "size_code": "43",
+     "color": "کرم",
+     "color_code": "cream",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.511365+00:00"
+    },
+    {
+     "variant_id": "76259981-99b4-4745-af67-4f414c023c4b",
+     "size": "43",
+     "size_code": "43",
+     "color": "سفید",
+     "color_code": "white",
+     "availability": "IN_STOCK",
+     "verified_at": "2026-12-03T14:04:45.521326+00:00"
+    }
+   ],
+   "last_verified_at": "2026-12-03T14:04:45.521326+00:00",
+   "snapshot": null,
+   "warnings": [],
+   "match": {
+    "matched": [
+     "category",
+     "budget"
+    ],
+    "unmet": [],
+    "score": 6.0
+   }
+  }
+ ],
+ "comparison": null,
+ "selection": null,
+ "availability_check": null,
+ "applied_filters": {
+  "category_concept": "sneakers",
+  "brands": [],
+  "keywords": [],
+  "intended_use": [],
+  "colors": [],
+  "sizes": [],
+  "budget": {
+   "min": null,
+   "max": "5000000",
+   "currency": "IRT"
+  },
+  "sort": "relevance",
+  "sources": [
+   "maral",
+   "trendyol",
+   "namshi"
+  ]
+ },
+ "relaxed_filters": [],
+ "provider_status": [
+  {
+   "source": "maral",
+   "status": "AVAILABLE",
+   "detail": "",
+   "mode": "internal_catalog",
+   "searched": true,
+   "result_count": 1,
+   "live_search": "n/a",
+   "live_search_status": null,
+   "snapshot_search_status": null,
+   "relaxed_filters": [],
+   "excluded_without_price": 0
+  },
+  {
+   "source": "trendyol",
+   "status": "AUTHORIZATION_REQUIRED",
+   "detail": "Stored import snapshots were searched (not a live marketplace search). Live access is not authorised: integration_type must be official_api or licensed_feed.",
+   "mode": "imported_snapshot",
+   "searched": true,
+   "result_count": 0,
+   "live_search": "disabled",
+   "live_search_status": "AUTHORIZATION_REQUIRED",
+   "snapshot_search_status": "AVAILABLE",
+   "relaxed_filters": [],
+   "excluded_without_price": 0
+  },
+  {
+   "source": "namshi",
+   "status": "AUTHORIZATION_REQUIRED",
+   "detail": "Stored import snapshots were searched (not a live marketplace search). Live access is not authorised: integration_type must be official_api or licensed_feed.",
+   "mode": "imported_snapshot",
+   "searched": true,
+   "result_count": 0,
+   "live_search": "disabled",
+   "live_search_status": "AUTHORIZATION_REQUIRED",
+   "snapshot_search_status": "AVAILABLE",
+   "relaxed_filters": [],
+   "excluded_without_price": 0
+  }
+ ],
+ "clarification": null,
+ "assumptions": [
+  "toman_assumed_from_magnitude"
+ ],
+ "prompt_injection_suspected": false,
+ "assistant_message": "۱ مورد مرتبط پیدا کردم:\n۱. کتانی چانکی بژ — مارال، ۴٬۱۸۵٬۰۰۰ تومان (مطابق با: دسته‌بندی، بودجه)\nجستجوی ترندیول: نیازمند مجوز رسمی است. جستجوی نمشی: نیازمند مجوز رسمی است. کدام‌یک را ترجیح می‌دهید؟",
+ "demo_mode": true,
+ "provider": {
+  "name": "mock",
+  "model": "deterministic-template",
+  "mode": "demo",
+  "configured": true,
+  "verified": false,
+  "note": "demo_mode_deterministic_assistant"
+ },
+ "ai_fallback": false,
+ "message_id": 10
+}

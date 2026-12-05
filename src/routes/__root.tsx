@@ -13,6 +13,9 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ShopProvider } from "@/lib/shop-store";
+import { AuthProvider } from "@/lib/auth";
+import { DATA_MODE } from "@/lib/api/env";
+import { Toaster } from "@/components/ui/sonner";
 import { Header, BottomNav } from "@/components/shop/Header";
 import { Footer } from "@/components/shop/Footer";
 import { CartDrawer } from "@/components/shop/CartDrawer";
@@ -97,7 +100,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -126,15 +132,28 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <ShopProvider>
-        <Header />
-        <main className="min-h-[60vh]"><Outlet /></main>
-        <Footer />
-        <CartDrawer />
-        <QuickView />
-        <AIChat />
-        <BottomNav />
-      </ShopProvider>
+      <AuthProvider>
+        <ShopProvider>
+          {import.meta.env.DEV && DATA_MODE === "demo" && (
+            <div
+              role="status"
+              className="fixed inset-x-0 bottom-20 z-[60] mx-auto w-fit rounded-full bg-ink px-4 py-1.5 text-[11px] text-ink-foreground shadow-soft md:bottom-4"
+            >
+              حالت نمایشی (توسعه): داده‌های آزمایشی، نه سرور واقعی
+            </div>
+          )}
+          <Header />
+          <main className="min-h-[60vh]">
+            <Outlet />
+          </main>
+          <Footer />
+          <CartDrawer />
+          <QuickView />
+          <AIChat />
+          <BottomNav />
+          <Toaster position="top-center" dir="rtl" />
+        </ShopProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

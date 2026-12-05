@@ -1,0 +1,82 @@
+{
+ "destination": {
+  "country": "IR",
+  "region": "",
+  "city": "تهران"
+ },
+ "currency": "IRT",
+ "basket_known": true,
+ "supported": true,
+ "methods": [
+  {
+   "code": "standard",
+   "label": "ارسال استاندارد",
+   "kind": "domestic",
+   "carrier": null,
+   "description": "",
+   "fee": {
+    "amount": "0",
+    "currency": "IRT"
+   },
+   "is_free": true,
+   "fee_status": "estimated",
+   "delivery": {
+    "status": "unknown",
+    "min_days": null,
+    "max_days": null,
+    "unit": "business_days"
+   }
+  },
+  {
+   "code": "express",
+   "label": "ارسال سریع",
+   "kind": "domestic",
+   "carrier": null,
+   "description": "",
+   "fee": {
+    "amount": "950000",
+    "currency": "IRT"
+   },
+   "is_free": false,
+   "fee_status": "estimated",
+   "delivery": {
+    "status": "unknown",
+    "min_days": null,
+    "max_days": null,
+    "unit": "business_days"
+   }
+  }
+ ],
+ "unavailable": [],
+ "customs": {
+  "status": "not_applicable",
+  "basis": "domestic_delivery",
+  "is_estimate": false,
+  "notice": "",
+  "taxes_notice": "",
+  "taxes_status": "not_modeled"
+ },
+ "policy_notes": "",
+ "address_requirements": {
+  "country": "IR",
+  "required_fields": [
+   "recipient_name",
+   "phone",
+   "country",
+   "city",
+   "address_line1",
+   "postal_code"
+  ],
+  "optional_fields": [
+   "district",
+   "province",
+   "address_line2",
+   "delivery_instructions"
+  ],
+  "postal_code_pattern": null
+ },
+ "disclaimers": [
+  "fee_may_be_estimated",
+  "customs_not_included_unless_stated"
+ ]
+}

@@ -1,0 +1,1521 @@
+{
+ "language": "fa",
+ "currency": "IRT",
+ "categories": [
+  {
+   "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+   "slug": "women",
+   "name": "پوشاک زنانه",
+   "parent": null,
+   "depth": 0,
+   "image_url": null,
+   "description": "کالکشن‌های فصل از طراحان و برندهای محبوب جهان.",
+   "product_count": 5
+  },
+  {
+   "id": "c567d055-5c5f-4fec-b170-653ad8781405",
+   "slug": "men",
+   "name": "پوشاک مردانه",
+   "parent": null,
+   "depth": 0,
+   "image_url": null,
+   "description": "دوخت دقیق، پارچه‌های ممتاز و استایلی بی‌زمان.",
+   "product_count": 2
+  },
+  {
+   "id": "4ebfa8b8-6a46-4bee-8ec7-df3a5a97f5ff",
+   "slug": "shoes",
+   "name": "کفش",
+   "parent": null,
+   "depth": 0,
+   "image_url": null,
+   "description": "از کتانی‌های روزمره تا کفش‌های رسمی چرم.",
+   "product_count": 3
+  },
+  {
+   "id": "dd0ea068-682d-42e5-8ac7-4432342241cb",
+   "slug": "bags",
+   "name": "کیف",
+   "parent": null,
+   "depth": 0,
+   "image_url": null,
+   "description": "کیف‌های چرمی و دست‌دوز برای هر موقعیت.",
+   "product_count": 2
+  },
+  {
+   "id": "2571a1bb-19e2-4f22-ba2a-87de51c5d50a",
+   "slug": "accessories",
+   "name": "اکسسوری",
+   "parent": null,
+   "depth": 0,
+   "image_url": null,
+   "description": "جزئیاتی که استایل تو را کامل می‌کنند.",
+   "product_count": 2
+  },
+  {
+   "id": "c60257ef-2721-4e65-8108-2f1dd1aba93a",
+   "slug": "beauty",
+   "name": "آرایشی",
+   "parent": null,
+   "depth": 0,
+   "image_url": null,
+   "description": "عطر و مراقبت پوست از برندهای منتخب.",
+   "product_count": 2
+  }
+ ],
+ "brands": [
+  {
+   "id": "74e6492e-6d96-4c09-8d8a-3565791617c3",
+   "slug": "ambre-studio",
+   "name": "Ambre Studio",
+   "logo_url": null,
+   "product_count": 2
+  },
+  {
+   "id": "844eb8eb-5600-4cbd-bd20-efbd2074072f",
+   "slug": "atelier-nour",
+   "name": "Atelier Nour",
+   "logo_url": null,
+   "product_count": 2
+  },
+  {
+   "id": "e2e206f1-5903-4b5a-94e8-401811b4a843",
+   "slug": "hollis",
+   "name": "Hollis",
+   "logo_url": null,
+   "product_count": 2
+  },
+  {
+   "id": "3a8ae63e-a0f6-477b-b1a5-2b004814eae0",
+   "slug": "lumiere",
+   "name": "لومیر",
+   "logo_url": null,
+   "product_count": 2
+  },
+  {
+   "id": "10a18041-1a0a-448a-8826-31127c867317",
+   "slug": "noir-atelier",
+   "name": "Noir Atelier",
+   "logo_url": null,
+   "product_count": 2
+  },
+  {
+   "id": "b4e800e3-eb98-4cf0-bfe7-33335ddb6cc5",
+   "slug": "strada",
+   "name": "Strada",
+   "logo_url": null,
+   "product_count": 2
+  },
+  {
+   "id": "c81572e1-3b19-48e9-8ab3-c273a11ae60e",
+   "slug": "maison-sable",
+   "name": "Maison Sable",
+   "logo_url": null,
+   "product_count": 1
+  },
+  {
+   "id": "dc53928b-f1ac-4b15-a3cd-12238f6e2ebf",
+   "slug": "ora",
+   "name": "Ora",
+   "logo_url": null,
+   "product_count": 1
+  },
+  {
+   "id": "63e72cec-29da-4c3b-b9c5-b6d00dfe3ef8",
+   "slug": "oxford-and-co",
+   "name": "Oxford & Co",
+   "logo_url": null,
+   "product_count": 1
+  },
+  {
+   "id": "1244e88e-9ca3-495d-9b32-afa8b55af9b4",
+   "slug": "soie-persane",
+   "name": "ابریشم پارسی",
+   "logo_url": null,
+   "product_count": 1
+  }
+ ],
+ "sources": [
+  {
+   "code": "maral",
+   "name": "Maral",
+   "country_code": "IR",
+   "is_direct_inventory": true,
+   "product_count": 2
+  },
+  {
+   "code": "trendyol",
+   "name": "Trendyol",
+   "country_code": "TR",
+   "is_direct_inventory": false,
+   "product_count": 8
+  },
+  {
+   "code": "namshi",
+   "name": "Namshi",
+   "country_code": "AE",
+   "is_direct_inventory": false,
+   "product_count": 6
+  }
+ ],
+ "trending": [
+  {
+   "id": "11463876-d08a-4e00-a31e-764f0e3ba502",
+   "slug": "belted-wool-coat",
+   "name": "پالتو بلند کمربنددار پشمی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "844eb8eb-5600-4cbd-bd20-efbd2074072f",
+    "slug": "atelier-nour",
+    "name": "Atelier Nour"
+   },
+   "category": {
+    "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+    "slug": "women",
+    "name": "پوشاک زنانه"
+   },
+   "images": [
+    {
+     "id": "20e6dd3e-e465-424b-9524-120e5f1a276e",
+     "url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/2a9b24e87a01477b90d455854098d6a1.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/9db7fe41bfd0460c8e1fcc1e638b213c.webp",
+     "alt": "پالتو بلند کمربنددار پشمی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "ebed305e-1ccb-42c5-b45f-da934b7024ac",
+     "url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/7d66d989ade94409a4c708126689512a.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/f5f75dd0105f466ca5d9fb51b6219e12.webp",
+     "alt": "پالتو بلند کمربنددار پشمی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "range": null
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "s",
+     "name": "S",
+     "available": true
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    },
+    {
+     "code": "xl",
+     "name": "XL",
+     "available": false
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": true,
+     "value": "oklch(0.2 0 0)"
+    },
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    }
+   ]
+  },
+  {
+   "id": "e9b02a3c-f545-4e07-9189-cac3d0879429",
+   "slug": "leather-handbag",
+   "name": "کیف دستی چرم طبیعی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "c81572e1-3b19-48e9-8ab3-c273a11ae60e",
+    "slug": "maison-sable",
+    "name": "Maison Sable"
+   },
+   "category": {
+    "id": "dd0ea068-682d-42e5-8ac7-4432342241cb",
+    "slug": "bags",
+    "name": "کیف"
+   },
+   "images": [
+    {
+     "id": "4907034a-7e70-45c6-81b1-2cbc469fccd9",
+     "url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/ede303ce3bdd47e38ad927a4f489f1bf.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/dcae613fca774915b257d327c5b9d890.webp",
+     "alt": "کیف دستی چرم طبیعی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "cdacbe57-2fa7-4d3b-94d2-42c67595e309",
+     "url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/ba1518b326874ecbb952bd27391c975b.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/f22b14e748974968bb08eddf1fa70ba0.webp",
+     "alt": "کیف دستی چرم طبیعی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "1450",
+     "currency": "AED"
+    },
+    "list": {
+     "amount": "38500000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "32725000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 15,
+    "range": null
+   },
+   "source": {
+    "code": "namshi",
+    "name": "Namshi",
+    "country_code": "AE",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "one-size",
+     "name": "تک‌سایز",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    },
+    {
+     "code": "brown",
+     "name": "قهوه‌ای",
+     "available": true,
+     "value": "oklch(0.42 0.06 50)"
+    }
+   ]
+  },
+  {
+   "id": "eaf689d2-9a0b-48e8-b062-f9d4e653857d",
+   "slug": "quilted-chain-bag",
+   "name": "کیف دوشی کوئیلت با زنجیر",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "10a18041-1a0a-448a-8826-31127c867317",
+    "slug": "noir-atelier",
+    "name": "Noir Atelier"
+   },
+   "category": {
+    "id": "dd0ea068-682d-42e5-8ac7-4432342241cb",
+    "slug": "bags",
+    "name": "کیف"
+   },
+   "images": [
+    {
+     "id": "8c0adfba-d79f-4cdd-8b35-90f87f1ebf88",
+     "url": "http://127.0.0.1:8000/media/products/eaf689d2-9a0b-48e8-b062-f9d4e653857d/6a13795ee2e64d9aad0975c39c3ae087.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/eaf689d2-9a0b-48e8-b062-f9d4e653857d/310dedc81566454e9e3ea9e03ea31b23.webp",
+     "alt": "کیف دوشی کوئیلت با زنجیر",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "e78c4253-39b6-420b-b170-dc0be3ded4d5",
+     "url": "http://127.0.0.1:8000/media/products/eaf689d2-9a0b-48e8-b062-f9d4e653857d/92e7336fc86341188dac14dc3935c968.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/eaf689d2-9a0b-48e8-b062-f9d4e653857d/80fa0b0fbded42e1bd547e6e60108a43.webp",
+     "alt": "کیف دوشی کوئیلت با زنجیر",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "980",
+     "currency": "AED"
+    },
+    "list": {
+     "amount": "26900000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "20175000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 25,
+    "range": null
+   },
+   "source": {
+    "code": "namshi",
+    "name": "Namshi",
+    "country_code": "AE",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "DIRECT_INVENTORY",
+   "fulfillment": "stock",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": false,
+   "sizes": [
+    {
+     "code": "one-size",
+     "name": "تک‌سایز",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": true,
+     "value": "oklch(0.2 0 0)"
+    },
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true,
+     "value": "oklch(0.94 0.02 85)"
+    }
+   ]
+  },
+  {
+   "id": "133562d0-3bcc-421d-a4a0-fb06b8c4b3a0",
+   "slug": "chunky-beige-sneakers",
+   "name": "کتانی چانکی بژ",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "b4e800e3-eb98-4cf0-bfe7-33335ddb6cc5",
+    "slug": "strada",
+    "name": "Strada"
+   },
+   "category": {
+    "id": "4ebfa8b8-6a46-4bee-8ec7-df3a5a97f5ff",
+    "slug": "shoes",
+    "name": "کفش"
+   },
+   "images": [
+    {
+     "id": "4f27417e-85d6-4630-b32c-6ae804bf52c3",
+     "url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/6602b854ffc8481bbb8fdf74d75af5be.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/fe68253f0c0842578a86f287037f218c.webp",
+     "alt": "کتانی چانکی بژ",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "4187ad0b-f85e-4097-90bd-adcde2e2e108",
+     "url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/5dd029dde48048f8b8013e2ecc6d067f.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/bd5da7d7c7194d81ae8a683275f361ff.webp",
+     "alt": "کتانی چانکی بژ",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "3100",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "4650000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "4185000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 10,
+    "range": null
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "DIRECT_INVENTORY",
+   "fulfillment": "stock",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "38",
+     "name": "38",
+     "available": true
+    },
+    {
+     "code": "39",
+     "name": "39",
+     "available": true
+    },
+    {
+     "code": "40",
+     "name": "40",
+     "available": true
+    },
+    {
+     "code": "41",
+     "name": "41",
+     "available": true
+    },
+    {
+     "code": "42",
+     "name": "42",
+     "available": true
+    },
+    {
+     "code": "43",
+     "name": "43",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true,
+     "value": "oklch(0.94 0.02 85)"
+    },
+    {
+     "code": "white",
+     "name": "سفید",
+     "available": true,
+     "value": "oklch(0.98 0 0)"
+    }
+   ]
+  },
+  {
+   "id": "fb31bbcc-65be-4a87-af63-3668c6ab6864",
+   "slug": "white-leather-sneakers",
+   "name": "کتانی چرمی سفید مینیمال",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "b4e800e3-eb98-4cf0-bfe7-33335ddb6cc5",
+    "slug": "strada",
+    "name": "Strada"
+   },
+   "category": {
+    "id": "4ebfa8b8-6a46-4bee-8ec7-df3a5a97f5ff",
+    "slug": "shoes",
+    "name": "کفش"
+   },
+   "images": [
+    {
+     "id": "cb2db375-e5e6-45c2-b979-11660a1e198a",
+     "url": "http://127.0.0.1:8000/media/products/fb31bbcc-65be-4a87-af63-3668c6ab6864/9e0b5e98ee8a4f0d8dc1652ba1b6dcb9.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/fb31bbcc-65be-4a87-af63-3668c6ab6864/6294195dbb0b4cb184e04c5d6c902ee7.webp",
+     "alt": "کتانی چرمی سفید مینیمال",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "e6f2b569-0d09-45eb-8aa7-6d5eb371fef1",
+     "url": "http://127.0.0.1:8000/media/products/fb31bbcc-65be-4a87-af63-3668c6ab6864/6faf821b1d2a425d824cb43e36a54448.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/fb31bbcc-65be-4a87-af63-3668c6ab6864/48b825dd482c46bfb034c7a4eb9ce1b5.webp",
+     "alt": "کتانی چرمی سفید مینیمال",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "2800",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "4200000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "2940000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 30,
+    "range": null
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": false,
+   "availability_status": "out_of_stock",
+   "is_new": false,
+   "sizes": [
+    {
+     "code": "39",
+     "name": "39",
+     "available": false
+    },
+    {
+     "code": "40",
+     "name": "40",
+     "available": false
+    },
+    {
+     "code": "41",
+     "name": "41",
+     "available": false
+    },
+    {
+     "code": "42",
+     "name": "42",
+     "available": false
+    },
+    {
+     "code": "43",
+     "name": "43",
+     "available": false
+    },
+    {
+     "code": "44",
+     "name": "44",
+     "available": false
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": false,
+     "value": "oklch(0.2 0 0)"
+    },
+    {
+     "code": "white",
+     "name": "سفید",
+     "available": false,
+     "value": "oklch(0.98 0 0)"
+    }
+   ]
+  },
+  {
+   "id": "3690b733-2e81-4b97-83fd-d7f8aa178ce3",
+   "slug": "charcoal-wool-overcoat",
+   "name": "پالتو پشمی مردانه ذغالی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "e2e206f1-5903-4b5a-94e8-401811b4a843",
+    "slug": "hollis",
+    "name": "Hollis"
+   },
+   "category": {
+    "id": "c567d055-5c5f-4fec-b170-653ad8781405",
+    "slug": "men",
+    "name": "پوشاک مردانه"
+   },
+   "images": [
+    {
+     "id": "38c9a10f-a53d-469b-b4a3-914ff5116f01",
+     "url": "http://127.0.0.1:8000/media/products/3690b733-2e81-4b97-83fd-d7f8aa178ce3/5c122bbf59064c49ab6b084ccac564d3.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/3690b733-2e81-4b97-83fd-d7f8aa178ce3/def14d1a782b4dba851f636521dd506f.webp",
+     "alt": "پالتو پشمی مردانه ذغالی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "224f0116-cbba-40fc-9695-ed37fc3078f7",
+     "url": "http://127.0.0.1:8000/media/products/3690b733-2e81-4b97-83fd-d7f8aa178ce3/939915b69e4140dfbbf84cc7c58606c4.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/3690b733-2e81-4b97-83fd-d7f8aa178ce3/075858a87d474280a04c9686e05beb6f.webp",
+     "alt": "پالتو پشمی مردانه ذغالی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "1890",
+     "currency": "AED"
+    },
+    "list": {
+     "amount": "32000000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "25600000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "range": null
+   },
+   "source": {
+    "code": "namshi",
+    "name": "Namshi",
+    "country_code": "AE",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    },
+    {
+     "code": "xl",
+     "name": "XL",
+     "available": true
+    },
+    {
+     "code": "xxl",
+     "name": "XXL",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": true,
+     "value": "oklch(0.2 0 0)"
+    },
+    {
+     "code": "navy",
+     "name": "سرمه‌ای",
+     "available": true,
+     "value": "oklch(0.3 0.06 260)"
+    }
+   ]
+  },
+  {
+   "id": "bb027c59-2793-43fd-8f74-36e1e66cffad",
+   "slug": "silk-chain-scarf",
+   "name": "روسری ابریشم طرح زنجیر",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "1244e88e-9ca3-495d-9b32-afa8b55af9b4",
+    "slug": "soie-persane",
+    "name": "ابریشم پارسی"
+   },
+   "category": {
+    "id": "2571a1bb-19e2-4f22-ba2a-87de51c5d50a",
+    "slug": "accessories",
+    "name": "اکسسوری"
+   },
+   "images": [
+    {
+     "id": "ad8771eb-3856-4a02-aac6-454bc086bb36",
+     "url": "http://127.0.0.1:8000/media/products/bb027c59-2793-43fd-8f74-36e1e66cffad/4ddbb723f27241c9839b7526c9457ba2.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/bb027c59-2793-43fd-8f74-36e1e66cffad/4e5cefe67ae54f9d8a4c4d506ed4602b.webp",
+     "alt": "روسری ابریشم طرح زنجیر",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "5437dfca-9de9-4767-956d-bb239cc1e57a",
+     "url": "http://127.0.0.1:8000/media/products/bb027c59-2793-43fd-8f74-36e1e66cffad/5506550769a045f6b363b79a8b9f6ced.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/bb027c59-2793-43fd-8f74-36e1e66cffad/e7668e477cd846dda0f3bb0f5a8b8b1d.webp",
+     "alt": "روسری ابریشم طرح زنجیر",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "340",
+     "currency": "AED"
+    },
+    "list": {
+     "amount": "7400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "6660000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 10,
+    "range": null
+   },
+   "source": {
+    "code": "namshi",
+    "name": "Namshi",
+    "country_code": "AE",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "DIRECT_INVENTORY",
+   "fulfillment": "stock",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": false,
+   "sizes": [
+    {
+     "code": "90×90",
+     "name": "90×90",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true,
+     "value": "oklch(0.94 0.02 85)"
+    },
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    }
+   ]
+  },
+  {
+   "id": "c53eba65-3639-4b79-949f-608eb978e352",
+   "slug": "classic-gold-watch",
+   "name": "ساعت مچی طلایی کلاسیک",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "dc53928b-f1ac-4b15-a3cd-12238f6e2ebf",
+    "slug": "ora",
+    "name": "Ora"
+   },
+   "category": {
+    "id": "2571a1bb-19e2-4f22-ba2a-87de51c5d50a",
+    "slug": "accessories",
+    "name": "اکسسوری"
+   },
+   "images": [
+    {
+     "id": "5f49ae6e-5aff-4094-bcef-469c6e97296f",
+     "url": "http://127.0.0.1:8000/media/products/c53eba65-3639-4b79-949f-608eb978e352/6bde33d5f1b4406095058283e5e6b311.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/c53eba65-3639-4b79-949f-608eb978e352/1c704d1dac0e449aa1ee2b4ea97db3af.webp",
+     "alt": "ساعت مچی طلایی کلاسیک",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "7958023f-4dab-4fd1-8e95-da12a828138e",
+     "url": "http://127.0.0.1:8000/media/products/c53eba65-3639-4b79-949f-608eb978e352/16ea57f1166a4e9f8198afa339a8021e.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/c53eba65-3639-4b79-949f-608eb978e352/3539658222224057a0187baeebb72996.webp",
+     "alt": "ساعت مچی طلایی کلاسیک",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "2100",
+     "currency": "AED"
+    },
+    "list": {
+     "amount": "46000000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "40480000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 12,
+    "range": null
+   },
+   "source": {
+    "code": "namshi",
+    "name": "Namshi",
+    "country_code": "AE",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": false,
+   "sizes": [
+    {
+     "code": "one-size",
+     "name": "تک‌سایز",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "gold",
+     "name": "طلایی",
+     "available": true,
+     "value": "oklch(0.78 0.11 85)"
+    }
+   ]
+  }
+ ],
+ "new_arrivals": [
+  {
+   "id": "13a0a508-5a2c-4dba-8ac3-ae1b9e2bd342",
+   "slug": "champagne-satin-set",
+   "name": "ست ساتن شامپاینی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "844eb8eb-5600-4cbd-bd20-efbd2074072f",
+    "slug": "atelier-nour",
+    "name": "Atelier Nour"
+   },
+   "category": {
+    "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+    "slug": "women",
+    "name": "پوشاک زنانه"
+   },
+   "images": [
+    {
+     "id": "c009472c-4877-4f8f-b7c4-cfa3fb61113a",
+     "url": "http://127.0.0.1:8000/media/products/13a0a508-5a2c-4dba-8ac3-ae1b9e2bd342/c61d75bada2046af9ff16ff0e9b11d90.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/13a0a508-5a2c-4dba-8ac3-ae1b9e2bd342/87fb83b7659d48aa820685ddc2c99066.webp",
+     "alt": "ست ساتن شامپاینی",
+     "width": 1920,
+     "height": 1088,
+     "attribution": null
+    },
+    {
+     "id": "570b1f73-e406-46f6-a337-ea99341e9750",
+     "url": "http://127.0.0.1:8000/media/products/13a0a508-5a2c-4dba-8ac3-ae1b9e2bd342/cf8cce657ee54752bb269cd33cd1c0e3.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/13a0a508-5a2c-4dba-8ac3-ae1b9e2bd342/a7fe590c212642849ff9e800ef4602a6.webp",
+     "alt": "ست ساتن شامپاینی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "6200",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "12700000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "12700000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 0,
+    "range": null
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "xs",
+     "name": "XS",
+     "available": true
+    },
+    {
+     "code": "s",
+     "name": "S",
+     "available": true
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true,
+     "value": "oklch(0.94 0.02 85)"
+    },
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    }
+   ]
+  },
+  {
+   "id": "551968a2-abf6-494d-b6a1-ba1cdd63e139",
+   "slug": "amber-wood-parfum",
+   "name": "ادوپرفیوم عنبر و چوب",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "74e6492e-6d96-4c09-8d8a-3565791617c3",
+    "slug": "ambre-studio",
+    "name": "Ambre Studio"
+   },
+   "category": {
+    "id": "c60257ef-2721-4e65-8108-2f1dd1aba93a",
+    "slug": "beauty",
+    "name": "آرایشی"
+   },
+   "images": [
+    {
+     "id": "ae5f31f0-ec3d-437d-bd33-ebe6d3d8ade2",
+     "url": "http://127.0.0.1:8000/media/products/551968a2-abf6-494d-b6a1-ba1cdd63e139/c875ad3d7d824aad90393242d28fd4a2.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/551968a2-abf6-494d-b6a1-ba1cdd63e139/c0e697de032b4f92a3e2d706e22a78db.webp",
+     "alt": "ادوپرفیوم عنبر و چوب",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "1757df51-5cc6-482c-843b-a58a68ea8857",
+     "url": "http://127.0.0.1:8000/media/products/551968a2-abf6-494d-b6a1-ba1cdd63e139/0022048aa69a49b08e57b6709f564da1.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/551968a2-abf6-494d-b6a1-ba1cdd63e139/e95db7541def476ea8d9bab86ba68700.webp",
+     "alt": "ادوپرفیوم عنبر و چوب",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "4200",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "6900000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "5865000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 15,
+    "range": {
+     "min": {
+      "amount": "5865000",
+      "currency": "IRT"
+     },
+     "max": {
+      "amount": "9384000",
+      "currency": "IRT"
+     }
+    }
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "DIRECT_INVENTORY",
+   "fulfillment": "stock",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "50ml",
+     "name": "50ml",
+     "available": true
+    },
+    {
+     "code": "100ml",
+     "name": "100ml",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "gold",
+     "name": "طلایی",
+     "available": true,
+     "value": "oklch(0.78 0.11 85)"
+    }
+   ]
+  },
+  {
+   "id": "3690b733-2e81-4b97-83fd-d7f8aa178ce3",
+   "slug": "charcoal-wool-overcoat",
+   "name": "پالتو پشمی مردانه ذغالی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "e2e206f1-5903-4b5a-94e8-401811b4a843",
+    "slug": "hollis",
+    "name": "Hollis"
+   },
+   "category": {
+    "id": "c567d055-5c5f-4fec-b170-653ad8781405",
+    "slug": "men",
+    "name": "پوشاک مردانه"
+   },
+   "images": [
+    {
+     "id": "38c9a10f-a53d-469b-b4a3-914ff5116f01",
+     "url": "http://127.0.0.1:8000/media/products/3690b733-2e81-4b97-83fd-d7f8aa178ce3/5c122bbf59064c49ab6b084ccac564d3.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/3690b733-2e81-4b97-83fd-d7f8aa178ce3/def14d1a782b4dba851f636521dd506f.webp",
+     "alt": "پالتو پشمی مردانه ذغالی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "224f0116-cbba-40fc-9695-ed37fc3078f7",
+     "url": "http://127.0.0.1:8000/media/products/3690b733-2e81-4b97-83fd-d7f8aa178ce3/939915b69e4140dfbbf84cc7c58606c4.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/3690b733-2e81-4b97-83fd-d7f8aa178ce3/075858a87d474280a04c9686e05beb6f.webp",
+     "alt": "پالتو پشمی مردانه ذغالی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "1890",
+     "currency": "AED"
+    },
+    "list": {
+     "amount": "32000000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "25600000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "range": null
+   },
+   "source": {
+    "code": "namshi",
+    "name": "Namshi",
+    "country_code": "AE",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    },
+    {
+     "code": "xl",
+     "name": "XL",
+     "available": true
+    },
+    {
+     "code": "xxl",
+     "name": "XXL",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": true,
+     "value": "oklch(0.2 0 0)"
+    },
+    {
+     "code": "navy",
+     "name": "سرمه‌ای",
+     "available": true,
+     "value": "oklch(0.3 0.06 260)"
+    }
+   ]
+  },
+  {
+   "id": "133562d0-3bcc-421d-a4a0-fb06b8c4b3a0",
+   "slug": "chunky-beige-sneakers",
+   "name": "کتانی چانکی بژ",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "b4e800e3-eb98-4cf0-bfe7-33335ddb6cc5",
+    "slug": "strada",
+    "name": "Strada"
+   },
+   "category": {
+    "id": "4ebfa8b8-6a46-4bee-8ec7-df3a5a97f5ff",
+    "slug": "shoes",
+    "name": "کفش"
+   },
+   "images": [
+    {
+     "id": "4f27417e-85d6-4630-b32c-6ae804bf52c3",
+     "url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/6602b854ffc8481bbb8fdf74d75af5be.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/fe68253f0c0842578a86f287037f218c.webp",
+     "alt": "کتانی چانکی بژ",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "4187ad0b-f85e-4097-90bd-adcde2e2e108",
+     "url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/5dd029dde48048f8b8013e2ecc6d067f.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/133562d0-3bcc-421d-a4a0-fb06b8c4b3a0/bd5da7d7c7194d81ae8a683275f361ff.webp",
+     "alt": "کتانی چانکی بژ",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "3100",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "4650000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "4185000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 10,
+    "range": null
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "DIRECT_INVENTORY",
+   "fulfillment": "stock",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "38",
+     "name": "38",
+     "available": true
+    },
+    {
+     "code": "39",
+     "name": "39",
+     "available": true
+    },
+    {
+     "code": "40",
+     "name": "40",
+     "available": true
+    },
+    {
+     "code": "41",
+     "name": "41",
+     "available": true
+    },
+    {
+     "code": "42",
+     "name": "42",
+     "available": true
+    },
+    {
+     "code": "43",
+     "name": "43",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true,
+     "value": "oklch(0.94 0.02 85)"
+    },
+    {
+     "code": "white",
+     "name": "سفید",
+     "available": true,
+     "value": "oklch(0.98 0 0)"
+    }
+   ]
+  },
+  {
+   "id": "e9b02a3c-f545-4e07-9189-cac3d0879429",
+   "slug": "leather-handbag",
+   "name": "کیف دستی چرم طبیعی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "c81572e1-3b19-48e9-8ab3-c273a11ae60e",
+    "slug": "maison-sable",
+    "name": "Maison Sable"
+   },
+   "category": {
+    "id": "dd0ea068-682d-42e5-8ac7-4432342241cb",
+    "slug": "bags",
+    "name": "کیف"
+   },
+   "images": [
+    {
+     "id": "4907034a-7e70-45c6-81b1-2cbc469fccd9",
+     "url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/ede303ce3bdd47e38ad927a4f489f1bf.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/dcae613fca774915b257d327c5b9d890.webp",
+     "alt": "کیف دستی چرم طبیعی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "cdacbe57-2fa7-4d3b-94d2-42c67595e309",
+     "url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/ba1518b326874ecbb952bd27391c975b.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/f22b14e748974968bb08eddf1fa70ba0.webp",
+     "alt": "کیف دستی چرم طبیعی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "1450",
+     "currency": "AED"
+    },
+    "list": {
+     "amount": "38500000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "32725000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 15,
+    "range": null
+   },
+   "source": {
+    "code": "namshi",
+    "name": "Namshi",
+    "country_code": "AE",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "one-size",
+     "name": "تک‌سایز",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    },
+    {
+     "code": "brown",
+     "name": "قهوه‌ای",
+     "available": true,
+     "value": "oklch(0.42 0.06 50)"
+    }
+   ]
+  },
+  {
+   "id": "11463876-d08a-4e00-a31e-764f0e3ba502",
+   "slug": "belted-wool-coat",
+   "name": "پالتو بلند کمربنددار پشمی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "844eb8eb-5600-4cbd-bd20-efbd2074072f",
+    "slug": "atelier-nour",
+    "name": "Atelier Nour"
+   },
+   "category": {
+    "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+    "slug": "women",
+    "name": "پوشاک زنانه"
+   },
+   "images": [
+    {
+     "id": "20e6dd3e-e465-424b-9524-120e5f1a276e",
+     "url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/2a9b24e87a01477b90d455854098d6a1.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/9db7fe41bfd0460c8e1fcc1e638b213c.webp",
+     "alt": "پالتو بلند کمربنددار پشمی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "ebed305e-1ccb-42c5-b45f-da934b7024ac",
+     "url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/7d66d989ade94409a4c708126689512a.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/f5f75dd0105f466ca5d9fb51b6219e12.webp",
+     "alt": "پالتو بلند کمربنددار پشمی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "range": null
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "s",
+     "name": "S",
+     "available": true
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    },
+    {
+     "code": "xl",
+     "name": "XL",
+     "available": false
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": true,
+     "value": "oklch(0.2 0 0)"
+    },
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    }
+   ]
+  }
+ ]
+}

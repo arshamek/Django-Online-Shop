@@ -1,0 +1,984 @@
+{
+ "id": "11463876-d08a-4e00-a31e-764f0e3ba502",
+ "slug": "belted-wool-coat",
+ "name": "پالتو بلند کمربنددار پشمی",
+ "language": "fa",
+ "is_machine_translated": false,
+ "brand": {
+  "id": "844eb8eb-5600-4cbd-bd20-efbd2074072f",
+  "slug": "atelier-nour",
+  "name": "Atelier Nour"
+ },
+ "category": {
+  "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+  "slug": "women",
+  "name": "پوشاک زنانه",
+  "breadcrumb": [
+   {
+    "slug": "women",
+    "name": "پوشاک زنانه"
+   }
+  ]
+ },
+ "images": [
+  {
+   "id": "20e6dd3e-e465-424b-9524-120e5f1a276e",
+   "url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/2a9b24e87a01477b90d455854098d6a1.jpg",
+   "thumbnail_url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/9db7fe41bfd0460c8e1fcc1e638b213c.webp",
+   "alt": "پالتو بلند کمربنددار پشمی",
+   "width": 768,
+   "height": 1024,
+   "attribution": null
+  },
+  {
+   "id": "ebed305e-1ccb-42c5-b45f-da934b7024ac",
+   "url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/7d66d989ade94409a4c708126689512a.jpg",
+   "thumbnail_url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/f5f75dd0105f466ca5d9fb51b6219e12.webp",
+   "alt": "پالتو بلند کمربنددار پشمی",
+   "width": 768,
+   "height": 1024,
+   "attribution": null
+  }
+ ],
+ "price": {
+  "original": {
+   "amount": "8900",
+   "currency": "TRY"
+  },
+  "list": {
+   "amount": "18400000",
+   "currency": "IRT"
+  },
+  "final": {
+   "amount": "14720000",
+   "currency": "IRT"
+  },
+  "currency": "IRT",
+  "discount_percent": 20,
+  "range": null,
+  "breakdown": null
+ },
+ "source": {
+  "code": "trendyol",
+  "name": "Trendyol",
+  "country_code": "TR",
+  "is_direct_inventory": false
+ },
+ "fulfillment_type": "PROXY_PURCHASE",
+ "fulfillment": "order",
+ "available": true,
+ "availability_status": "in_stock",
+ "is_new": true,
+ "sizes": [
+  {
+   "code": "s",
+   "name": "S",
+   "available": true
+  },
+  {
+   "code": "m",
+   "name": "M",
+   "available": true
+  },
+  {
+   "code": "l",
+   "name": "L",
+   "available": true
+  },
+  {
+   "code": "xl",
+   "name": "XL",
+   "available": false
+  }
+ ],
+ "colors": [
+  {
+   "code": "black",
+   "name": "مشکی",
+   "available": true,
+   "value": "oklch(0.2 0 0)"
+  },
+  {
+   "code": "camel",
+   "name": "شتری",
+   "available": true,
+   "value": "oklch(0.65 0.08 65)"
+  }
+ ],
+ "short_description": "پالتویی بلند از ترکیب پشم و کشمیر با کمربند هم‌رنگ و یقه کت‌شلواری؛ انتخابی بی‌زمان برای روزهای سرد.",
+ "description": "پالتویی بلند از ترکیب پشم و کشمیر با کمربند هم‌رنگ و یقه کت‌شلواری؛ انتخابی بی‌زمان برای روزهای سرد.",
+ "seo": {
+  "title": "پالتو بلند کمربنددار پشمی",
+  "description": ""
+ },
+ "specifications": [
+  {
+   "code": "material",
+   "label": "جنس",
+   "value": "پشم و کشمیر"
+  }
+ ],
+ "variants": [
+  {
+   "id": "85f41964-9ea9-4b3f-af4c-057bfedc3562",
+   "sku": "BELTED-WOOL-COAT-S-CAMEL",
+   "size": {
+    "code": "s",
+    "name": "S"
+   },
+   "color": {
+    "code": "camel",
+    "name": "شتری",
+    "value": "oklch(0.65 0.08 65)"
+   },
+   "options": {
+    "size": {
+     "code": "s",
+     "name": "S"
+    },
+    "color": {
+     "code": "camel",
+     "name": "شتری",
+     "value": "oklch(0.65 0.08 65)"
+    }
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "available": true,
+   "availability_status": "in_stock",
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "breakdown": null
+   },
+   "delivery_estimate": {
+    "min_days": 14,
+    "max_days": 21,
+    "unit": "working_days"
+   }
+  },
+  {
+   "id": "1feff1b1-c46e-4950-be1a-0df1e136c6de",
+   "sku": "BELTED-WOOL-COAT-S-BLACK",
+   "size": {
+    "code": "s",
+    "name": "S"
+   },
+   "color": {
+    "code": "black",
+    "name": "مشکی",
+    "value": "oklch(0.2 0 0)"
+   },
+   "options": {
+    "size": {
+     "code": "s",
+     "name": "S"
+    },
+    "color": {
+     "code": "black",
+     "name": "مشکی",
+     "value": "oklch(0.2 0 0)"
+    }
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "available": true,
+   "availability_status": "in_stock",
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "breakdown": null
+   },
+   "delivery_estimate": {
+    "min_days": 14,
+    "max_days": 21,
+    "unit": "working_days"
+   }
+  },
+  {
+   "id": "70c6172b-356e-4843-b83a-8750459c95eb",
+   "sku": "BELTED-WOOL-COAT-M-CAMEL",
+   "size": {
+    "code": "m",
+    "name": "M"
+   },
+   "color": {
+    "code": "camel",
+    "name": "شتری",
+    "value": "oklch(0.65 0.08 65)"
+   },
+   "options": {
+    "size": {
+     "code": "m",
+     "name": "M"
+    },
+    "color": {
+     "code": "camel",
+     "name": "شتری",
+     "value": "oklch(0.65 0.08 65)"
+    }
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "available": true,
+   "availability_status": "in_stock",
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "breakdown": null
+   },
+   "delivery_estimate": {
+    "min_days": 14,
+    "max_days": 21,
+    "unit": "working_days"
+   }
+  },
+  {
+   "id": "31287f44-0227-4571-9aa6-0423588fe925",
+   "sku": "BELTED-WOOL-COAT-M-BLACK",
+   "size": {
+    "code": "m",
+    "name": "M"
+   },
+   "color": {
+    "code": "black",
+    "name": "مشکی",
+    "value": "oklch(0.2 0 0)"
+   },
+   "options": {
+    "size": {
+     "code": "m",
+     "name": "M"
+    },
+    "color": {
+     "code": "black",
+     "name": "مشکی",
+     "value": "oklch(0.2 0 0)"
+    }
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "available": true,
+   "availability_status": "in_stock",
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "breakdown": null
+   },
+   "delivery_estimate": {
+    "min_days": 14,
+    "max_days": 21,
+    "unit": "working_days"
+   }
+  },
+  {
+   "id": "a87ebf8d-1998-40de-9d06-28c0304c5ca7",
+   "sku": "BELTED-WOOL-COAT-L-CAMEL",
+   "size": {
+    "code": "l",
+    "name": "L"
+   },
+   "color": {
+    "code": "camel",
+    "name": "شتری",
+    "value": "oklch(0.65 0.08 65)"
+   },
+   "options": {
+    "size": {
+     "code": "l",
+     "name": "L"
+    },
+    "color": {
+     "code": "camel",
+     "name": "شتری",
+     "value": "oklch(0.65 0.08 65)"
+    }
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "available": true,
+   "availability_status": "in_stock",
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "breakdown": null
+   },
+   "delivery_estimate": {
+    "min_days": 14,
+    "max_days": 21,
+    "unit": "working_days"
+   }
+  },
+  {
+   "id": "d4940c7f-346c-4750-a647-98442b24778d",
+   "sku": "BELTED-WOOL-COAT-L-BLACK",
+   "size": {
+    "code": "l",
+    "name": "L"
+   },
+   "color": {
+    "code": "black",
+    "name": "مشکی",
+    "value": "oklch(0.2 0 0)"
+   },
+   "options": {
+    "size": {
+     "code": "l",
+     "name": "L"
+    },
+    "color": {
+     "code": "black",
+     "name": "مشکی",
+     "value": "oklch(0.2 0 0)"
+    }
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "available": true,
+   "availability_status": "in_stock",
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "breakdown": null
+   },
+   "delivery_estimate": {
+    "min_days": 14,
+    "max_days": 21,
+    "unit": "working_days"
+   }
+  },
+  {
+   "id": "98c80a99-837b-4558-91fb-9c22097d08d4",
+   "sku": "BELTED-WOOL-COAT-XL-CAMEL",
+   "size": {
+    "code": "xl",
+    "name": "XL"
+   },
+   "color": {
+    "code": "camel",
+    "name": "شتری",
+    "value": "oklch(0.65 0.08 65)"
+   },
+   "options": {
+    "size": {
+     "code": "xl",
+     "name": "XL"
+    },
+    "color": {
+     "code": "camel",
+     "name": "شتری",
+     "value": "oklch(0.65 0.08 65)"
+    }
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "available": false,
+   "availability_status": "out_of_stock",
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "breakdown": null
+   },
+   "delivery_estimate": {
+    "min_days": 14,
+    "max_days": 21,
+    "unit": "working_days"
+   }
+  },
+  {
+   "id": "65477785-0770-4188-a2b8-10bdc741a43e",
+   "sku": "BELTED-WOOL-COAT-XL-BLACK",
+   "size": {
+    "code": "xl",
+    "name": "XL"
+   },
+   "color": {
+    "code": "black",
+    "name": "مشکی",
+    "value": "oklch(0.2 0 0)"
+   },
+   "options": {
+    "size": {
+     "code": "xl",
+     "name": "XL"
+    },
+    "color": {
+     "code": "black",
+     "name": "مشکی",
+     "value": "oklch(0.2 0 0)"
+    }
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "available": false,
+   "availability_status": "out_of_stock",
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "breakdown": null
+   },
+   "delivery_estimate": {
+    "min_days": 14,
+    "max_days": 21,
+    "unit": "working_days"
+   }
+  }
+ ],
+ "delivery_estimate": {
+  "min_days": 14,
+  "max_days": 21,
+  "unit": "working_days"
+ },
+ "reviews": {
+  "count": 2,
+  "average": 4.5,
+  "items": [
+   {
+    "id": "64b9b0ee-4478-424c-8fdc-626adf9f32eb",
+    "author_name": "Reza",
+    "rating": 4,
+    "title": "",
+    "body": "Nice fit.",
+    "language": "en",
+    "verified_purchase": false,
+    "created_at": "2026-12-03T14:04:43.414275Z"
+   },
+   {
+    "id": "272a8c48-8bd9-4408-96ac-2730743a6118",
+    "author_name": "سارا",
+    "rating": 5,
+    "title": "عالی",
+    "body": "کیفیت دوخت فوق‌العاده بود.",
+    "language": "fa",
+    "verified_purchase": true,
+    "created_at": "2026-12-03T14:04:43.413346Z"
+   }
+  ]
+ },
+ "related": [
+  {
+   "id": "13a0a508-5a2c-4dba-8ac3-ae1b9e2bd342",
+   "slug": "champagne-satin-set",
+   "name": "ست ساتن شامپاینی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "844eb8eb-5600-4cbd-bd20-efbd2074072f",
+    "slug": "atelier-nour",
+    "name": "Atelier Nour"
+   },
+   "category": {
+    "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+    "slug": "women",
+    "name": "پوشاک زنانه"
+   },
+   "images": [
+    {
+     "id": "c009472c-4877-4f8f-b7c4-cfa3fb61113a",
+     "url": "http://127.0.0.1:8000/media/products/13a0a508-5a2c-4dba-8ac3-ae1b9e2bd342/c61d75bada2046af9ff16ff0e9b11d90.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/13a0a508-5a2c-4dba-8ac3-ae1b9e2bd342/87fb83b7659d48aa820685ddc2c99066.webp",
+     "alt": "ست ساتن شامپاینی",
+     "width": 1920,
+     "height": 1088,
+     "attribution": null
+    },
+    {
+     "id": "570b1f73-e406-46f6-a337-ea99341e9750",
+     "url": "http://127.0.0.1:8000/media/products/13a0a508-5a2c-4dba-8ac3-ae1b9e2bd342/cf8cce657ee54752bb269cd33cd1c0e3.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/13a0a508-5a2c-4dba-8ac3-ae1b9e2bd342/a7fe590c212642849ff9e800ef4602a6.webp",
+     "alt": "ست ساتن شامپاینی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "6200",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "12700000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "12700000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 0,
+    "range": null
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "xs",
+     "name": "XS",
+     "available": true
+    },
+    {
+     "code": "s",
+     "name": "S",
+     "available": true
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true,
+     "value": "oklch(0.94 0.02 85)"
+    },
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    }
+   ]
+  },
+  {
+   "id": "88336181-db94-45f1-ae99-d212f3a53c7e",
+   "slug": "cable-knit-turtleneck",
+   "name": "یقه‌اسکی بافت گیس‌باف",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "3a8ae63e-a0f6-477b-b1a5-2b004814eae0",
+    "slug": "lumiere",
+    "name": "لومیر"
+   },
+   "category": {
+    "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+    "slug": "women",
+    "name": "پوشاک زنانه"
+   },
+   "images": [
+    {
+     "id": "1edb77cb-6bd2-445f-b499-1490cbc94bc6",
+     "url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/d9eeb8eb540a4fd2b383f7b38eac0f99.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/2daf3cbb560d496a880109e84a2df6bb.webp",
+     "alt": "یقه‌اسکی بافت گیس‌باف",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "97fe440c-3cda-4470-9587-cc895af6765d",
+     "url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/2e77d2d7b09643d5b4c580ea8c484f0a.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/ab2450309f93496f8d57994d15a67843.webp",
+     "alt": "یقه‌اسکی بافت گیس‌باف",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "2400",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "5200000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "5200000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 0,
+    "range": null
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "DIRECT_INVENTORY",
+   "fulfillment": "stock",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": false,
+   "sizes": [
+    {
+     "code": "xs",
+     "name": "XS",
+     "available": true
+    },
+    {
+     "code": "s",
+     "name": "S",
+     "available": true
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true,
+     "value": "oklch(0.94 0.02 85)"
+    },
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    }
+   ]
+  },
+  {
+   "id": "455fd192-7808-4927-85b1-671648435407",
+   "slug": "pleated-wide-trousers",
+   "name": "شلوار پاچه‌گشاد پلیسه",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "3a8ae63e-a0f6-477b-b1a5-2b004814eae0",
+    "slug": "lumiere",
+    "name": "لومیر"
+   },
+   "category": {
+    "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+    "slug": "women",
+    "name": "پوشاک زنانه"
+   },
+   "images": [
+    {
+     "id": "508f0563-55ce-4436-90a5-e03dc9a3e983",
+     "url": "http://127.0.0.1:8000/media/products/455fd192-7808-4927-85b1-671648435407/ee6db36f862a482899fd27c33f0d1945.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/455fd192-7808-4927-85b1-671648435407/097a0688ccc24bfc98ddde7e62ee76ef.webp",
+     "alt": "شلوار پاچه‌گشاد پلیسه",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "c0ac5200-fc56-4c8a-a822-286b84890156",
+     "url": "http://127.0.0.1:8000/media/products/455fd192-7808-4927-85b1-671648435407/c4f8214b02574bc8b38435c611575b27.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/455fd192-7808-4927-85b1-671648435407/baecc52a2a5d48edaa011651400fe46c.webp",
+     "alt": "شلوار پاچه‌گشاد پلیسه",
+     "width": 1920,
+     "height": 1088,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "1900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "3950000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "3160000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "range": null
+   },
+   "source": {
+    "code": "maral",
+    "name": "Maral",
+    "country_code": "IR",
+    "is_direct_inventory": true
+   },
+   "fulfillment_type": "DIRECT_INVENTORY",
+   "fulfillment": "stock",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": false,
+   "sizes": [
+    {
+     "code": "s",
+     "name": "S",
+     "available": true
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": true,
+     "value": "oklch(0.2 0 0)"
+    },
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true,
+     "value": "oklch(0.94 0.02 85)"
+    }
+   ]
+  },
+  {
+   "id": "fe11e8b1-df81-4b69-9be2-24a2f988a275",
+   "slug": "black-tuxedo-blazer",
+   "name": "کت تاکسیدو زنانه مشکی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "10a18041-1a0a-448a-8826-31127c867317",
+    "slug": "noir-atelier",
+    "name": "Noir Atelier"
+   },
+   "category": {
+    "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+    "slug": "women",
+    "name": "پوشاک زنانه"
+   },
+   "images": [
+    {
+     "id": "294bdb7f-0824-4300-ae1c-afc1b03b757f",
+     "url": "http://127.0.0.1:8000/media/products/fe11e8b1-df81-4b69-9be2-24a2f988a275/3b072fb107b347ba95a78407684e3fa0.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/fe11e8b1-df81-4b69-9be2-24a2f988a275/b1a49332684b4f83bcd75ea1d5b0ee1d.webp",
+     "alt": "کت تاکسیدو زنانه مشکی",
+     "width": 1600,
+     "height": 912,
+     "attribution": null
+    },
+    {
+     "id": "02ff06b3-ba94-4b10-bf70-90ee2ecdfdc7",
+     "url": "http://127.0.0.1:8000/media/products/fe11e8b1-df81-4b69-9be2-24a2f988a275/893f62acb4834b2c95b8785701e0fa4e.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/fe11e8b1-df81-4b69-9be2-24a2f988a275/0e9482c80b74427fb4ad1cee5fa0e82b.webp",
+     "alt": "کت تاکسیدو زنانه مشکی",
+     "width": 1920,
+     "height": 1088,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "2250",
+     "currency": "AED"
+    },
+    "list": {
+     "amount": "41500000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "34030000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 18,
+    "range": null
+   },
+   "source": {
+    "code": "namshi",
+    "name": "Namshi",
+    "country_code": "AE",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": false,
+   "availability_status": "out_of_stock",
+   "is_new": false,
+   "sizes": [
+    {
+     "code": "s",
+     "name": "S",
+     "available": false
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": false
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": false
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": false,
+     "value": "oklch(0.2 0 0)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "id": "9aeadf4e-7a3d-44ab-bca1-101215e4e5b7",
+ "title": "یه کتونی زیر ۵ میلیون",
+ "language": "fa",
+ "created_at": "2026-12-05T16:50:51.799982Z",
+ "updated_at": "2026-12-05T16:50:51.873451Z",
+ "message_count": 4,
+ "messages": [
+  {
+   "id": 9,
+   "role": "user",
+   "content": "یه کتونی زیر ۵ میلیون",
+   "language": "fa",
+   "data": {},
+   "demo_mode": false,
+   "created_at": "2026-12-05T16:50:51.846496Z"
+  },
+  {
+   "id": 10,
+   "role": "assistant",
+   "content": "۱ مورد مرتبط پیدا کردم:\n۱. کتانی چانکی بژ — مارال، ۴٬۱۸۵٬۰۰۰ تومان (مطابق با: دسته‌بندی، بودجه)\nجستجوی ترندیول: نیازمند مجوز رسمی است. جستجوی نمشی: نیازمند مجوز رسمی است. کدام‌یک را ترجیح می‌دهید؟",
+   "language": "fa",
+   "data": {
+    "intent": "search",
+    "refs": [
+     {
+      "source": "maral",
+      "id": "133562d0-3bcc-421d-a4a0-fb06b8c4b3a0"
+     }
+    ],
+    "provider_status": [
+     {
+      "source": "maral",
+      "status": "AVAILABLE",
+      "detail": "",
+      "mode": "internal_catalog",
+      "searched": true,
+      "result_count": 1,
+      "live_search": "n/a",
+      "live_search_status": null,
+      "snapshot_search_status": null,
+      "relaxed_filters": [],
+      "excluded_without_price": 0
+     },
+     {
+      "source": "trendyol",
+      "status": "AUTHORIZATION_REQUIRED",
+      "detail": "Stored import snapshots were searched (not a live marketplace search). Live access is not authorised: integration_type must be official_api or licensed_feed.",
+      "mode": "imported_snapshot",
+      "searched": true,
+      "result_count": 0,
+      "live_search": "disabled",
+      "live_search_status": "AUTHORIZATION_REQUIRED",
+      "snapshot_search_status": "AVAILABLE",
+      "relaxed_filters": [],
+      "excluded_without_price": 0
+     },
+     {
+      "source": "namshi",
+      "status": "AUTHORIZATION_REQUIRED",
+      "detail": "Stored import snapshots were searched (not a live marketplace search). Live access is not authorised: integration_type must be official_api or licensed_feed.",
+      "mode": "imported_snapshot",
+      "searched": true,
+      "result_count": 0,
+      "live_search": "disabled",
+      "live_search_status": "AUTHORIZATION_REQUIRED",
+      "snapshot_search_status": "AVAILABLE",
+      "relaxed_filters": [],
+      "excluded_without_price": 0
+     }
+    ],
+    "clarification": null
+   },
+   "demo_mode": true,
+   "created_at": "2026-12-05T16:50:51.847069Z"
+  },
+  {
+   "id": 11,
+   "role": "user",
+   "content": "مقایسه کن",
+   "language": "fa",
+   "data": {},
+   "demo_mode": false,
+   "created_at": "2026-12-05T16:50:51.872946Z"
+  },
+  {
+   "id": 12,
+   "role": "assistant",
+   "content": "مقایسه‌ی ۲ محصول (فقط بر اساس اطلاعات موجود): ارزان‌ترین قیمت تخمینی: یقه‌اسکی بافت گیس‌باف. کدام‌یک را ترجیح می‌دهید؟",
+   "language": "fa",
+   "data": {
+    "intent": "compare",
+    "refs": [
+     {
+      "source": "maral",
+      "id": "11463876-d08a-4e00-a31e-764f0e3ba502"
+     },
+     {
+      "source": "maral",
+      "id": "88336181-db94-45f1-ae99-d212f3a53c7e"
+     }
+    ],
+    "provider_status": [],
+    "clarification": null
+   },
+   "demo_mode": true,
+   "created_at": "2026-12-05T16:50:51.873303Z"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "id": "1a4fd7d0-48ec-42f8-a418-53feebaff9dc",
+ "code": "MRL-100003",
+ "order_type": "PROXY_PURCHASE",
+ "status": "PENDING_PAYMENT",
+ "status_label": "در انتظار پرداخت",
+ "placed_at": "2026-12-05T16:50:51.751434Z",
+ "item_count": 2,
+ "total": {
+  "amount": "39200000",
+  "currency": "IRT"
+ },
+ "currency": "IRT",
+ "checkout_id": "ab9e9e6b-f5bb-441a-96f3-cd132e1e92a8",
+ "items": [
+  {
+   "id": "7eb1ce5e-13f5-462b-ae69-5909f997cc3c",
+   "product_name": "پالتو بلند کمربنددار پشمی",
+   "brand": "Atelier Nour",
+   "sku": "BELTED-WOOL-COAT-S-CAMEL",
+   "size": {
+    "code": "s",
+    "name": "S"
+   },
+   "color": {
+    "code": "camel",
+    "name": "شتری"
+   },
+   "image": "/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/2a9b24e87a01477b90d455854098d6a1.jpg",
+   "quantity": 2,
+   "fulfillment_type": "PROXY_PURCHASE",
+   "source": "trendyol",
+   "unit_price": {
+    "amount": "19600000",
+    "currency": "IRT"
+   },
+   "list_unit_price": {
+    "amount": "18400000",
+    "currency": "IRT"
+   },
+   "discount": {
+    "amount": "0",
+    "currency": "IRT"
+   },
+   "line_price": {
+    "amount": "39200000",
+    "currency": "IRT"
+   },
+   "separate_charges": {
+    "amount": "0",
+    "currency": "IRT"
+   },
+   "line_total": {
+    "amount": "39200000",
+    "currency": "IRT"
+   },
+   "expected_delivery": {
+    "min_days": 14,
+    "max_days": 21,
+    "unit": "working_days"
+   },
+   "has_estimated_costs": false
+  }
+ ],
+ "shipping_address": {
+  "recipient_name": "سارا محمدی",
+  "phone": "+989120000000",
+  "country": "IR",
+  "province": "",
+  "city": "تهران",
+  "district": "",
+  "address_line1": "خیابان ولیعصر پلاک ۱۲ واحد ۳",
+  "address_line2": "",
+  "postal_code": "1234567890",
+  "delivery_instructions": ""
+ },
+ "delivery": {
+  "method": "standard",
+  "label": "ارسال استاندارد",
+  "estimate": {
+   "status": "unknown",
+   "min_days": null,
+   "max_days": null,
+   "unit": "business_days"
+  },
+  "customs": {
+   "status": "confirmed",
+   "basis": "pricing_rules",
+   "is_estimate": false,
+   "notice": "",
+   "taxes_notice": "",
+   "taxes_status": "not_modeled"
+  }
+ },
+ "totals": {
+  "items": {
+   "amount": "39200000",
+   "currency": "IRT"
+  },
+  "separate_charges": {
+   "amount": "0",
+   "currency": "IRT"
+  },
+  "shipping": {
+   "amount": "0",
+   "currency": "IRT"
+  },
+  "discount_included": {
+   "amount": "0",
+   "currency": "IRT"
+  },
+  "total": {
+   "amount": "39200000",
+   "currency": "IRT"
+  },
+  "refunded": {
+   "amount": "0",
+   "currency": "IRT"
+  }
+ },
+ "has_estimated_costs": true,
+ "payment_due_at": "2026-12-05T17:20:51.751434Z",
+ "paid_at": null,
+ "shipped_at": null,
+ "delivered_at": null,
+ "cancelled_at": null,
+ "tracking": null,
+ "refunds": [],
+ "actions": {
+  "can_cancel": true,
+  "can_request_refund": false,
+  "refund_blocked_reason": "not_delivered",
+  "return_deadline": null,
+  "can_pay": true
+ }
+}

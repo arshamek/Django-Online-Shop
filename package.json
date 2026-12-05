@@ -11,7 +11,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "api:schema": "cd maral_backend && python manage.py spectacular --format openapi-json --file ../docs/api/openapi.json"
   },
   "overrides": {
     "rolldown": "1.2.1"

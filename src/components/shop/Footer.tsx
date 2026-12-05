@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { DATA_MODE } from "@/lib/api/env";
 import { Instagram, Send, Phone, Mail } from "lucide-react";
 import { Logo } from "./Header";
 
@@ -23,7 +24,7 @@ export function Footer() {
         ))}
       </div>
       <div className="mx-auto mt-12 flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-ink-foreground/10 px-6 pt-6 text-xs opacity-60">
-        <p>© ۱۴۰۵ MaralOnlineShop — نسخه نمایشی؛ تمام قیمت‌ها و اطلاعات نمونه هستند.</p>
+        <p>© ۱۴۰۵ MaralOnlineShop{DATA_MODE === "demo" && " — نسخه نمایشی؛ تمام قیمت‌ها و اطلاعات نمونه هستند."}</p>
         <div className="flex gap-2">{["نماد اعتماد", "درگاه امن", "ساماندهی"].map((x) => <span key={x} className="rounded-lg border border-ink-foreground/20 px-3 py-2">{x}</span>)}</div>
       </div>
     </footer>

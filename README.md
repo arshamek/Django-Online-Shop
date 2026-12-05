@@ -4,8 +4,14 @@ A Persian, right-to-left online fashion marketplace with proxy purchasing, made 
 
 | Part | Folder | State |
 |---|---|---|
-| **Storefront** (React, TanStack Start) | repository root (`src/`) | Demo storefront. It runs on hard-coded demo data and is **not wired to the backend API** |
+| **Storefront** (React, TanStack Start) | repository root (`src/`) | Wired to the backend API (Phase 11). Hard-coded demo data survives only as a development-only demo mode |
 | **Backend** (Django 5.2 LTS + DRF) | [`maral_backend/`](maral_backend/README.md) | Catalogue, pricing, currencies, cart, checkout, orders, payments, shipping, accounts, translations, imports, AI assistant, and the Phase 10 administration area (dashboard, financial reports, staff management, monitoring) |
+
+## Status (Phase 11: storefront connected to the backend)
+
+* The storefront now reads and writes real backend data: catalogue, search, cart, wishlist, accounts, checkout, orders and the AI
+  assistant. Start with [`docs/frontend-integration/PHASE11_INTEGRATION_REPORT.md`](docs/frontend-integration/PHASE11_INTEGRATION_REPORT.md):
+  what was connected, the API contract findings, what is still static, and exactly how it was verified.
 
 ## Status (end of Phase 10)
 
@@ -33,10 +39,26 @@ Tests (`maral_backend/`): `pytest` runs against SQL Server (the default). `TEST_
 and validates nothing SQL-Server-specific. Details: [`docs/setup/`](docs/setup/INSTALLATION.md) and
 [`docs/administration/PHASE10_FINAL_REPORT.md`](docs/administration/PHASE10_FINAL_REPORT.md).
 
-## Storefront (demo)
+## Storefront
 
-Everything in the storefront runs in the browser: there is no login, no API key and no `.env` file to configure. Products,
-brands, prices and the sample customer are hard-coded demo data.
+The storefront talks to the Django API. Configure it with `.env.local` (see [`.env.example`](.env.example)); the only required
+value is the API origin:
+
+```sh
+echo 'VITE_API_URL=http://127.0.0.1:8000' > .env.local
+```
+
+The backend must allow the storefront origin (`CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS` in `maral_backend/.env`, e.g.
+`http://localhost:5173`). Sessions use HttpOnly cookies: the storefront and the API must be **same-site** (for example
+`localhost:5173` and `localhost:8000`, or `shop.example.com` and `api.example.com`); for different registrable domains see
+`COOKIE_SAMESITE` in [`docs/api/ACCOUNTS_API.md`](docs/api/ACCOUNTS_API.md). No secret ever belongs in a `VITE_*` variable.
+
+*Demo mode (development only):* with `VITE_DEMO_MODE=true` and **no** `VITE_API_URL`, `npm run dev` serves the old hard-coded
+catalogue behind a visible banner. It is compiled out of production builds and ignored whenever `VITE_API_URL` is set, so mock
+and live data are never mixed. With neither variable set, screens show an explicit "server not configured" state.
+
+Checks: `npm test` (unit + OpenAPI contract), `npm run test:live` (end-to-end against a running backend:
+`MARAL_LIVE_API=http://127.0.0.1:8000 npm run test:live`), `npm run api:schema` (regenerate `docs/api/openapi.json`).
 
 ### 1. What you need
 

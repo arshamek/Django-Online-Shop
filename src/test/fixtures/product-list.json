@@ -1,0 +1,383 @@
+{
+ "count": 16,
+ "page": 1,
+ "page_size": 4,
+ "next": "http://127.0.0.1:8000/api/v1/products?page=2&page_size=4",
+ "previous": null,
+ "results": [
+  {
+   "id": "11463876-d08a-4e00-a31e-764f0e3ba502",
+   "slug": "belted-wool-coat",
+   "name": "پالتو بلند کمربنددار پشمی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "844eb8eb-5600-4cbd-bd20-efbd2074072f",
+    "slug": "atelier-nour",
+    "name": "Atelier Nour"
+   },
+   "category": {
+    "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+    "slug": "women",
+    "name": "پوشاک زنانه"
+   },
+   "images": [
+    {
+     "id": "20e6dd3e-e465-424b-9524-120e5f1a276e",
+     "url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/2a9b24e87a01477b90d455854098d6a1.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/9db7fe41bfd0460c8e1fcc1e638b213c.webp",
+     "alt": "پالتو بلند کمربنددار پشمی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "ebed305e-1ccb-42c5-b45f-da934b7024ac",
+     "url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/7d66d989ade94409a4c708126689512a.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/11463876-d08a-4e00-a31e-764f0e3ba502/f5f75dd0105f466ca5d9fb51b6219e12.webp",
+     "alt": "پالتو بلند کمربنددار پشمی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "8900",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "18400000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "14720000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 20,
+    "range": null
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "s",
+     "name": "S",
+     "available": true
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    },
+    {
+     "code": "xl",
+     "name": "XL",
+     "available": false
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": true,
+     "value": "oklch(0.2 0 0)"
+    },
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    }
+   ]
+  },
+  {
+   "id": "88336181-db94-45f1-ae99-d212f3a53c7e",
+   "slug": "cable-knit-turtleneck",
+   "name": "یقه‌اسکی بافت گیس‌باف",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "3a8ae63e-a0f6-477b-b1a5-2b004814eae0",
+    "slug": "lumiere",
+    "name": "لومیر"
+   },
+   "category": {
+    "id": "17f70e29-fdf4-4147-b863-0e9c42ec05f3",
+    "slug": "women",
+    "name": "پوشاک زنانه"
+   },
+   "images": [
+    {
+     "id": "1edb77cb-6bd2-445f-b499-1490cbc94bc6",
+     "url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/d9eeb8eb540a4fd2b383f7b38eac0f99.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/2daf3cbb560d496a880109e84a2df6bb.webp",
+     "alt": "یقه‌اسکی بافت گیس‌باف",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "97fe440c-3cda-4470-9587-cc895af6765d",
+     "url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/2e77d2d7b09643d5b4c580ea8c484f0a.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/88336181-db94-45f1-ae99-d212f3a53c7e/ab2450309f93496f8d57994d15a67843.webp",
+     "alt": "یقه‌اسکی بافت گیس‌باف",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "2400",
+     "currency": "TRY"
+    },
+    "list": {
+     "amount": "5200000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "5200000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 0,
+    "range": null
+   },
+   "source": {
+    "code": "trendyol",
+    "name": "Trendyol",
+    "country_code": "TR",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "DIRECT_INVENTORY",
+   "fulfillment": "stock",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": false,
+   "sizes": [
+    {
+     "code": "xs",
+     "name": "XS",
+     "available": true
+    },
+    {
+     "code": "s",
+     "name": "S",
+     "available": true
+    },
+    {
+     "code": "m",
+     "name": "M",
+     "available": true
+    },
+    {
+     "code": "l",
+     "name": "L",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true,
+     "value": "oklch(0.94 0.02 85)"
+    },
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    }
+   ]
+  },
+  {
+   "id": "e9b02a3c-f545-4e07-9189-cac3d0879429",
+   "slug": "leather-handbag",
+   "name": "کیف دستی چرم طبیعی",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "c81572e1-3b19-48e9-8ab3-c273a11ae60e",
+    "slug": "maison-sable",
+    "name": "Maison Sable"
+   },
+   "category": {
+    "id": "dd0ea068-682d-42e5-8ac7-4432342241cb",
+    "slug": "bags",
+    "name": "کیف"
+   },
+   "images": [
+    {
+     "id": "4907034a-7e70-45c6-81b1-2cbc469fccd9",
+     "url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/ede303ce3bdd47e38ad927a4f489f1bf.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/dcae613fca774915b257d327c5b9d890.webp",
+     "alt": "کیف دستی چرم طبیعی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "cdacbe57-2fa7-4d3b-94d2-42c67595e309",
+     "url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/ba1518b326874ecbb952bd27391c975b.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/e9b02a3c-f545-4e07-9189-cac3d0879429/f22b14e748974968bb08eddf1fa70ba0.webp",
+     "alt": "کیف دستی چرم طبیعی",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "1450",
+     "currency": "AED"
+    },
+    "list": {
+     "amount": "38500000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "32725000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 15,
+    "range": null
+   },
+   "source": {
+    "code": "namshi",
+    "name": "Namshi",
+    "country_code": "AE",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "PROXY_PURCHASE",
+   "fulfillment": "order",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": true,
+   "sizes": [
+    {
+     "code": "one-size",
+     "name": "تک‌سایز",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "camel",
+     "name": "شتری",
+     "available": true,
+     "value": "oklch(0.65 0.08 65)"
+    },
+    {
+     "code": "brown",
+     "name": "قهوه‌ای",
+     "available": true,
+     "value": "oklch(0.42 0.06 50)"
+    }
+   ]
+  },
+  {
+   "id": "eaf689d2-9a0b-48e8-b062-f9d4e653857d",
+   "slug": "quilted-chain-bag",
+   "name": "کیف دوشی کوئیلت با زنجیر",
+   "language": "fa",
+   "is_machine_translated": false,
+   "brand": {
+    "id": "10a18041-1a0a-448a-8826-31127c867317",
+    "slug": "noir-atelier",
+    "name": "Noir Atelier"
+   },
+   "category": {
+    "id": "dd0ea068-682d-42e5-8ac7-4432342241cb",
+    "slug": "bags",
+    "name": "کیف"
+   },
+   "images": [
+    {
+     "id": "8c0adfba-d79f-4cdd-8b35-90f87f1ebf88",
+     "url": "http://127.0.0.1:8000/media/products/eaf689d2-9a0b-48e8-b062-f9d4e653857d/6a13795ee2e64d9aad0975c39c3ae087.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/eaf689d2-9a0b-48e8-b062-f9d4e653857d/310dedc81566454e9e3ea9e03ea31b23.webp",
+     "alt": "کیف دوشی کوئیلت با زنجیر",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    },
+    {
+     "id": "e78c4253-39b6-420b-b170-dc0be3ded4d5",
+     "url": "http://127.0.0.1:8000/media/products/eaf689d2-9a0b-48e8-b062-f9d4e653857d/92e7336fc86341188dac14dc3935c968.jpg",
+     "thumbnail_url": "http://127.0.0.1:8000/media/products/eaf689d2-9a0b-48e8-b062-f9d4e653857d/80fa0b0fbded42e1bd547e6e60108a43.webp",
+     "alt": "کیف دوشی کوئیلت با زنجیر",
+     "width": 768,
+     "height": 1024,
+     "attribution": null
+    }
+   ],
+   "price": {
+    "original": {
+     "amount": "980",
+     "currency": "AED"
+    },
+    "list": {
+     "amount": "26900000",
+     "currency": "IRT"
+    },
+    "final": {
+     "amount": "20175000",
+     "currency": "IRT"
+    },
+    "currency": "IRT",
+    "discount_percent": 25,
+    "range": null
+   },
+   "source": {
+    "code": "namshi",
+    "name": "Namshi",
+    "country_code": "AE",
+    "is_direct_inventory": false
+   },
+   "fulfillment_type": "DIRECT_INVENTORY",
+   "fulfillment": "stock",
+   "available": true,
+   "availability_status": "in_stock",
+   "is_new": false,
+   "sizes": [
+    {
+     "code": "one-size",
+     "name": "تک‌سایز",
+     "available": true
+    }
+   ],
+   "colors": [
+    {
+     "code": "black",
+     "name": "مشکی",
+     "available": true,
+     "value": "oklch(0.2 0 0)"
+    },
+    {
+     "code": "cream",
+     "name": "کرم",
+     "available": true,
+     "value": "oklch(0.94 0.02 85)"
+    }
+   ]
+  }
+ ]
+}
