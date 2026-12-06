@@ -48,3 +48,17 @@ if SHIPPING_ALLOW_MOCK_CARRIER:  # noqa: F405
 if PAYMENT_PROVIDER_ADAPTERS and not PAYMENTS_CALLBACK_BASE_URL.startswith("https://"):  # noqa: F405
     # Only when a real provider is installed: its callbacks must reach this backend over https.
     raise ImproperlyConfigured("PAYMENTS_CALLBACK_BASE_URL must be an https URL when payment provider adapters are configured.")
+
+# Phase 12: error monitoring. Inactive unless SENTRY_DSN is set and sentry-sdk is installed (apps/common/error_reporting.py:
+# no request bodies, no local variables, fail-closed scrubbing). `python manage.py preflight` is the go-live gate.
+from apps.common.error_reporting import init_error_reporting  # noqa: E402
+
+SENTRY_DSN = env("SENTRY_DSN", default="")
+SENTRY_ENVIRONMENT = env("SENTRY_ENVIRONMENT", default="production")
+SENTRY_TRACES_SAMPLE_RATE = env.float("SENTRY_TRACES_SAMPLE_RATE", default=0.0)
+init_error_reporting(
+    dsn=SENTRY_DSN,
+    environment=SENTRY_ENVIRONMENT,
+    release=f"maral-backend@{APP_VERSION}+{GIT_COMMIT}",  # noqa: F405
+    traces_sample_rate=SENTRY_TRACES_SAMPLE_RATE,
+)

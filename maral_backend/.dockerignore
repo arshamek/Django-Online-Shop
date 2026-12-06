@@ -1,6 +1,10 @@
-.env
-.env.*
-!.env.example
+# Secrets: patterns WITHOUT **/ only match the build-context root, so deploy/.env.prod would slip into the image.
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+# Operations files are mounted from the host (compose), never baked into the image.
+deploy
 .git
 .venv
 venv

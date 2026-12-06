@@ -57,5 +57,5 @@ USER maral
 EXPOSE 8000
 # The probe sends the first ALLOWED_HOSTS entry as Host header so Django's host validation passes.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 CMD ["python", "scripts/healthcheck.py"]
-# Concurrency comes from WEB_CONCURRENCY (read by gunicorn). Access logging is done by our middleware.
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--worker-tmp-dir", "/dev/shm", "--timeout", "30", "--error-logfile", "-"]
+# Settings live in config/gunicorn.conf.py (concurrency from WEB_CONCURRENCY). Access logging is done by our middleware.
+CMD ["gunicorn", "-c", "config/gunicorn.conf.py", "config.wsgi:application"]

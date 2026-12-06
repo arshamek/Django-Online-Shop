@@ -1,5 +1,6 @@
 """Customer payment API + provider callbacks."""
 
+import ipaddress
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -15,6 +16,7 @@ from apps.accounts.permissions import CsrfRequired
 from apps.accounts.views.base import NoStoreMixin
 from apps.catalog.context import get_context
 from apps.common.exceptions import BusinessRuleViolation
+from apps.common.net import get_client_ip
 
 from . import methods, services
 from .models import Payment
@@ -95,7 +97,13 @@ class PaymentCancelView(NoStoreMixin, APIView):
 
 
 def _remote_ip(request) -> str | None:
-    return request.META.get("REMOTE_ADDR") or None
+    # Behind the reverse proxy REMOTE_ADDR is the proxy itself; get_client_ip honours TRUSTED_PROXY_COUNT so the
+    # receipt ledger records the real sender (and still cannot be spoofed past the trusted proxies).
+    candidate = get_client_ip(request)
+    try:
+        return str(ipaddress.ip_address(candidate)) if candidate else None
+    except ValueError:  # malformed header from a misconfigured proxy: record nothing rather than fail the callback
+        return None
 
 
 class PaymentWebhookView(APIView):

@@ -1,1 +1,2 @@
 -r base.txt
+sentry-sdk>=2.20,<3   # optional error monitoring (apps/common/error_reporting.py); pin exactly when resolving
