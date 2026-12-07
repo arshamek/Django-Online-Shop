@@ -76,11 +76,11 @@ def _product_url(value: str, domain: str) -> str | None:
 
 def _candidate(row: dict, *, code: str, source_name: str, domain: str, index: int) -> Candidate | None:
     url = _product_url(str(row.get("url") or ""), domain)
-    title = re.sub(r"\\s+", " ", str(row.get("title") or "")).strip()[:200]
+    title = re.sub(r"\s+", " ", str(row.get("title") or "")).strip()[:200]
     # A search-index entry without a safe same-domain destination is not shown.
     if not url or not title:
         return None
-    description = re.sub(r"\\s+", " ", str(row.get("description") or "")).strip()[:500]
+    description = re.sub(r"\s+", " ", str(row.get("description") or "")).strip()[:500]
     public_id = uuid.uuid5(uuid.NAMESPACE_URL, url)
     data = {
         "ref": {"source": code, "id": str(public_id)},
