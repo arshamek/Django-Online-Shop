@@ -74,7 +74,16 @@ def _merge_external_reports(snapshot_report: SourceReport, index_report: SourceR
             excluded_no_price=snapshot_report.excluded_no_price,
         )
 
-    snapshot_report.live_search_status = index_report.status
+    # Do not replace an existing source authorisation/capability diagnosis just because
+    # the optional web-index API key is absent. A real provider failure takes precedence.
+    if index_report.status != ProviderStatus.NOT_CONFIGURED:
+        snapshot_report.live_search_status = index_report.status
+        if index_report.status in (
+            ProviderStatus.TEMPORARILY_UNAVAILABLE,
+            ProviderStatus.RATE_LIMITED,
+            ProviderStatus.ERROR,
+        ):
+            snapshot_report.status = index_report.status
     if index_report.detail:
         snapshot_report.detail = " ".join(
             part for part in (snapshot_report.detail, index_report.detail) if part
