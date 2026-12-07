@@ -43,6 +43,8 @@ def _terms(spec: SearchSpec) -> list[str]:
     terms.extend(spec.brands[:3])
     terms.extend(spec.keywords[:5])
     terms.extend(spec.uses[:2])
+    terms.extend(spec.colors[:2])
+    terms.extend(spec.sizes[:2])
     cleaned = []
     seen = set()
     for term in terms:
