@@ -56,3 +56,58 @@ def test_web_index_products_never_guess_prices_stock_sizes_or_images():
     assert data["variants"] == []
     assert data["images"] == []
     assert data["product_url"].startswith("https://www.trendyol.com/")
+
+
+def test_successful_index_search_returns_only_selected_domain_links(monkeypatch):
+    import json
+    from io import BytesIO
+
+    captured = {}
+
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self, size=-1):
+            return json.dumps(
+                {
+                    "web": {
+                        "results": [
+                            {
+                                "title": "Running sneaker",
+                                "url": "https://www.trendyol.com/brand/product-p-123",
+                                "description": "Training shoe",
+                            },
+                            {
+                                "title": "Off-domain result",
+                                "url": "https://example.com/product/1",
+                                "description": "Should be filtered",
+                            },
+                        ]
+                    }
+                }
+            ).encode("utf-8")
+
+    def fake_urlopen(request, timeout):
+        captured["url"] = request.full_url
+        captured["headers"] = request.headers
+        captured["timeout"] = timeout
+        return FakeResponse()
+
+    monkeypatch.setattr(web_index, "urlopen", fake_urlopen)
+    with override_settings(
+        MARKETPLACE_SEARCH_SETTINGS={"provider": "brave", "api_key": "test-key", "timeout_seconds": 8}
+    ):
+        products, report = web_index.search(SearchSpec(concept="sneakers"), code="trendyol", limit=6)
+
+    assert len(products) == 1
+    assert products[0].data["product_url"] == "https://www.trendyol.com/brand/product-p-123"
+    assert report.status == ProviderStatus.AVAILABLE
+    assert report.searched is True
+    assert report.live_search == "search_index"
+    assert "site%3Atrendyol.com" in captured["url"]
+    assert captured["headers"]["X-subscription-token"] == "test-key"
+    assert captured["timeout"] == 8
