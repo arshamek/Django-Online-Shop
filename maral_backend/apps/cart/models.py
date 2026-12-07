@@ -1,4 +1,4 @@
-"""
+""""
 Shopping cart (docs/database/DATABASE_DESIGN.md 2.9). A cart belongs to exactly one owner: a customer, or an
 anonymous browser identified by a server-issued random token (only its SHA-256 is stored).
 
@@ -45,7 +45,9 @@ class Cart(models.Model):
                 name="cart_one_active_per_user",
             ),
             models.UniqueConstraint(
-                fields=["guest_token_hash"], condition=~models.Q(guest_token_hash=""), name="cart_guest_token_uniq"
+                fields=["guest_token_hash"],
+                condition=models.Q(guest_token_hash__gt=""),
+                name="cart_guest_token_uniq",
             ),
         ]
         indexes = [models.Index(fields=["status", "expires_at"], name="cart_status_exp_idx")]
