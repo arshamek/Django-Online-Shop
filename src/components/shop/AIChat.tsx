@@ -45,6 +45,7 @@ export function AIChat() {
   const [msgs, setMsgs] = useState<Msg[]>([GREETING]);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
+  const [sourceChoice, setSourceChoice] = useState<"both" | "trendyol" | "namshi">("both");
   const [demoReply, setDemoReply] = useState<boolean | null>(null);
   const conv = useRef<string | undefined>(undefined);
   const abort = useRef<AbortController | null>(null);
@@ -104,7 +105,13 @@ export function AIChat() {
     try {
       const a = await assistant();
       const r = await a.send(
-        { message: t, conversationId: conv.current, refs, language: lang },
+        {
+          message: t,
+          conversationId: conv.current,
+          refs,
+          language: lang,
+          preferredSources: sourceChoice === "both" ? ["trendyol", "namshi"] : [sourceChoice],
+        },
         { signal: ctl.signal },
       );
       if (r.conversationId) {
@@ -236,6 +243,11 @@ export function AIChat() {
                         <p className="mt-1.5 line-clamp-1" dir="auto">
                           {p.title}
                         </p>
+                        {p.description && (
+                          <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-muted-foreground" dir="auto">
+                            {p.description}
+                          </p>
+                        )}
                         <p className="font-semibold">
                           {p.priceToman !== null
                             ? toman(p.priceToman)
@@ -260,6 +272,16 @@ export function AIChat() {
                       >
                         {body}
                       </Link>
+                    ) : p.productUrl ? (
+                      <a
+                        key={p.key}
+                        href={p.productUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-32 shrink-0 rounded-2xl bg-card p-2 text-xs hover:shadow-soft"
+                      >
+                        {body}
+                      </a>
                     ) : (
                       <div key={p.key} className="w-32 shrink-0 rounded-2xl bg-card p-2 text-xs">
                         {body}
@@ -363,22 +385,50 @@ export function AIChat() {
             e.preventDefault();
             void send(input);
           }}
-          className="flex items-center gap-2 border-t p-3"
+          className="flex flex-col gap-2 border-t p-3"
         >
-          <input
-            value={input}
-            disabled={!signedIn}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={signedIn ? "سوالت رو بپرس…" : "برای شروع وارد شوید"}
-            className="flex-1 rounded-full bg-card px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-ring"
-          />
-          <button
-            aria-label="ارسال"
-            disabled={!signedIn || typing}
-            className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-50"
-          >
-            <Send className="size-4 -scale-x-100" />
-          </button>
+          <div className="flex items-center gap-1.5 text-[11px]">
+            <span className="me-1 text-muted-foreground">جستجو در:</span>
+            {(
+              [
+                ["both", "هر دو سایت"],
+                ["trendyol", "Trendyol"],
+                ["namshi", "Namshi"],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                disabled={!signedIn || typing}
+                onClick={() => setSourceChoice(value)}
+                aria-pressed={sourceChoice === value}
+                className={cn(
+                  "rounded-full border px-2.5 py-1 transition",
+                  sourceChoice === value
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-border bg-card/60 text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <input
+              value={input}
+              disabled={!signedIn}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={signedIn ? "سوالت رو بپرس…" : "برای شروع وارد شوید"}
+              className="flex-1 rounded-full bg-card px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-ring"
+            />
+            <button
+              aria-label="ارسال"
+              disabled={!signedIn || typing}
+              className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-50"
+            >
+              <Send className="size-4 -scale-x-100" />
+            </button>
+          </div>
         </form>
       </div>
     </>

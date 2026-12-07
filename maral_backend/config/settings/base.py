@@ -445,6 +445,13 @@ AI_SETTINGS = {
     # Phase 9 shopping assistant (server-side only; the key is never stored in the database or returned by an API)
     "base_url": env("AI_BASE_URL", default="https://api.anthropic.com"),
 }
+
+# Server-side search index integration. This calls Brave's API only; marketplace pages are never crawled.
+MARKETPLACE_SEARCH_SETTINGS = {
+    "provider": env("MARKETPLACE_SEARCH_PROVIDER", default="brave"),
+    "api_key": env("BRAVE_SEARCH_API_KEY", default=""),
+    "timeout_seconds": env.int("MARKETPLACE_SEARCH_TIMEOUT_SECONDS", default=8),
+}
 PAYMENT_SETTINGS = {
     "gateway": env("PAYMENT_GATEWAY", default="fake"),
     "merchant_id": env("PAYMENT_MERCHANT_ID", default=""),

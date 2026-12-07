@@ -144,43 +144,56 @@ def _refs(payload: dict, parsed, state: dict) -> list:
     return refs[:5]
 
 
-def _load(refs: list, spec: SearchSpec, ctx, config) -> list[Candidate]:
+def _load(
+    refs: list, spec: SearchSpec, ctx, config, web_products: list | None = None
+) -> list[Candidate]:
     """
-    Re-reads referenced products from the database; client-supplied product data is never trusted, and a reference
-    is honoured only when the product would also be visible to a normal search (same source / status / pipeline /
-    fixture rules - see `snapshots.visible_listings` and the catalogue's `visible_products`).
+    Re-reads persistent products from the database. Short-lived web-index results may only be
+    re-used from this conversation's server-stored state; client-supplied product data is never trusted.
     """
     from apps.catalog import selectors
 
     out: list[Candidate] = []
     rule_set = None
+    web_by_ref = {
+        (p.get("ref", {}).get("source"), str(p.get("ref", {}).get("id"))): p
+        for p in (web_products or [])
+        if isinstance(p, dict) and isinstance(p.get("ref"), dict)
+    }
     for ref in refs:
         try:
             pid = uuid.UUID(str(ref.get("id")))
         except (ValueError, TypeError):
             continue
         if ref["source"] not in config.enabled_sources:
-            continue  # source disabled by staff
+            continue
         if ref["source"] == SOURCE_MARAL:
             product = selectors.with_card_data(selectors.visible_products().filter(public_id=pid), ctx).first()
             if product is not None:
                 out.append(internal.to_candidate(product, ctx, []))
-        else:
-            product = (
-                snapshots.visible_listings(config, ref["source"])
-                .select_related("source", "canonical_product__category")
-                .filter(public_id=pid)
-                .first()
-            )
-            if product is None:
-                continue
-            if rule_set is None:
-                rule_set = pricing_estimate.active_rule_set()
-            cand = snapshots.build_candidate(
-                product, spec, config=config, rule_set=rule_set, now=timezone.now(), apply_filters=False
-            )
-            if cand is not None:
-                out.append(recommend.score(cand, spec))
+            continue
+
+        web_data = web_by_ref.get((ref["source"], str(pid)))
+        if web_data is not None and web_data.get("kind") == "web_search":
+            cand = Candidate(data=web_data, source=ref["source"], kind="web_search", pk=0)
+            out.append(recommend.score(cand, spec))
+            continue
+
+        product = (
+            snapshots.visible_listings(config, ref["source"])
+            .select_related("source", "canonical_product__category")
+            .filter(public_id=pid)
+            .first()
+        )
+        if product is None:
+            continue
+        if rule_set is None:
+            rule_set = pricing_estimate.active_rule_set()
+        cand = snapshots.build_candidate(
+            product, spec, config=config, rule_set=rule_set, now=timezone.now(), apply_filters=False
+        )
+        if cand is not None:
+            out.append(recommend.score(cand, spec))
     return out
 
 
@@ -245,7 +258,8 @@ def _lines_for_availability(language: str, cands: list, sizes: list) -> list:
                 if (v.get("size_code") or "").lower() == size or (v.get("size") or "").lower() == size
             ]
             if not matches:
-                rows.append(replies.availability_line(language, title, size, "none"))
+                state = "not_verified" if cand.kind in ("snapshot", "web_search") else "none"
+                rows.append(replies.availability_line(language, title, size, state))
             elif cand.kind == "internal":
                 if any(v["availability"] == Availability.IN_STOCK for v in matches):
                     rows.append(replies.availability_line(language, title, size, "in_stock", basis_catalog=True))
@@ -270,6 +284,14 @@ def _selection(cand: Candidate) -> dict:
             "variants": [v for v in d["variants"] if v["availability"] != Availability.OUT_OF_STOCK],
             "order_created": False,
             "note": "Use the normal cart and checkout. Price and availability are re-validated at checkout.",
+        }
+    if cand.kind == "web_search":
+        return {
+            "type": "external_link",
+            "product_ref": d["ref"],
+            "next_step": "open_marketplace",
+            "product_url": d["product_url"],
+            "note": "Search-index result only; verify price, availability and variants on the marketplace page.",
         }
     return {
         "type": "purchase_inquiry",
@@ -365,7 +387,7 @@ def handle_turn(request, user, payload: dict) -> dict:
                 if parsed.intent == "compare"
                 else (last[:1] if parsed.intent == "availability" else (last if len(last) == 1 else []))
             )
-        cands = _load(refs, spec, ctx, config) if refs else []
+        cands = _load(refs, spec, ctx, config, web_products=state.get("last_web_products") or []) if refs else []
         if parsed.intent == "compare":
             if len(cands) < 2:
                 text = t["compare_need_two"]
@@ -448,6 +470,9 @@ def handle_turn(request, user, payload: dict) -> dict:
             new_state["filters"] = f
             new_state["last_results"] = [c.data["ref"] for c in result.candidates]
             new_state["last_prices"] = [str(c.price_irr) for c in result.candidates if c.price_irr is not None]
+            new_state["last_web_products"] = [
+                c.data for c in result.candidates if c.kind == "web_search"
+            ]
 
     meta = {"fallback": False, "error_code": "", "input_tokens": 0, "output_tokens": 0}
     if call_model:

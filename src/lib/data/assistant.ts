@@ -13,6 +13,8 @@ export interface AssistantItem {
   originalLabel: string | null;
   sourceName: string;
   ref: { source: string; id: string };
+  productUrl: string | null;
+  description: string | null;
 }
 export interface AssistantComparison {
   titles: string[];
@@ -36,6 +38,7 @@ export interface AssistantSource {
       conversationId?: string | undefined;
       refs?: { source: string; id: string }[] | undefined;
       language: string;
+      preferredSources?: ("maral" | "trendyol" | "namshi")[];
     },
     o?: { signal?: AbortSignal | undefined },
   ): Promise<AssistantReply>;
@@ -67,6 +70,8 @@ export function mapReply(r: ApiAIChat): AssistantReply {
       image: p.images?.[0]?.thumbnail_url || p.images?.[0]?.url || null,
       slug: p.maral.slug,
       sourceName: p.source.name,
+      productUrl: p.product_url ?? null,
+      description: p.description ?? null,
       priceToman: est?.amount && est.status === "listed" ? Number(est.amount) : null,
       originalLabel: orig?.amount
         ? `${Number(orig.amount).toLocaleString("fa-IR")} ${orig.currency ?? ""}`
@@ -103,6 +108,7 @@ const live: AssistantSource = {
           conversation_id: i.conversationId,
           language: i.language,
           product_references: i.refs,
+          preferred_sources: i.preferredSources,
         },
         o,
       ),
