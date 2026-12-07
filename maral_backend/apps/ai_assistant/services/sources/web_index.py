@@ -107,7 +107,6 @@ def _candidate(source: str, item: dict, spec: SearchSpec, ordinal: int) -> Candi
         "prices": {
             "original": None,
             "estimated_maral": {
-                "amount": None,
                 "currency": "IRT",
                 "status": PriceStatus.UNAVAILABLE,
                 "provisional": False,
