@@ -60,7 +60,6 @@ def test_web_index_products_never_guess_prices_stock_sizes_or_images():
 
 def test_successful_index_search_returns_only_selected_domain_links(monkeypatch):
     import json
-    from io import BytesIO
 
     captured = {}
 
