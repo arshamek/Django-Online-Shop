@@ -9,12 +9,14 @@ A source failure never aborts the search: the other sources still answer and the
 """
 
 import logging
+
+from django.conf import settings
 from dataclasses import dataclass, field
 
 from ..constants import ALL_SOURCES, EXTERNAL_SOURCES, SOURCE_MARAL, ProviderStatus
 from . import pricing_estimate
 from .recommend import rank
-from .sources import internal, snapshots
+from .sources import internal, snapshots, web_search
 from .sources.base import Candidate, SearchSpec, SourceReport
 
 logger = logging.getLogger(__name__)
@@ -99,7 +101,10 @@ def discover(spec: SearchSpec, ctx, config) -> DiscoveryResult:
             result.reports.append(report)
         else:
             try:
-                found, report = snapshots.search(spec, code=code, config=config, rule_set=rule_set, limit=limit)
+                if getattr(settings, "BRAVE_SEARCH_API_KEY", ""):
+                    found, report = web_search.search(spec, code=code, limit=limit)
+                else:
+                    found, report = snapshots.search(spec, code=code, config=config, rule_set=rule_set, limit=limit)
                 external_found.extend(found)
                 result.relaxed = sorted(set(result.relaxed) | set(report.relaxed))
             except Exception:  # noqa: BLE001
