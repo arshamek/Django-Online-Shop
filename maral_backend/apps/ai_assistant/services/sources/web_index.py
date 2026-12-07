@@ -35,26 +35,40 @@ def _settings() -> dict:
     return getattr(settings, "MARKETPLACE_SEARCH_SETTINGS", {}) or {}
 
 
-def _query_terms(spec: SearchSpec) -> list[str]:
-    """Build a bounded English/Turkish query; never send raw Persian chat text upstream."""
-    terms: list[str] = []
-    if spec.concept and spec.concept in vocab.CONCEPTS:
-        terms.extend(vocab.CONCEPTS[spec.concept].get("latin", ())[:3])
-    terms.extend(b for b in spec.brands if b.isascii())
-    terms.extend(k for k in spec.keywords if k.isascii() and len(k) > 2)
-    if not terms:
-        terms.append("fashion product")
+def _unique_terms(values, limit: int = 8) -> list[str]:
     seen: set[str] = set()
     unique: list[str] = []
-    for term in terms:
-        cleaned = term.strip()
+    for value in values:
+        cleaned = str(value).strip()
         key = cleaned.casefold()
         if cleaned and key not in seen:
             seen.add(key)
             unique.append(cleaned)
-        if len(unique) >= 8:
+        if len(unique) >= limit:
             break
     return unique
+
+
+def _build_query(spec: SearchSpec, source: str) -> str:
+    """Build a bounded site query; never send raw Persian chat text upstream."""
+    domain = "trendyol.com" if source == "trendyol" else "namshi.com"
+    concept_terms = []
+    if spec.concept and spec.concept in vocab.CONCEPTS:
+        concept_terms = _unique_terms(vocab.CONCEPTS[spec.concept].get("latin", ()), limit=6)
+
+    refinements = _unique_terms(
+        [b for b in spec.brands if b.isascii()]
+        + [k for k in spec.keywords if k.isascii() and len(k) > 2],
+        limit=6,
+    )
+    parts = [f"site:{domain}"]
+    if concept_terms:
+        # Synonyms are alternatives, not AND requirements: Turkish titles need not contain every English synonym.
+        parts.append("(" + " OR ".join(concept_terms) + ")")
+    parts.extend(refinements)
+    if not concept_terms and not refinements:
+        parts.append("fashion product")
+    return " ".join(parts)[:600]
 
 
 def _safe_result_url(value: str, source: str) -> str | None:
@@ -161,13 +175,12 @@ def search(spec: SearchSpec, *, code: str, limit: int) -> tuple[list[Candidate],
         report.detail = "BRAVE_SEARCH_API_KEY is missing."
         return [], report
 
-    terms = _query_terms(spec)
-    query = f"site:{code}.com " + " ".join(terms)
+    query = _build_query(spec, code)
     params = urlencode(
         {
             "q": query[:600],
             "count": min(max(int(limit), 1), 20),
-            "country": "TR" if code == "trendyol" else "AE",
+            "country": "ALL",
             "search_lang": "tr" if code == "trendyol" else "en",
             "safesearch": "moderate",
         }
