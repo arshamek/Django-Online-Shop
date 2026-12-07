@@ -108,5 +108,5 @@ def test_successful_index_search_returns_only_selected_domain_links(monkeypatch)
     assert report.searched is True
     assert report.live_search == "search_index"
     assert "site%3Atrendyol.com" in captured["url"]
-    assert captured["headers"]["X-subscription-token"] == "test-key"
+    assert {k.lower(): v for k, v in captured["headers"].items()}["x-subscription-token"] == "test-key"
     assert captured["timeout"] == 8
