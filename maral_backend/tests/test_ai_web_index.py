@@ -50,7 +50,7 @@ def test_web_index_products_never_guess_prices_stock_sizes_or_images():
     assert candidate is not None
     data = candidate.data
     assert data["kind"] == "web_search"
-    assert data["prices"]["estimated_maral"]["amount"] is None
+    assert data["prices"]["estimated_maral"].get("amount") is None
     assert data["prices"]["estimated_maral"]["status"] == PriceStatus.UNAVAILABLE
     assert data["availability"]["status"] == Availability.UNKNOWN
     assert data["variants"] == []
