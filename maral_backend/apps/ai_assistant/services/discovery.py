@@ -68,6 +68,7 @@ def _merge_external_reports(snapshot_report: SourceReport, index_report: SourceR
             mode="web_search_index",
             searched=True,
             result_count=0,
+            live_search="search_index",
             live_search_status=ProviderStatus.AVAILABLE,
             snapshot_status=snapshot_report.snapshot_status,
             relaxed=sorted(set(snapshot_report.relaxed) | set(index_report.relaxed)),
