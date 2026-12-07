@@ -74,7 +74,7 @@ class Payment(models.Model):
             models.UniqueConstraint(fields=["user", "idempotency_key"], name="payment_user_idem_uniq"),
             models.UniqueConstraint(
                 fields=["provider", "provider_ref"],
-                condition=~models.Q(provider_ref=""),
+                condition=models.Q(provider_ref__gt=""),
                 name="payment_provider_ref_uniq",
             ),
         ]
@@ -121,7 +121,7 @@ class PaymentTransaction(models.Model):
         ordering = ["id"]
         constraints = [
             models.UniqueConstraint(
-                fields=["payment", "kind", "event_id"], condition=~models.Q(event_id=""), name="paytx_event_uniq"
+                fields=["payment", "kind", "event_id"], condition=models.Q(event_id__gt=""), name="paytx_event_uniq"
             )
         ]
 

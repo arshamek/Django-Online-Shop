@@ -63,7 +63,7 @@ class Migration(migrations.Migration):
             options={
                 'db_table': 'inventory_movement',
                 'ordering': ['-id'],
-                'constraints': [models.UniqueConstraint(condition=models.Q(('reference_id', ''), _negated=True), fields=('item', 'movement_type', 'reference_type', 'reference_id'), name='invmove_idempotent_ref')],
+                'constraints': [models.UniqueConstraint(condition=models.Q(('reference_id__gt', '')), fields=('item', 'movement_type', 'reference_type', 'reference_id'), name='invmove_idempotent_ref')],
             },
         ),
         migrations.CreateModel(

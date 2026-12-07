@@ -715,7 +715,7 @@ class Migration(migrations.Migration):
         migrations.AddConstraint(
             model_name="productvariant",
             constraint=models.UniqueConstraint(
-                condition=models.Q(("option_signature", ""), _negated=True),
+                condition=models.Q(("option_signature__gt", "")),
                 fields=("product", "option_signature"),
                 name="variant_product_signature_uniq",
             ),

@@ -56,7 +56,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='cart',
-            constraint=models.CheckConstraint(condition=models.Q(models.Q(('user__isnull', False), ('guest_token_hash', '')), models.Q(('user__isnull', True), models.Q(('guest_token_hash', ''), _negated=True)), _connector='OR'), name='cart_exactly_one_owner'),
+            constraint=models.CheckConstraint(condition=models.Q(models.Q(('user__isnull', False), ('guest_token_hash', '')), models.Q(('user__isnull', True), ('guest_token_hash__gt', '')), _connector='OR'), name='cart_exactly_one_owner'),
         ),
         migrations.AddConstraint(
             model_name='cart',
@@ -64,7 +64,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='cart',
-            constraint=models.UniqueConstraint(condition=models.Q(('guest_token_hash', ''), _negated=True), fields=('guest_token_hash',), name='cart_guest_token_uniq'),
+            constraint=models.UniqueConstraint(condition=models.Q(('guest_token_hash__gt', '')), fields=('guest_token_hash',), name='cart_guest_token_uniq'),
         ),
         migrations.AddConstraint(
             model_name='cartitem',

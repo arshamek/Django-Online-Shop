@@ -36,7 +36,7 @@ class Cart(models.Model):
         constraints = [
             models.CheckConstraint(
                 condition=(models.Q(user__isnull=False) & models.Q(guest_token_hash=""))
-                | (models.Q(user__isnull=True) & ~models.Q(guest_token_hash="")),
+                | (models.Q(user__isnull=True) & models.Q(guest_token_hash__gt="")),
                 name="cart_exactly_one_owner",
             ),
             models.UniqueConstraint(

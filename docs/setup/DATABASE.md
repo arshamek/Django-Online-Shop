@@ -33,6 +33,7 @@ The custom user model (`accounts.User`: email/phone identifiers, no username) ex
 * `JSONField` is stored as `nvarchar`: no `contains` lookup, nested lookups differ — keep JSON for opaque payloads.
 * `select_for_update(of=...)`, `Avg` on `DurationField`, bitwise aggregates, `ORDER BY` in subqueries are unsupported; limited timezone/timedelta support (store UTC).
 * Adding and removing a constraint in the same migration can conflict — use separate migrations.
+* SQL Server filtered unique indexes only accept simple filter predicates (supported comparisons / `IS [NOT] NULL`, optionally joined by `AND`). Do not use negated `Q` expressions or `OR` in `UniqueConstraint(condition=...)`; for non-empty string sentinels use `Q(field__gt="")`. The cart, catalogue, import, inventory, payment and shipping filtered indexes follow this rule; paired remove/add migrations repair databases that already applied the earlier definitions.
 * Known bugs: pattern lookups with `F()` do not escape `[ ]` (#573); `JSONField key__iexact=None` (#574).
 * `OFFSET/FETCH` degrades on deep pages: use keyset pagination for staff/feeds (not implemented yet).
 * Fixes ship only in the newest `mssql-django` release: pin and upgrade deliberately.
