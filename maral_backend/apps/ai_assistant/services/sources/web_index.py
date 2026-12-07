@@ -1,0 +1,217 @@
+"""Domain-restricted marketplace discovery through Brave's search index.
+
+This module does NOT crawl Trendyol or Namshi pages. It queries Brave Search's API
+for indexed links and short search snippets, then returns outbound links. Prices,
+stock, sizes, images and delivery details are deliberately left unknown unless a
+separate authorised source supplies them.
+"""
+
+import json
+import logging
+import uuid
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlsplit, urlunsplit
+from urllib.request import Request, urlopen
+
+from django.conf import settings
+
+from ...constants import Availability, PriceStatus, ProviderStatus
+from ...safety import clean_text, sanitize_untrusted
+from .. import vocab
+from .base import Candidate, SearchSpec, SourceReport
+
+logger = logging.getLogger(__name__)
+
+BRAVE_SEARCH_URL = "https://api.search.brave.com/res/v1/web/search"
+SOURCE_HOSTS = {
+    "trendyol": {"trendyol.com"},
+    "namshi": {"namshi.com"},
+}
+SOURCE_NAMES = {"trendyol": "Trendyol", "namshi": "Namshi"}
+MAX_RESPONSE_BYTES = 2 * 1024 * 1024
+
+
+def _settings() -> dict:
+    return getattr(settings, "MARKETPLACE_SEARCH_SETTINGS", {}) or {}
+
+
+def _query_terms(spec: SearchSpec) -> list[str]:
+    """Build a bounded English/Turkish query; never send raw Persian chat text upstream."""
+    terms: list[str] = []
+    if spec.concept and spec.concept in vocab.CONCEPTS:
+        terms.extend(vocab.CONCEPTS[spec.concept].get("latin", ())[:3])
+    terms.extend(b for b in spec.brands if b.isascii())
+    terms.extend(k for k in spec.keywords if k.isascii() and len(k) > 2)
+    if not terms:
+        terms.append("fashion product")
+    seen: set[str] = set()
+    return [t.strip() for t in terms if t.strip() and not (t.casefold() in seen or seen.add(t.casefold()))][:8]
+
+
+def _safe_result_url(value: str, source: str) -> str | None:
+    try:
+        parts = urlsplit(value)
+        host = (parts.hostname or "").lower().rstrip(".")
+        allowed = SOURCE_HOSTS[source]
+        if (
+            parts.scheme != "https"
+            or not host
+            or not any(host == domain or host.endswith("." + domain) for domain in allowed)
+            or parts.username
+            or parts.password
+            or parts.port not in (None, 443)
+        ):
+            return None
+        # Drop tracking query strings and fragments; keep only the canonical product path.
+        return urlunsplit(("https", host, parts.path or "/", "", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def _candidate(source: str, item: dict, spec: SearchSpec, ordinal: int) -> Candidate | None:
+    url = _safe_result_url(item.get("url", ""), source)
+    if not url:
+        return None
+    raw_title = clean_text(item.get("title", ""), 200)
+    title, flagged = sanitize_untrusted(raw_title, 160)
+    if not title or flagged:
+        return None
+    raw_description = clean_text(item.get("description", ""), 500)
+    description, desc_flagged = sanitize_untrusted(raw_description, 300)
+    if desc_flagged:
+        description = ""
+    public_id = uuid.uuid5(uuid.NAMESPACE_URL, url)
+    data = {
+        "ref": {"source": source, "id": str(public_id)},
+        "id": str(public_id),
+        "kind": "web_search",
+        "source": {"code": source, "name": SOURCE_NAMES[source], "label": source},
+        "title": title,
+        "brand": None,
+        "category": spec.concept or None,
+        "description": description or None,
+        "images": [],
+        "images_note": "not_returned_by_search_index",
+        "product_url": url,
+        "maral": {"slug": None, "detail_api_path": None, "purchasable_in_cart": False},
+        "identifier": {"external_id": None, "gtin": None},
+        "prices": {
+            "original": None,
+            "estimated_maral": {
+                "amount": None,
+                "currency": "IRT",
+                "status": PriceStatus.UNAVAILABLE,
+                "provisional": False,
+                "missing_costs": [],
+            },
+            "confirmed": None,
+        },
+        "availability": {
+            "status": Availability.UNKNOWN,
+            "last_known": None,
+            "confidence": "none",
+            "verified_at": None,
+            "basis": "search_index_only",
+            "note": "price_and_stock_not_verified_with_marketplace",
+        },
+        "sizes": [],
+        "colors": [],
+        "variants": [],
+        "last_verified_at": None,
+        "snapshot": None,
+        "match": {"matched": ["search_index"], "unmet": ["price", "availability", "variants"]},
+        "warnings": ["search_index_snippet_only", "price_and_stock_unverified"],
+        "search_rank": ordinal,
+    }
+    return Candidate(data=data, source=source, kind="web_search", pk=ordinal, price_irr=None)
+
+
+def search(spec: SearchSpec, *, code: str, limit: int) -> tuple[list[Candidate], SourceReport]:
+    """Search one marketplace's indexed public URLs; never fetches a marketplace page."""
+    cfg = _settings()
+    report = SourceReport(
+        source=code,
+        status=ProviderStatus.NOT_CONFIGURED,
+        detail="Marketplace web search is not configured.",
+        mode="web_search_index",
+        live_search_status=ProviderStatus.NOT_CONFIGURED,
+    )
+    if code not in SOURCE_HOSTS:
+        report.status = ProviderStatus.UNSUPPORTED
+        report.detail = "Unsupported marketplace source."
+        report.live_search_status = ProviderStatus.UNSUPPORTED
+        return [], report
+
+    api_key = str(cfg.get("api_key") or "").strip()
+    if not api_key:
+        report.detail = "BRAVE_SEARCH_API_KEY is missing."
+        return [], report
+
+    terms = _query_terms(spec)
+    query = f"site:{code}.com " + " ".join(terms)
+    params = urlencode(
+        {
+            "q": query[:600],
+            "count": min(max(int(limit), 1), 20),
+            "country": "TR" if code == "trendyol" else "AE",
+            "search_lang": "tr" if code == "trendyol" else "en",
+            "safesearch": "moderate",
+        }
+    )
+    request = Request(
+        f"{BRAVE_SEARCH_URL}?{params}",
+        headers={
+            "Accept": "application/json",
+            "X-Subscription-Token": api_key,
+            "User-Agent": "MaralOnlineShop/1.0 (marketplace search)",
+        },
+        method="GET",
+    )
+    timeout = int(cfg.get("timeout_seconds", 8))
+    try:
+        with urlopen(request, timeout=max(2, min(timeout, 20))) as response:
+            payload = response.read(MAX_RESPONSE_BYTES + 1)
+            if len(payload) > MAX_RESPONSE_BYTES:
+                raise ValueError("Search provider response exceeded the size limit.")
+        body = json.loads(payload.decode("utf-8"))
+        rows = (body.get("web") or {}).get("results") or []
+        if not isinstance(rows, list):
+            raise ValueError("Search provider returned an invalid result list.")
+    except HTTPError as exc:
+        status = ProviderStatus.RATE_LIMITED if exc.code == 429 else ProviderStatus.TEMPORARILY_UNAVAILABLE
+        report.status = status
+        report.live_search_status = status
+        report.detail = "Marketplace search provider rejected or could not complete the request."
+        logger.warning("Marketplace search provider HTTP error: source=%s status=%s", code, exc.code)
+        return [], report
+    except (URLError, TimeoutError, ValueError, UnicodeDecodeError, json.JSONDecodeError):
+        report.status = ProviderStatus.TEMPORARILY_UNAVAILABLE
+        report.live_search_status = ProviderStatus.TEMPORARILY_UNAVAILABLE
+        report.detail = "Marketplace search provider is temporarily unavailable."
+        logger.exception("Marketplace search failed for source=%s", code)
+        return [], report
+
+    candidates: list[Candidate] = []
+    seen: set[str] = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        candidate = _candidate(code, row, spec, len(candidates) + 1)
+        if candidate is None or candidate.data["product_url"] in seen:
+            continue
+        seen.add(candidate.data["product_url"])
+        candidates.append(candidate)
+        if len(candidates) >= limit:
+            break
+
+    report.status = ProviderStatus.AVAILABLE
+    report.live_search_status = ProviderStatus.AVAILABLE
+    report.searched = True
+    report.result_count = len(candidates)
+    report.detail = (
+        "Search-index results returned. Product links are from the marketplace; prices, stock, variants and images "
+        "were not verified against the marketplace."
+        if candidates
+        else "The search provider completed successfully but returned no matching marketplace pages."
+    )
+    return candidates, report
