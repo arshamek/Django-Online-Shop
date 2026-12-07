@@ -5,6 +5,8 @@ import type { ApiAIChat } from "../api/types";
 
 export interface AssistantItem {
   key: string;
+  kind: string;
+  externalUrl: string | null;
   title: string;
   brand: string;
   image: string | null;
@@ -36,6 +38,7 @@ export interface AssistantSource {
       conversationId?: string | undefined;
       refs?: { source: string; id: string }[] | undefined;
       language: string;
+      preferredSources?: string[] | undefined;
     },
     o?: { signal?: AbortSignal | undefined },
   ): Promise<AssistantReply>;
@@ -61,6 +64,8 @@ export function mapReply(r: ApiAIChat): AssistantReply {
     const orig = p.prices.original;
     return {
       key: `${p.ref.source}:${p.ref.id}`,
+      kind: p.kind,
+      externalUrl: p.product_url ?? null,
       title: p.title,
       brand: p.brand ?? "",
       ref: p.ref,
@@ -103,6 +108,7 @@ const live: AssistantSource = {
           conversation_id: i.conversationId,
           language: i.language,
           product_references: i.refs,
+          preferred_sources: i.preferredSources,
         },
         o,
       ),

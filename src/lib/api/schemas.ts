@@ -413,6 +413,7 @@ const AIPriceSchema = obj({
 export const AIProductSchema = obj({
   ref: obj({ source: z.string(), id: z.string() }),
   kind: z.string(),
+  product_url: z.string().url().nullable().optional(),
   source: obj({ code: z.string(), name: z.string() }),
   title: z.string(),
   brand: z.string().nullable().optional(),

@@ -5,6 +5,8 @@ import { demoProducts } from "./demo-data";
 
 const item = (p: Product): AssistantItem => ({
   key: p.id,
+  kind: "internal",
+  externalUrl: null,
   title: p.name,
   brand: p.brand,
   image: p.thumbs[0] ?? null,

@@ -50,6 +50,7 @@ T = {
         "why": "مطابق با: {things}",
         "provisional": "(موقت)",
         "snap_note": "نتایج {sources} از اطلاعات ذخیره‌شده‌ی قبلی است، نه جستجوی زنده، و موجودی آن‌ها هنوز تأیید نشده است.",
+        "web_search_note": "نتایج وب فقط لینک‌های ایندکس‌شده هستند؛ قیمت، موجودی، سایز و تصاویر در سایت فروشنده باید بررسی شوند و فیلتر بودجه قابل تأیید نیست.",
         "prov_note": "قیمت‌های «موقت» هنوز هزینه‌های قطعی ندارند (مثلاً ارسال یا گمرک)؛ قیمت نهایی هنگام ثبت سفارش دوباره بررسی می‌شود.",
         "relaxed": "مورد دقیقاً مطابق با {things} پیدا نشد؛ نزدیک‌ترین نتایج را نشان دادم.",
         "ask_pick": "کدام‌یک را ترجیح می‌دهید؟",
@@ -100,6 +101,7 @@ T = {
         "why": "matches: {things}",
         "provisional": "(provisional)",
         "snap_note": "{sources} results come from previously stored data, not a live search, and their stock has not been verified.",
+        "web_search_note": "Web results are indexed links only; price, stock, sizes and images must be checked on the retailer's page. A budget filter cannot be verified.",
         "prov_note": "“Provisional” prices do not yet include every confirmed cost (such as shipping or customs); the final price is re-checked when you order.",
         "relaxed": "I couldn't find an exact match for {things}, so I'm showing the closest results.",
         "ask_pick": "Which one would you like?",
@@ -150,6 +152,7 @@ T = {
         "why": "يطابق: {things}",
         "provisional": "(مؤقت)",
         "snap_note": "نتائج {sources} مأخوذة من بيانات مخزّنة سابقاً وليست بحثاً مباشراً، ولم يتم التحقق من توفرها.",
+        "web_search_note": "نتائج الويب هي روابط مفهرسة فقط؛ يجب التحقق من السعر والتوفر والمقاسات والصور في صفحة المتجر، ولا يمكن تأكيد فلتر الميزانية.",
         "prov_note": "الأسعار «المؤقتة» لا تشمل بعد كل التكاليف المؤكدة (مثل الشحن أو الجمارك)؛ يُعاد التحقق من السعر النهائي عند الطلب.",
         "relaxed": "لم أجد تطابقاً تاماً مع {things}، لذلك عرضت أقرب النتائج.",
         "ask_pick": "أيّها تفضّل؟",
@@ -200,6 +203,7 @@ T = {
         "why": "eşleşme: {things}",
         "provisional": "(geçici)",
         "snap_note": "{sources} sonuçları daha önce kaydedilmiş verilerden gelir, canlı arama değildir ve stok durumu doğrulanmamıştır.",
+        "web_search_note": "Web sonuçları yalnızca dizine eklenmiş bağlantılardır; fiyat, stok, beden ve görseller mağaza sayfasında doğrulanmalıdır. Bütçe filtresi doğrulanamaz.",
         "prov_note": "“Geçici” fiyatlar henüz tüm kesin maliyetleri (ör. kargo veya gümrük) içermez; nihai fiyat sipariş sırasında yeniden kontrol edilir.",
         "relaxed": "{things} için tam eşleşme bulamadım; en yakın sonuçları gösteriyorum.",
         "ask_pick": "Hangisini tercih edersiniz?",
@@ -402,7 +406,11 @@ def render_search(lang: str, *, products: list, reports: list, relaxed: list, ha
     labels = SOURCE_LABEL[lang]
     limits = _limits(lang, reports)
     if not products:
-        parts = [t["none_budget"] if has_budget else t["none"], *limits]
+        indexed_search_ran = any(r.get("mode") == "search_index" and r.get("searched") for r in reports)
+        if indexed_search_ran:
+            parts = [t["none"], t["web_search_note"], *limits]
+        else:
+            parts = [t["none_budget"] if has_budget else t["none"], *limits]
         return " ".join(parts)
     lines = [t["found"].format(n=num(len(products), lang))]
     for i, p in enumerate(products, 1):
@@ -420,6 +428,8 @@ def render_search(lang: str, *, products: list, reports: list, relaxed: list, ha
             line += f" ({t['why'].format(things=_things(matched, lang))})"
         lines.append(line)
     notes = []
+    if any(p.get("kind") == "web_search" for p in products):
+        notes.append(t["web_search_note"])
     snap_sources = sorted({p["source"]["code"] for p in products if p.get("snapshot")})
     if snap_sources:
         sep = "، " if lang in ("fa", "ar") else ", "

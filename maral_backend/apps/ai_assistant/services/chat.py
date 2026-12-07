@@ -446,7 +446,7 @@ def handle_turn(request, user, payload: dict) -> dict:
             )
             call_model = True
             new_state["filters"] = f
-            new_state["last_results"] = [c.data["ref"] for c in result.candidates]
+            new_state["last_results"] = [c.data["ref"] for c in result.candidates if c.kind != "web_search"]
             new_state["last_prices"] = [str(c.price_irr) for c in result.candidates if c.price_irr is not None]
 
     meta = {"fallback": False, "error_code": "", "input_tokens": 0, "output_tokens": 0}

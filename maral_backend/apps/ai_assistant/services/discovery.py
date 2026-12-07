@@ -2,7 +2,7 @@
 Unified product discovery. One entry point, separate source adapters:
 
   maral              -> sources.internal   (Maral's own catalogue, live DB)
-  trendyol / namshi  -> sources.snapshots  (stored imports only; live keyword search is disabled and reported)
+  trendyol / namshi  -> sources.web_search (Brave's indexed links, when configured) or sources.snapshots (stored imports)
 
 A source failure never aborts the search: the other sources still answer and the failure is disclosed in
 `provider_status`. A source is reported as searched only when a real search ran and succeeded.
@@ -11,10 +11,12 @@ A source failure never aborts the search: the other sources still answer and the
 import logging
 from dataclasses import dataclass, field
 
+from django.conf import settings
+
 from ..constants import ALL_SOURCES, EXTERNAL_SOURCES, SOURCE_MARAL, ProviderStatus
 from . import pricing_estimate
 from .recommend import rank
-from .sources import internal, snapshots
+from .sources import internal, snapshots, web_search
 from .sources.base import Candidate, SearchSpec, SourceReport
 
 logger = logging.getLogger(__name__)
@@ -60,7 +62,7 @@ def discover(spec: SearchSpec, ctx, config) -> DiscoveryResult:
     internal_found: list[Candidate] = []
     external_found: list[Candidate] = []
     rule_set = None
-    if any(s in EXTERNAL_SOURCES for s in requested):
+    if any(s in EXTERNAL_SOURCES for s in requested) and not getattr(settings, "BRAVE_SEARCH_API_KEY", ""):
         try:
             rule_set = pricing_estimate.active_rule_set()
         except Exception:  # noqa: BLE001 - pricing problems must not break discovery; prices become "incomplete"
@@ -99,16 +101,19 @@ def discover(spec: SearchSpec, ctx, config) -> DiscoveryResult:
             result.reports.append(report)
         else:
             try:
-                found, report = snapshots.search(spec, code=code, config=config, rule_set=rule_set, limit=limit)
+                if getattr(settings, "BRAVE_SEARCH_API_KEY", ""):
+                    found, report = web_search.search(spec, code=code, limit=limit)
+                else:
+                    found, report = snapshots.search(spec, code=code, config=config, rule_set=rule_set, limit=limit)
                 external_found.extend(found)
                 result.relaxed = sorted(set(result.relaxed) | set(report.relaxed))
             except Exception:  # noqa: BLE001
-                logger.exception("ai: snapshot search failed for %s", code)
+                logger.exception("ai: external product search failed for %s", code)
                 report = SourceReport(
                     source=code,
                     status=ProviderStatus.ERROR,
-                    detail="Searching the stored snapshots failed.",
-                    mode="imported_snapshot",
+                    detail="External product search failed.",
+                    mode="search_index" if getattr(settings, "BRAVE_SEARCH_API_KEY", "") else "imported_snapshot",
                 )
             result.reports.append(report)
 

@@ -436,6 +436,9 @@ TRANSLATION_STALE_JOB_MINUTES = 15
 TRANSLATION_MAX_CHARS = 8000
 TRANSLATION_ALLOW_FAKE_PROVIDER = env.bool("TRANSLATION_ALLOW_FAKE_PROVIDER", default=False)
 
+# Brave Search API is used only to retrieve indexed result links; it does not fetch retailer pages.
+BRAVE_SEARCH_API_KEY = env("BRAVE_SEARCH_API_KEY", default="")
+
 AI_SETTINGS = {
     "provider": env("AI_PROVIDER", default="fake"),
     "api_key": env("AI_API_KEY", default=""),

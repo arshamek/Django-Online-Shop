@@ -45,6 +45,7 @@ export function AIChat() {
   const [msgs, setMsgs] = useState<Msg[]>([GREETING]);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
+  const [sourceFilter, setSourceFilter] = useState<"all" | "maral" | "trendyol" | "namshi">("all");
   const [demoReply, setDemoReply] = useState<boolean | null>(null);
   const conv = useRef<string | undefined>(undefined);
   const abort = useRef<AbortController | null>(null);
@@ -104,7 +105,7 @@ export function AIChat() {
     try {
       const a = await assistant();
       const r = await a.send(
-        { message: t, conversationId: conv.current, refs, language: lang },
+        { message: t, conversationId: conv.current, refs, language: lang, preferredSources: sourceFilter === "all" ? undefined : [sourceFilter] },
         { signal: ctl.signal },
       );
       if (r.conversationId) {
@@ -191,6 +192,32 @@ export function AIChat() {
           </button>
         </header>
         <div className="flex-1 space-y-3 overflow-y-auto p-4">
+          {signedIn && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="me-1 text-[11px] text-muted-foreground">منبع جستجو:</span>
+              {([
+                ["all", "همه"],
+                ["trendyol", "Trendyol"],
+                ["namshi", "Namshi"],
+                ["maral", "مارال"],
+              ] as const).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={sourceFilter === value}
+                  onClick={() => setSourceFilter(value)}
+                  className={cn(
+                    "rounded-full border px-2.5 py-1 text-[11px] transition",
+                    sourceFilter === value
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "bg-card/60 text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
           {msgs.map((m, i) => (
             <div
               key={i}
@@ -245,7 +272,7 @@ export function AIChat() {
                         </p>
                         {p.slug === null && (
                           <p className="text-[10px] text-muted-foreground">
-                            فقط جهت اطلاع · {p.sourceName}
+                            {p.externalUrl ? "مشاهده در " + p.sourceName : "فقط جهت اطلاع · " + p.sourceName}
                           </p>
                         )}
                       </>
@@ -260,6 +287,16 @@ export function AIChat() {
                       >
                         {body}
                       </Link>
+                    ) : p.externalUrl ? (
+                      <a
+                        key={p.key}
+                        href={p.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-32 shrink-0 rounded-2xl bg-card p-2 text-xs hover:shadow-soft"
+                      >
+                        {body}
+                      </a>
                     ) : (
                       <div key={p.key} className="w-32 shrink-0 rounded-2xl bg-card p-2 text-xs">
                         {body}
@@ -268,7 +305,7 @@ export function AIChat() {
                   })}
                 </div>
               )}
-              {m.items && m.items.length >= 2 && i === msgs.length - 1 && !typing && (
+              {m.items && m.items.length >= 2 && m.items.every((p) => p.kind !== "web_search") && i === msgs.length - 1 && !typing && (
                 <button
                   onClick={() =>
                     void send(
