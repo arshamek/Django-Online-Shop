@@ -388,13 +388,30 @@ def allowed_numbers(facts: dict) -> set:
 
 
 def _limits(lang, reports) -> list[str]:
-    """One line per source whose status is not AVAILABLE (for Trendyol/Namshi that is the live-search status)."""
+    """Explain unavailable sources, including the missing server-side web-search credential."""
     labels = SOURCE_LABEL[lang]
-    return [
-        T[lang]["limit_line"].format(source=labels[r["source"]], reason=T[lang]["st"].get(r["status"], r["status"]))
-        for r in reports
-        if r["status"] != ProviderStatus.AVAILABLE
-    ]
+    lines = []
+    for report in reports:
+        if report["status"] == ProviderStatus.AVAILABLE:
+            continue
+        if "BRAVE_SEARCH_API_KEY" in (report.get("detail") or ""):
+            if lang == "fa":
+                reason = "کلید جستجوی وب تنظیم نشده است؛ BRAVE_SEARCH_API_KEY را در فایل .env بک‌اند قرار دهید."
+            elif lang == "ar":
+                reason = "مفتاح بحث الويب غير مضبوط؛ أضف BRAVE_SEARCH_API_KEY إلى ملف .env للخادم."
+            elif lang == "tr":
+                reason = "Web arama anahtarı ayarlanmamış; sunucudaki .env dosyasına BRAVE_SEARCH_API_KEY ekleyin."
+            else:
+                reason = "Web search is not configured; add BRAVE_SEARCH_API_KEY to the backend .env file."
+            lines.append(f"{labels[report['source']]}: {reason}")
+        else:
+            lines.append(
+                T[lang]["limit_line"].format(
+                    source=labels[report["source"]],
+                    reason=T[lang]["st"].get(report["status"], report["status"]),
+                )
+            )
+    return lines
 
 
 def render_search(lang: str, *, products: list, reports: list, relaxed: list, has_budget: bool, mode: str = "") -> str:
