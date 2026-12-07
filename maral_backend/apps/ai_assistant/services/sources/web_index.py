@@ -205,10 +205,18 @@ def search(spec: SearchSpec, *, code: str, limit: int) -> tuple[list[Candidate],
         if not isinstance(rows, list):
             raise ValueError("Search provider returned an invalid result list.")
     except HTTPError as exc:
-        status = ProviderStatus.RATE_LIMITED if exc.code == 429 else ProviderStatus.TEMPORARILY_UNAVAILABLE
+        if exc.code == 429:
+            status = ProviderStatus.RATE_LIMITED
+            detail = "The marketplace search provider rate limit was reached."
+        elif exc.code in (401, 403):
+            status = ProviderStatus.AUTHORIZATION_REQUIRED
+            detail = "BRAVE_SEARCH_API_KEY is invalid or the Brave Search subscription does not allow this request."
+        else:
+            status = ProviderStatus.TEMPORARILY_UNAVAILABLE
+            detail = "The marketplace search provider could not complete the request."
         report.status = status
         report.live_search_status = status
-        report.detail = "Marketplace search provider rejected or could not complete the request."
+        report.detail = detail
         logger.warning("Marketplace search provider HTTP error: source=%s status=%s", code, exc.code)
         return [], report
     except (URLError, TimeoutError, ValueError, UnicodeDecodeError, json.JSONDecodeError):
