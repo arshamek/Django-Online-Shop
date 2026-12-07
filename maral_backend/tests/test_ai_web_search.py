@@ -74,7 +74,7 @@ def test_search_returns_same_domain_indexed_links_without_inventing_product_fact
     assert product["title"] == title
     assert product["product_url"].startswith(f"https://www.{domain}/")
     assert product["prices"]["estimated_maral"]["status"] == PriceStatus.UNAVAILABLE
-    assert product["prices"]["estimated_maral"]["amount"] is None
+    assert "amount" not in product["prices"]["estimated_maral"]
     assert product["availability"]["status"] == Availability.UNKNOWN
     assert product["images"] == []
     assert products[0].kind == "web_search"
