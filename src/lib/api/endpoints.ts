@@ -352,6 +352,7 @@ export const aiApi = {
       conversation_id?: string | undefined;
       language?: string | undefined;
       product_references?: { source: string; id: string }[] | undefined;
+      preferred_sources?: ("maral" | "trendyol" | "namshi")[] | undefined;
     },
     o: Sig = {},
   ) =>
