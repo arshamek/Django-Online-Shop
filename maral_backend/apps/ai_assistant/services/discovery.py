@@ -80,6 +80,7 @@ def _merge_external_reports(snapshot_report: SourceReport, index_report: SourceR
     if index_report.status != ProviderStatus.NOT_CONFIGURED:
         snapshot_report.live_search_status = index_report.status
         if index_report.status in (
+            ProviderStatus.AUTHORIZATION_REQUIRED,
             ProviderStatus.TEMPORARILY_UNAVAILABLE,
             ProviderStatus.RATE_LIMITED,
             ProviderStatus.ERROR,
