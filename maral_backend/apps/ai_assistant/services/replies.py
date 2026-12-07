@@ -420,6 +420,23 @@ def render_search(lang: str, *, products: list, reports: list, relaxed: list, ha
             line += f" ({t['why'].format(things=_things(matched, lang))})"
         lines.append(line)
     notes = []
+    if any(p.get("kind") == "web_search" for p in products):
+        if lang == "fa":
+            notes.append("این نتایج از نمایه جستجوی وب آمده‌اند؛ قیمت، موجودی، سایز و تصویر در سایت مبدأ تأیید نشده‌اند.")
+            if has_budget:
+                notes.append("شرط بودجه برای این نتایج قابل تأیید نیست؛ قیمت را در صفحه فروشنده بررسی کنید.")
+        elif lang == "ar":
+            notes.append("هذه النتائج من فهرس بحث الويب؛ السعر والمخزون والمقاسات والصور غير مؤكدة في الموقع الأصلي.")
+            if has_budget:
+                notes.append("لا يمكن التحقق من شرط الميزانية لهذه النتائج؛ يرجى مراجعة السعر في صفحة البائع.")
+        elif lang == "tr":
+            notes.append("Bunlar web arama dizini sonuçlarıdır; fiyat, stok, beden ve görseller kaynak sitede doğrulanmamıştır.")
+            if has_budget:
+                notes.append("Bu sonuçlar için bütçe koşulu doğrulanamıyor; fiyatı satıcı sayfasında kontrol edin.")
+        else:
+            notes.append("These are web-index results; price, stock, sizes and images have not been verified on the source site.")
+            if has_budget:
+                notes.append("The budget condition cannot be verified for these results; check the price on the seller page.")
     snap_sources = sorted({p["source"]["code"] for p in products if p.get("snapshot")})
     if snap_sources:
         sep = "، " if lang in ("fa", "ar") else ", "
