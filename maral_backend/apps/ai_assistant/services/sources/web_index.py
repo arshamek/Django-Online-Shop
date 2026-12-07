@@ -98,11 +98,11 @@ def _candidate(source: str, item: dict, spec: SearchSpec, ordinal: int) -> Candi
     url = _safe_result_url(item.get("url", ""), source)
     if not url:
         return None
-    raw_title = clean_text(item.get("title", ""), 200)
+    raw_title = clean_text(str(item.get("title") or ""), 200)
     title, flagged = sanitize_untrusted(raw_title, 160)
     if not title or flagged:
         return None
-    raw_description = clean_text(item.get("description", ""), 500)
+    raw_description = clean_text(str(item.get("description") or ""), 500)
     description, desc_flagged = sanitize_untrusted(raw_description, 300)
     if desc_flagged:
         description = ""
@@ -186,6 +186,7 @@ def search(spec: SearchSpec, *, code: str, limit: int) -> tuple[list[Candidate],
             "country": "ALL",
             "search_lang": "tr" if code == "trendyol" else "en",
             "safesearch": "moderate",
+            "result_filter": "web",
         }
     )
     request = Request(
@@ -204,7 +205,12 @@ def search(spec: SearchSpec, *, code: str, limit: int) -> tuple[list[Candidate],
             if len(payload) > MAX_RESPONSE_BYTES:
                 raise ValueError("Search provider response exceeded the size limit.")
         body = json.loads(payload.decode("utf-8"))
-        rows = (body.get("web") or {}).get("results") or []
+        if not isinstance(body, dict):
+            raise ValueError("Search provider returned an invalid response object.")
+        web_results = body.get("web") or {}
+        if not isinstance(web_results, dict):
+            raise ValueError("Search provider returned an invalid web-results object.")
+        rows = web_results.get("results") or []
         if not isinstance(rows, list):
             raise ValueError("Search provider returned an invalid result list.")
     except HTTPError as exc:
