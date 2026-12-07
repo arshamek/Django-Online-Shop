@@ -71,10 +71,10 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='payment',
-            constraint=models.UniqueConstraint(condition=models.Q(('provider_ref', ''), _negated=True), fields=('provider', 'provider_ref'), name='payment_provider_ref_uniq'),
+            constraint=models.UniqueConstraint(condition=models.Q(('provider_ref__gt', '')), fields=('provider', 'provider_ref'), name='payment_provider_ref_uniq'),
         ),
         migrations.AddConstraint(
             model_name='paymenttransaction',
-            constraint=models.UniqueConstraint(condition=models.Q(('event_id', ''), _negated=True), fields=('payment', 'kind', 'event_id'), name='paytx_event_uniq'),
+            constraint=models.UniqueConstraint(condition=models.Q(('event_id__gt', '')), fields=('payment', 'kind', 'event_id'), name='paytx_event_uniq'),
         ),
     ]

@@ -76,7 +76,7 @@ class InventoryMovement(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["item", "movement_type", "reference_type", "reference_id"],
-                condition=~models.Q(reference_id=""),
+                condition=models.Q(reference_id__gt=""),
                 name="invmove_idempotent_ref",
             )
         ]

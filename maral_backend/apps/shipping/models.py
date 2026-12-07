@@ -237,7 +237,7 @@ class ShipmentEvent(models.Model):
         ordering = ["occurred_at", "id"]
         constraints = [
             models.UniqueConstraint(
-                fields=["shipment", "external_id"], condition=~models.Q(external_id=""), name="shipevent_external_uniq"
+                fields=["shipment", "external_id"], condition=models.Q(external_id__gt=""), name="shipevent_external_uniq"
             )
         ]
 

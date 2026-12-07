@@ -85,7 +85,7 @@ class ImportJob(models.Model):
         ordering = ["-created_at", "-id"]
         constraints = [
             models.UniqueConstraint(
-                fields=["idempotency_key"], condition=~models.Q(idempotency_key=""), name="importjob_idem_uniq"
+                fields=["idempotency_key"], condition=models.Q(idempotency_key__gt=""), name="importjob_idem_uniq"
             )
         ]
         indexes = [

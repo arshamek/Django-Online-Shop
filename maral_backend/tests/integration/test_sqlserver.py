@@ -113,3 +113,34 @@ def test_a_webhook_delivered_twice_at_once_captures_exactly_once(make_user, logi
     assert order.status == "PAID"
     assert order.history.filter(to_status="PAID").count() == 1  # never paid twice
     assert Payment.objects.get(pk=payment.pk).status == "captured"
+
+
+@pytest.mark.django_db(transaction=True)
+def test_all_migrated_filtered_unique_indexes_have_supported_predicates():
+    """Ensure the filtered indexes use SQL Server-compatible positive filters."""
+    expected = {
+        "cart_guest_token_uniq",
+        "variant_product_signature_uniq",
+        "importjob_idem_uniq",
+        "invmove_idempotent_ref",
+        "payment_provider_ref_uniq",
+        "paytx_event_uniq",
+        "shipevent_external_uniq",
+    }
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT name, filter_definition
+            FROM sys.indexes
+            WHERE is_unique = 1 AND has_filter = 1
+            """
+        )
+        indexes = {name: definition for name, definition in cursor.fetchall()}
+
+    missing = expected - indexes.keys()
+    assert not missing, f"Missing filtered unique indexes: {sorted(missing)}"
+    for name in expected:
+        definition = (indexes[name] or "").upper()
+        # IS NOT NULL is supported by SQL Server; negative predicates and OR are not.
+        predicate = definition.replace("IS NOT NULL", "")
+        assert " NOT " not in predicate and " OR " not in predicate, (name, definition)

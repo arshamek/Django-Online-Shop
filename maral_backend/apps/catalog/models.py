@@ -266,7 +266,7 @@ class ProductVariant(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["product", "option_signature"],
-                condition=~models.Q(option_signature=""),
+                condition=models.Q(option_signature__gt=""),
                 name="variant_product_signature_uniq",
             )
         ]

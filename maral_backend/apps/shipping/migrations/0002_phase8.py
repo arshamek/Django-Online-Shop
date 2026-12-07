@@ -186,7 +186,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='shipmentevent',
-            constraint=models.UniqueConstraint(condition=models.Q(('external_id', ''), _negated=True), fields=('shipment', 'external_id'), name='shipevent_external_uniq'),
+            constraint=models.UniqueConstraint(condition=models.Q(('external_id__gt', '')), fields=('shipment', 'external_id'), name='shipevent_external_uniq'),
         ),
         migrations.AddConstraint(
             model_name='shippingrate',
