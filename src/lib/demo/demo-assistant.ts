@@ -13,6 +13,8 @@ const item = (p: Product): AssistantItem => ({
   originalLabel: null,
   sourceName: p.sourceName,
   ref: { source: "maral", id: p.id },
+  productUrl: null,
+  description: null,
 });
 const by = (...ids: string[]) => demoProducts.filter((p) => ids.includes(p.id));
 
