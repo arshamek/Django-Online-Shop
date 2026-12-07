@@ -8,6 +8,7 @@ separate authorised source supplies them.
 
 import json
 import logging
+import re
 import uuid
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit, urlunsplit
@@ -39,7 +40,9 @@ def _unique_terms(values, limit: int = 8) -> list[str]:
     seen: set[str] = set()
     unique: list[str] = []
     for value in values:
-        cleaned = str(value).strip()
+        # Keep user-derived refinements as plain words, never as search operators or extra site directives.
+        cleaned = re.sub(r"[^A-Za-z0-9 -]", " ", str(value))
+        cleaned = " ".join(cleaned.split())[:80]
         key = cleaned.casefold()
         if cleaned and key not in seen:
             seen.add(key)
