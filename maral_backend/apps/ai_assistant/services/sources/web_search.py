@@ -46,8 +46,8 @@ def _terms(spec: SearchSpec) -> list[str]:
     cleaned = []
     seen = set()
     for term in terms:
-        value = re.sub(r"[^\\w\\s-]", " ", str(term), flags=re.UNICODE).strip()
-        value = re.sub(r"\\s+", " ", value)[:60]
+        value = re.sub(r"[^\w\s-]", " ", str(term), flags=re.UNICODE).strip()
+        value = re.sub(r"\s+", " ", value)[:60]
         key = value.casefold()
         if len(value) > 1 and key not in seen:
             seen.add(key)
@@ -60,6 +60,8 @@ def _product_url(value: str, domain: str) -> str | None:
         parts = urlsplit(value)
         host = (parts.hostname or "").lower().rstrip(".")
         if parts.scheme != "https" or not host or parts.username or parts.password:
+            return None
+        if parts.port not in (None, 443):
             return None
         if host != domain and not host.endswith("." + domain):
             return None
@@ -94,7 +96,7 @@ def _candidate(row: dict, *, code: str, source_name: str, domain: str, index: in
         "identifier": {"external_id": None, "gtin": None},
         "prices": {
             "original": None,
-            "estimated_maral": {"status": PriceStatus.UNAVAILABLE, "amount": None},
+            "estimated_maral": {"status": PriceStatus.UNAVAILABLE},
             "confirmed": None,
         },
         "availability": {
