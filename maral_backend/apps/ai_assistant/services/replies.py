@@ -396,13 +396,13 @@ def _limits(lang, reports) -> list[str]:
             continue
         if "BRAVE_SEARCH_API_KEY" in (report.get("detail") or ""):
             if lang == "fa":
-                reason = "کلید جستجوی وب تنظیم نشده است؛ BRAVE_SEARCH_API_KEY را در فایل .env بک‌اند قرار دهید."
+                reason = "کلید جستجوی وب تنظیم نشده یا معتبر نیست؛ BRAVE_SEARCH_API_KEY را در فایل .env بک‌اند بررسی کنید."
             elif lang == "ar":
-                reason = "مفتاح بحث الويب غير مضبوط؛ أضف BRAVE_SEARCH_API_KEY إلى ملف .env للخادم."
+                reason = "مفتاح بحث الويب غير مضبوط أو غير صالح؛ تحقق من BRAVE_SEARCH_API_KEY في ملف .env للخادم."
             elif lang == "tr":
-                reason = "Web arama anahtarı ayarlanmamış; sunucudaki .env dosyasına BRAVE_SEARCH_API_KEY ekleyin."
+                reason = "Web arama anahtarı ayarlanmamış veya geçersiz; sunucudaki .env dosyasında BRAVE_SEARCH_API_KEY değerini kontrol edin."
             else:
-                reason = "Web search is not configured; add BRAVE_SEARCH_API_KEY to the backend .env file."
+                reason = "Web search is not configured or the key is invalid; check BRAVE_SEARCH_API_KEY in the backend .env file."
             lines.append(f"{labels[report['source']]}: {reason}")
         else:
             lines.append(
