@@ -45,7 +45,16 @@ def _query_terms(spec: SearchSpec) -> list[str]:
     if not terms:
         terms.append("fashion product")
     seen: set[str] = set()
-    return [t.strip() for t in terms if t.strip() and not (t.casefold() in seen or seen.add(t.casefold()))][:8]
+    unique: list[str] = []
+    for term in terms:
+        cleaned = term.strip()
+        key = cleaned.casefold()
+        if cleaned and key not in seen:
+            seen.add(key)
+            unique.append(cleaned)
+        if len(unique) >= 8:
+            break
+    return unique
 
 
 def _safe_result_url(value: str, source: str) -> str | None:
@@ -142,6 +151,12 @@ def search(spec: SearchSpec, *, code: str, limit: int) -> tuple[list[Candidate],
         report.live_search_status = ProviderStatus.UNSUPPORTED
         return [], report
 
+    if str(cfg.get("provider", "brave")).lower() != "brave":
+        report.status = ProviderStatus.UNSUPPORTED
+        report.live_search_status = ProviderStatus.UNSUPPORTED
+        report.detail = "Only the Brave Search index provider is currently supported."
+        return [], report
+
     api_key = str(cfg.get("api_key") or "").strip()
     if not api_key:
         report.detail = "BRAVE_SEARCH_API_KEY is missing."
@@ -205,6 +220,7 @@ def search(spec: SearchSpec, *, code: str, limit: int) -> tuple[list[Candidate],
             break
 
     report.status = ProviderStatus.AVAILABLE
+    report.live_search = "search_index"
     report.live_search_status = ProviderStatus.AVAILABLE
     report.searched = True
     report.result_count = len(candidates)
