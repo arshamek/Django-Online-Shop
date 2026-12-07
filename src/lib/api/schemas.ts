@@ -416,6 +416,8 @@ export const AIProductSchema = obj({
   source: obj({ code: z.string(), name: z.string() }),
   title: z.string(),
   brand: z.string().nullable().optional(),
+  product_url: z.string().url().nullable().optional(),
+  description: z.string().nullable().optional(),
   prices: obj({
     original: AIPriceSchema.nullable().optional(),
     estimated_maral: AIPriceSchema.nullable().optional(),
