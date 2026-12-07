@@ -2,10 +2,11 @@
 Unified product discovery. One entry point, separate source adapters:
 
   maral              -> sources.internal   (Maral's own catalogue, live DB)
-  trendyol / namshi  -> sources.snapshots  (stored imports only; live keyword search is disabled and reported)
+  trendyol / namshi  -> sources.snapshots  (previously imported listings)
+  trendyol / namshi  -> sources.web_index  (Brave-indexed public links; no direct site crawling)
 
-A source failure never aborts the search: the other sources still answer and the failure is disclosed in
-`provider_status`. A source is reported as searched only when a real search ran and succeeded.
+A source failure never aborts the search: other sources still answer and the failure is disclosed in
+`provider_status`. Web-index results contain links/snippets only; they do not verify price, stock or variants.
 """
 
 import logging
@@ -16,6 +17,7 @@ from . import pricing_estimate
 from .recommend import rank
 from .sources import internal, snapshots
 from .sources.base import Candidate, SearchSpec, SourceReport
+from .sources.web_index import search as search_web_index
 
 logger = logging.getLogger(__name__)
 
@@ -33,8 +35,7 @@ class DiscoveryResult:
 
 
 def _dedupe(internal_found: list, external_found: list) -> list:
-    """Conservative: only a snapshot Phase 5 matched (AUTO/MANUAL) to a canonical product already in the results is
-    folded into it. Similar names are never enough."""
+    """Only snapshots explicitly matched to an internal product are folded into that product."""
     by_pk = {c.pk: c for c in internal_found}
     kept = []
     for cand in external_found:
@@ -53,6 +54,34 @@ def _dedupe(internal_found: list, external_found: list) -> list:
     return kept
 
 
+def _merge_external_reports(snapshot_report: SourceReport, index_report: SourceReport) -> SourceReport:
+    """Keep one visible status row per marketplace while reporting both discovery methods."""
+    if index_report.searched:
+        details = []
+        if snapshot_report.snapshot_status == ProviderStatus.AVAILABLE:
+            details.append("Previously imported marketplace snapshots were also searched.")
+        details.append(index_report.detail)
+        return SourceReport(
+            source=index_report.source,
+            status=ProviderStatus.AVAILABLE,
+            detail=" ".join(part for part in details if part),
+            mode="web_search_index",
+            searched=True,
+            result_count=0,
+            live_search_status=ProviderStatus.AVAILABLE,
+            snapshot_status=snapshot_report.snapshot_status,
+            relaxed=sorted(set(snapshot_report.relaxed) | set(index_report.relaxed)),
+            excluded_no_price=snapshot_report.excluded_no_price,
+        )
+
+    snapshot_report.live_search_status = index_report.status
+    if index_report.detail:
+        snapshot_report.detail = " ".join(
+            part for part in (snapshot_report.detail, index_report.detail) if part
+        )
+    return snapshot_report
+
+
 def discover(spec: SearchSpec, ctx, config) -> DiscoveryResult:
     result = DiscoveryResult(spec=spec)
     limit = config.max_results
@@ -63,7 +92,7 @@ def discover(spec: SearchSpec, ctx, config) -> DiscoveryResult:
     if any(s in EXTERNAL_SOURCES for s in requested):
         try:
             rule_set = pricing_estimate.active_rule_set()
-        except Exception:  # noqa: BLE001 - pricing problems must not break discovery; prices become "incomplete"
+        except Exception:  # noqa: BLE001 - pricing problems must not break discovery
             logger.exception("ai: could not load the pricing rule set")
 
     for code in requested:
@@ -97,25 +126,45 @@ def discover(spec: SearchSpec, ctx, config) -> DiscoveryResult:
                     mode="internal_catalog",
                 )
             result.reports.append(report)
-        else:
-            try:
-                found, report = snapshots.search(spec, code=code, config=config, rule_set=rule_set, limit=limit)
-                external_found.extend(found)
-                result.relaxed = sorted(set(result.relaxed) | set(report.relaxed))
-            except Exception:  # noqa: BLE001
-                logger.exception("ai: snapshot search failed for %s", code)
-                report = SourceReport(
-                    source=code,
-                    status=ProviderStatus.ERROR,
-                    detail="Searching the stored snapshots failed.",
-                    mode="imported_snapshot",
-                )
-            result.reports.append(report)
+            continue
+
+        try:
+            snapshot_found, snapshot_report = snapshots.search(
+                spec, code=code, config=config, rule_set=rule_set, limit=limit
+            )
+            external_found.extend(snapshot_found)
+            result.relaxed = sorted(set(result.relaxed) | set(snapshot_report.relaxed))
+        except Exception:  # noqa: BLE001
+            logger.exception("ai: snapshot search failed for %s", code)
+            snapshot_report = SourceReport(
+                source=code,
+                status=ProviderStatus.ERROR,
+                detail="Searching stored marketplace snapshots failed.",
+                mode="imported_snapshot",
+            )
+
+        try:
+            web_found, index_report = search_web_index(spec, code=code, limit=limit)
+            external_found.extend(web_found)
+        except Exception:  # noqa: BLE001
+            logger.exception("ai: web-index search failed for %s", code)
+            index_report = SourceReport(
+                source=code,
+                status=ProviderStatus.ERROR,
+                detail="Searching the web index failed.",
+                mode="web_search_index",
+                live_search_status=ProviderStatus.ERROR,
+            )
+
+        report = _merge_external_reports(snapshot_report, index_report)
+        result.relaxed = sorted(set(result.relaxed) | set(report.relaxed))
+        result.reports.append(report)
 
     kept_external = _dedupe(internal_found, external_found)
     ranked = rank(internal_found + kept_external, spec)[:limit]
     result.candidates = ranked
-    counts: dict = {}
+
+    counts: dict[str, int] = {}
     for cand in ranked:
         counts[cand.source] = counts.get(cand.source, 0) + 1
     for report in result.reports:
